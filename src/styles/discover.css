@@ -1,0 +1,88 @@
+/* ----- Discover (2026-12-03) -----
+   Light top, no spruce zone: Discover has no single priority. The Rehearse card is the one heavy element and sits on the page as a spruce sheet with a torn lower edge over a cream lip. Cards are cream paper with a soft shadow and grain. Reference: docs/mockups/paper-direction/2-discover.html, option A.
+   With AI off the card is replaced by the paper Walkthrough row in the same position. */
+.feat-sheet{position:relative;margin-top:var(--space-2)}
+.feat-sheet .feat{margin-top:0;border-radius:22px;isolation:isolate;box-shadow:0 1px 2px rgba(14,34,41,.10),0 10px 24px -12px rgba(14,34,41,.38);background:radial-gradient(120% 90% at 100% 0%,#24464a 0%,transparent 60%),linear-gradient(160deg,#16323a,var(--surface-inverse))}
+.feat-sheet .feat::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(../assets/img/i-9b14a60d02.webp) 0 0/100% 100%;mix-blend-mode:screen;opacity:.6}
+.feat-sheet .feat .fbg.fk{z-index:1;inset:auto;right:-8px;bottom:22px;width:172px;height:136px;background:url(../assets/img/i-d47c6ad0d4.webp) right bottom/contain no-repeat}
+.feat-sheet .feat:has(.fcta){height:228px}
+.feat-sheet .feat:has(.fcta) .ft{top:24px;bottom:20px;right:150px;display:flex;flex-direction:column;align-items:flex-start}
+.feat-sheet .feat:has(.fcta) .ftitle{font-size:24px;line-height:28px}
+.feat-sheet .feat:has(.fcta) .fsub{margin-top:6px;-webkit-line-clamp:2}
+.feat-sheet .feat .fcta{margin-top:auto;white-space:nowrap;padding:0 16px}
+.feat-walk{position:relative;isolation:isolate;display:block;width:100%;margin-top:var(--space-2);padding:16px 18px 18px;border:0;border-left:3px solid var(--eucalyptus-900);border-radius:4px 14px 14px 4px;background:var(--paper-cream);box-shadow:var(--paper-shadow);text-align:left;color:var(--spruce-900)}
+.feat-walk::before,.skcard::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--paper-grain-url);opacity:.06;mix-blend-mode:multiply;pointer-events:none}
+.fw-eb{display:block;color:var(--eucalyptus-900)}
+.fw-t{display:block;margin-top:4px;font:var(--fw-display,600) 24px/1.2 var(--font-display);color:var(--spruce-900)}
+.fw-s{display:block;margin-top:6px;font:400 15px/1.45 var(--font-sans);color:var(--ink-soft)}
+.fw-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font:600 15px/1.2 var(--font-sans);color:var(--eucalyptus-900);text-decoration:underline;text-underline-offset:2px}
+.fw-go svg{width:18px;height:18px}
+/* Cards on this screen: cream paper, shadow, grain */
+#disc-body .skcard{position:relative;isolation:isolate;background:var(--paper-cream);border:0;border-radius:14px;box-shadow:var(--paper-shadow)}
+#disc-body .skrail{padding-bottom:14px;margin-bottom:-6px}
+
+/* UX pass 2026-12-06: touch targets (look unchanged, hit area grows to 44px) and the Kitt sheet's top band */
+.av{position:relative}.av::after{content:"";position:absolute;inset:-4px}
+.vtoggle button{height:44px}
+.h2-inline{position:relative}.h2-inline::after{content:"";position:absolute;inset:-12px -8px}
+.screen.kopen .view.on .pz-eb,.screen.kopen .view.on .page>.eb{opacity:0}
+.tab{font-size:13px}
+
+/* ---- Past chats sheet, paper pass 2026-12-06: cream sheet, flat cards with a hairline (no drop shadow), eyebrow dates, Kitt on the current chat ---- */
+.drawer{background:var(--paper-cream);box-shadow:8px 0 24px -12px rgba(14,34,41,.28);padding-left:24px;padding-right:24px}
+.drawer .dh{height:64px;margin-right:-12px}
+.drawer .dh h2{font:var(--fw-display,600) 24px/1.2 var(--font-display);color:var(--spruce-900)}
+.drawer .dh .ib{width:44px;height:44px}
+.drawer .newbtn{margin:4px 0 8px}
+.drawer .group{margin:24px 0 8px;font:600 12px/1.2 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.drawer .ch-slip{margin-top:8px;border:1px solid var(--paper-line);border-left-width:1px;border-radius:14px;background:#fff;box-shadow:none}
+.drawer .ch-slip.cur{border-color:var(--eucalyptus-900);background:var(--surface-sage-tint,#EEF3F1)}
+.drawer .ch-k{flex:none;margin-left:12px;width:32px;height:32px}
+.drawer .ch-open{min-height:64px;padding:12px 6px 12px 14px}
+.drawer .ch-slip.cur .ch-open{padding-left:10px}
+.drawer .ch-del{width:44px;height:44px;margin-right:2px}
+.drawer .ch-note{margin:20px 2px 0}
+.ch-empty{margin:40px 8px 0;text-align:center}
+.ch-empty b{display:block;font:var(--fw-display,600) 20px/1.3 var(--font-display);color:var(--spruce-900)}
+.ch-empty p{margin:6px auto 0;max-width:220px;font:400 15px/1.45 var(--font-sans);color:var(--ink-soft)}
+.ch-fern{display:block;width:96px;height:96px;margin:0 auto 12px;background:url(../assets/img/i-635d6b9720.webp) center/contain no-repeat;opacity:.7}
+
+/* ---- Side steps (2026-12-06): a quiet row under Next up, and a dashed branch off the trail. Branch icon and the words "Side step" mark it; no card, no deadline styling. ---- */
+.ss-rows{margin-top:20px;border-top:1px solid var(--paper-line)}
+.ss-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--paper-line)}
+.ss-ic{flex:none;width:24px;height:24px;display:grid;place-items:center;color:var(--eucalyptus-900)}
+.ss-ic svg{width:20px;height:20px}
+.ss-t{flex:1;min-width:0}
+.ss-t b{display:block;font:600 15.5px/1.35 var(--font-sans);color:var(--spruce-900);overflow-wrap:anywhere}
+.ss-t small{display:block;font:400 13.5px/1.4 var(--font-sans);color:var(--ink-soft)}
+.ss-go{flex:none;min-width:56px;min-height:44px;padding:0 6px;border:0;background:none;color:#2F4F47;font:600 15px/1 var(--font-sans);text-decoration:underline;text-underline-offset:3px}
+.ps-side{display:flex;align-items:stretch;gap:16px;margin:0 0 6px}
+.ps-side .nr-col{position:relative;transform:none}
+.ps-br{position:absolute;left:50%;top:-12px;bottom:calc(50% - 1px);width:calc(50% + 16px);border-left:2px dashed var(--road-ahead);border-bottom:2px dashed var(--road-ahead);border-bottom-left-radius:12px}
+.ps-sb{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:48px;padding:4px 0;border:0;background:none;text-align:left;color:var(--spruce-900)}
+.hk-side{position:relative}
+.hk-side .hk-sug-eb,.hk-side h3{padding-right:36px}
+.hk-side .ss-btns{display:flex;flex-direction:column;gap:8px}
+.hk-side .ss-btns button{white-space:nowrap}
+@media (min-width:360px){.hk-side .ss-btns{flex-direction:row-reverse}.hk-side .ss-btns button{flex:1}}
+.hk-side p{margin-bottom:12px}
+.ss-primary{min-height:44px;padding:0 18px;border:1px solid var(--spruce-900);border-radius:99px;background:var(--spruce-900);color:var(--paper-cream);font:600 15px/1.2 var(--font-sans)}
+.ss-x{position:absolute;top:2px;right:2px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:99px;background:none;color:var(--ink-soft)}
+.ss-lnk{min-height:44px;padding:0 6px;border:0;background:none;color:#2F4F47;font:500 15px/1 var(--font-sans);text-decoration:underline;text-underline-offset:3px}
+
+/* Card cover 2026-12-07: the cover is an inset rounded rectangle with padding inside a white card (card 24px radius, 12px inset, cover 16px radius) */
+.skcard,#disc-body .skcard{border-radius:24px;background:#fff;border:1px solid color-mix(in srgb,var(--spruce-900) 10%,transparent);box-shadow:0 1px 2px rgba(14,34,41,.06),0 6px 16px rgba(14,34,41,.08)}
+.skcard::after{display:none}
+.skcard .sk-img{width:auto;margin:12px 12px 0;border-radius:16px;overflow:hidden}
+.skcard .sk-body{padding:14px 20px 16px}
+
+
+/* Home check-in and Kitt (2026-12-04). Behavior: js/kit.js. Mockups: docs/mockups/home-checkin-flow and the Torn Edge Motion page.
+   Green is Kitt or the check-in; Alabaster is Sam's own work. Motion: 360 ms, cubic-bezier(.2,.8,.2,1); reduced motion is a 120 ms fade. */
+
+/* one outline pill on Spruce, for check-in answers and Kitt chips */
+.hk-pill,.hk-write,.kchat .chip,.kchat .k-offer,.kway .chip{min-height:44px;padding:0 18px;border:1.5px solid rgba(250,249,246,.7);border-radius:99px;background:transparent;box-shadow:none;color:var(--neutral-100);font:500 15px/1.2 var(--font-sans)}
+
+.skcard{position:relative}
+.skcard .sk-open{position:absolute;inset:0;z-index:1;width:100%;border:0;border-radius:inherit;background:none;padding:0;cursor:pointer}
+.skcard .sk-f button{position:relative;z-index:2}

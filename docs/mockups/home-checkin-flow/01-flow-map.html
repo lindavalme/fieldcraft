@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Home check-in: flow map</title>
+<link rel="stylesheet" href="../paper-direction-2/common.css">
+<style>
+.kl{display:flex;align-items:center;gap:10px;margin:12px 0 10px}.kl span:last-child{font-size:15px;color:#E4EBE9}
+.hello{font:600 30px/1.15 "Literata Display",Georgia,serif;margin:0 0 10px;color:var(--alab)}
+.kbig{font:400 20px/1.4 "Literata",Georgia,serif;color:var(--alab);margin-bottom:18px}
+.kq{font-size:14.5px;line-height:1.45;color:#C9D3D0;margin:0 0 14px}
+.kr{font:400 21px/1.4 "Literata",Georgia,serif;color:var(--alab);margin:16px 0 16px}
+.echo{margin-left:auto;width:max-content;max-width:280px;background:var(--alab);color:var(--spruce);font-size:16px;line-height:1.4;padding:10px 16px;border-radius:18px 18px 4px 18px}
+.cps{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.cp{height:44px;padding:0 18px;border-radius:99px;border:1.5px solid rgba(250,249,246,.7);color:var(--alab);font:500 15.5px "Instrument Sans";display:flex;align-items:center}
+.zc{box-shadow:0 4px 14px -8px rgba(0,0,0,.5)}
+.nu{padding:10px 24px 0}
+.reason{padding:0 24px;font-size:16px;line-height:1.45}
+.nz{border-top:1px solid rgba(250,249,246,.28);padding-top:16px;margin-top:6px}
+.eb2{font:600 12px "Instrument Sans";letter-spacing:.09em;text-transform:uppercase;color:#C9D3D0}
+.pc{padding:14px 16px 14px;margin:4px 0 14px}
+.kt{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(250,249,246,.7);color:var(--alab);font:500 15.5px "Instrument Sans";margin-top:14px}
+.tl{display:inline-flex;align-items:center;gap:8px;color:var(--alab);font:500 15.5px "Instrument Sans";text-decoration:underline;text-underline-offset:3px;margin:2px 0 6px;min-height:44px}
+.col{width:390px}
+.col .d{height:auto;min-height:64px}
+.lab{font:600 11px "Instrument Sans";letter-spacing:.08em;text-transform:uppercase;color:#4A4F52;margin:0 0 6px}
+.side{width:360px;flex:none;font-size:14px;line-height:1.5;color:#2A3033}
+.side h2{font:600 22px "Literata Display",Georgia,serif;margin-bottom:6px}
+.side ul{padding-left:18px;margin:8px 0}.side li{margin-bottom:5px}
+.side .rec{display:inline-block;background:var(--spruce);color:var(--alab);font:600 11px "Instrument Sans";padding:3px 9px;border-radius:99px;margin-bottom:8px}
+.side .rec.n{background:#fff;color:var(--spruce);border:1px solid var(--spruce)}
+.pro{color:#1F4A3F}.con{color:#7A2E1D}
+body{width:max-content;padding-right:60px}
+table{border-collapse:collapse;font-size:13.5px;line-height:1.45;background:#fff;margin:8px 0 22px}
+th,td{border:1px solid #CFCBBE;padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--stone);font-weight:600}
+.chain{display:flex;gap:8px;align-items:stretch;margin:10px 0 6px}
+.chain div{border:1.5px solid var(--spruce);border-radius:12px;padding:10px 12px;background:#fff;font-size:13px;line-height:1.4;width:170px}
+.chain div.bad{border-color:var(--ember);background:#FBEDE8}
+.chain div.good{border-color:var(--euc);background:var(--sage)}
+.chain i{align-self:center;font-style:normal;color:var(--muted)}
+.wrap{max-width:1500px}
+h3.s{font:600 18px "Literata Display",Georgia,serif;margin:26px 0 4px}
+p.t{font-size:14px;line-height:1.5;max-width:1100px;margin:4px 0 8px}
+</style></head><body><h1 class="t">Home check-in: flow map</h1><p class="sub">Persona Sam, a first-time people leader. Check-in after Thursday&rsquo;s plan to give Dana, a former peer, feedback. Mockups only; the prototype is unchanged.</p><div class="wrap">
+<h3 class="s">What is wrong today</h3>
+<p class="t">Order after a tap, as built: Kit&rsquo;s answer, then the Next up card (Amber), then the composer.</p><div class="chain"><div>Kit: &ldquo;How did it go?&rdquo;<br>3 pills + composer</div><i>→ tap →</i><div>Kit&rsquo;s answer<br>(question disappears)</div><i>→</i><div class="bad">Next up, Amber, in the zone</div><i>→</i><div class="bad">Composer, under Next up</div></div>
+<ul class="t" style="padding-left:20px;max-width:1000px">
+<li><b>&ldquo;Tell me more&rdquo; reads as Sam asking Kit for information.</b> The question is &ldquo;How did it go?&rdquo;, so the pill should be an answer. Kit&rsquo;s reply (&ldquo;Happy to. Which part would you like to go over first?&rdquo;) then does not follow from anything.</li>
+<li><b>The composer answers Kit, but Next up sits between them.</b> Kit asks, a card interrupts, then the field appears.</li>
+<li><b>Kit&rsquo;s question vanishes after the tap,</b> so Kit&rsquo;s answer has nothing above it and Sam&rsquo;s choice is never shown back.</li>
+<li><b>&ldquo;Went well&rdquo; gets &ldquo;I&rsquo;ll note that for Restraint&rdquo;</b> and nothing else. A first feedback conversation deserves one real follow-up question.</li>
+<li><b>&ldquo;Something else&rdquo; on return</b> has the same vagueness problem as &ldquo;Tell me more&rdquo;.</li></ul>
+<h3 class="s">Proposed order (Option A)</h3><div class="chain"><div>Kit: &ldquo;How did it go?&rdquo;<br>3 pills + composer</div><i>→ tap →</i><div class="good">Your tap, as your message</div><i>→</i><div class="good">Kit&rsquo;s answer, one question</div><i>→</i><div class="good">Composer, right under it</div><i>→</i><div>Next up, below the edge (unchanged)</div></div>
+<h3 class="s">Pills and replies</h3>
+<table><tr><th>Today</th><th>Proposed pill</th><th>Shown back as Sam&rsquo;s message</th><th>Kit&rsquo;s reply (sample copy, one question)</th><th>Next up</th></tr>
+<tr><td>Went well</td><td>It went well</td><td>It went well</td><td>Good to hear. What is one thing you said that you would say again?</td><td>Unchanged (Part 3 check-in)</td></tr>
+<tr><td>Tell me more</td><td><b>It was hard</b> (replaces it)</td><td>It was hard</td><td>That is okay. First ones often are. What part was hardest?</td><td>Short step on the lowest area, as the current &ldquo;short&rdquo; path does</td></tr>
+<tr><td>Not yet</td><td>Not yet</td><td>Not yet</td><td>That is okay. Want to run through it first? I have put a practice with Dana below.</td><td>Rehearse: &ldquo;Practice a hard conversation&rdquo;</td></tr>
+<tr><td>(composer only)</td><td>Placeholder &ldquo;Or tell Kit what happened&rdquo;</td><td>What Sam typed</td><td>Thanks. I will note that for Restraint. (then &ldquo;Keep going in Kit&rdquo;)</td><td>Unchanged</td></tr></table>
+<p class="t">&ldquo;Tell me more&rdquo; had one real job: letting Sam say more than three words. The composer now does that, and its placeholder says so. &ldquo;It was hard&rdquo; is the honest in-between answer.</p>
+<h3 class="s">Rules</h3>
+<ul class="t" style="padding-left:20px;max-width:1000px"><li>The question stays on screen, quieter, so the thread reads top to bottom: Kit asks, your tap, Kit answers, reply field.</li>
+<li>Kit replies in at most two sentences and asks at most one question. Replies never contain a score or a number.</li>
+<li>Home holds at most two Kit turns. After the second, the field gives way to &ldquo;Keep going in Kit&rdquo;, which opens the Kit tab with the thread carried over.</li>
+<li>The composer is always directly under Kit&rsquo;s latest line, and it keeps the shared composer style.</li>
+<li>Next up always lives in the same place, below the edge. It only changes content (short step, Rehearse), never position.</li>
+<li>Once answered, the check-in does not come back that day. Next visit: greeting and Next up only.</li></ul>
+<h3 class="s">States</h3>
+<table><tr><th>State</th><th>Zone</th><th>Below the edge</th></tr>
+<tr><td>Check-in</td><td>Greeting, Kit&rsquo;s question, three pills, composer (&ldquo;Or tell Kit what happened&rdquo;)</td><td>Next up, one-line reason</td></tr>
+<tr><td>After a tap or a typed message</td><td>Quiet question, Sam&rsquo;s message, Kit&rsquo;s answer, composer</td><td>Next up (may swap content), one-line reason</td></tr>
+<tr><td>Second Kit turn</td><td>Same thread, field replaced by &ldquo;Keep going in Kit&rdquo;</td><td>Same</td></tr>
+<tr><td>Back after weeks</td><td>&ldquo;Welcome back&rdquo;, one calm line, pills &ldquo;Yes, a short one&rdquo; / &ldquo;Not today&rdquo;, composer. No streak, no day count.</td><td>&ldquo;Or pick up where you left off&rdquo;, no reason line</td></tr>
+<tr><td>New learner</td><td>&ldquo;Welcome, Sam&rdquo;, &ldquo;Want to start with a short first step?&rdquo;, pills &ldquo;Yes, a short one&rdquo; / &ldquo;Not now&rdquo;</td><td>Next up, no reason line</td></tr>
+<tr><td>AI off</td><td>Greeting and Next up with the Amber Continue. No Kit, pills or composer.</td><td>One-line reason</td></tr></table>
+</div></body></html>

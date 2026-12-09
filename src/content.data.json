@@ -1,0 +1,710 @@
+{
+ "factors": {
+  "Giving feedback": {
+   "title": "Say it so it lands",
+   "sub": "Give feedback plainly and kindly, so the other person can use it.",
+   "out": "give feedback that the other person can use",
+   "goal": "Give feedback plainly and kindly.",
+   "g": "<path d=\"M12 21v-9\"/><path d=\"M12 12c0-4 3-6 7-6 0 4-3 6-7 6z\"/><path d=\"M12 15c0-3-2-5-6-5 0 3 2 5 6 5z\"/>",
+   "tk": "growth"
+  },
+  "Handling disagreements": {
+   "title": "Work through it together",
+   "sub": "Get curious about the other side before you respond, so you can solve it together.",
+   "out": "work through a disagreement without it turning personal",
+   "goal": "Understand how the other person sees it before you respond.",
+   "g": "<circle cx=\"9\" cy=\"12\" r=\"5.5\"/><circle cx=\"15\" cy=\"12\" r=\"5.5\"/>",
+   "tk": "empathy"
+  },
+  "Handing off work": {
+   "title": "Hand work off so it sticks",
+   "sub": "Say what done looks like, and ask why until the real cause is clear.",
+   "out": "hand off work, and get to the real cause when it slips",
+   "goal": "Hand off clearly, and look past the first answer when something slips.",
+   "g": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l5 5\"/>",
+   "tk": "solving"
+  },
+  "Dealing with change": {
+   "title": "Find your footing in change",
+   "sub": "Focus on what you can still move, so a change feels less like a threat.",
+   "out": "spot what you can still move and start there",
+   "goal": "Focus on what you can still change.",
+   "g": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>",
+   "tk": "optimism"
+  },
+  "Staying calm": {
+   "title": "Stay level when it heats up",
+   "sub": "Notice the heat rising and bring it down, so you can think straight when it counts.",
+   "out": "keep your head when things get tense",
+   "goal": "Stay steady when a conversation gets tense.",
+   "g": "<path d=\"M2 12c3-6 6-6 9 0s6 6 9 0\"/>",
+   "tk": "emotion"
+  },
+  "Speaking up": {
+   "title": "Say what needs saying",
+   "sub": "Build the confidence to say the hard thing and take on work that stretches you.",
+   "out": "speak up when it counts, knowing you can handle what follows",
+   "goal": "Say the thing you have been putting off.",
+   "g": "<path d=\"M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z\"/>",
+   "tk": "efficacy"
+  }
+ },
+ "builds": {
+  "Giving feedback": "giving feedback",
+  "Handling disagreements": "handling disagreements",
+  "Handing off work": "handing off work",
+  "Dealing with change": "a steady outlook through change",
+  "Staying calm": "composure",
+  "Speaking up": "speaking up"
+ },
+ "types": {
+  "skill": "Skill",
+  "coc": "Short Read",
+  "act": "Activity",
+  "breath": "Guided breathing",
+  "med": "Meditation",
+  "course": "Course"
+ },
+ "typeMeta": {
+  "course": {
+   "icon": "sprout"
+  },
+  "skill": {
+   "label": "Skill"
+  },
+  "coc": {
+   "label": "Short Read"
+  },
+  "act": {
+   "label": "Activity",
+   "icon": "steps",
+   "tone": "neutral"
+  },
+  "breath": {
+   "label": "Guided breathing",
+   "icon": "breath",
+   "tone": "cerulean"
+  },
+  "med": {
+   "label": "Meditation",
+   "icon": "moon",
+   "tone": "purple"
+  }
+ },
+ "skills": [
+  {
+   "t": "Say what done looks like",
+   "f": "Handing off work",
+   "fmt": "read",
+   "min": 12,
+   "img": "im-coc1",
+   "d": "Agree on what finished means before you hand a task over.",
+   "browse": true
+  },
+  {
+   "t": "Check in without taking the work back",
+   "f": "Handing off work",
+   "fmt": "watch",
+   "min": 16,
+   "img": "im-comm",
+   "d": "Ask how it is going in a way that leaves the work with them.",
+   "browse": true
+  },
+  {
+   "t": "Get back to work after an interruption",
+   "f": "Staying calm",
+   "fmt": "listen",
+   "min": 14,
+   "img": "im-attn",
+   "d": "A short routine for picking up where you left off.",
+   "browse": true
+  },
+  {
+   "t": "Check your first read of a person",
+   "f": "Handling disagreements",
+   "fmt": "read",
+   "min": 22,
+   "img": "im-bias",
+   "d": "Notice when you have made up your mind about someone too fast, and test it.",
+   "browse": true
+  },
+  {
+   "t": "Spot your own stress signals",
+   "f": "Staying calm",
+   "fmt": "watch",
+   "min": 19,
+   "img": "im-eq",
+   "d": "Learn the early signs that you are getting tense, so you can slow down first.",
+   "browse": true
+  },
+  {
+   "t": "Say the hard thing plainly",
+   "f": "Speaking up",
+   "fmt": "watch",
+   "min": 23,
+   "img": "im-comm",
+   "d": "Practice saying the thing you have been putting off, in plain words.",
+   "browse": true
+  },
+  {
+   "t": "Ask one more question before you answer",
+   "f": "Handling disagreements",
+   "fmt": "listen",
+   "min": 13,
+   "img": "im-coc1",
+   "d": "Try a few follow-up questions that show you heard what was said.",
+   "browse": true
+  },
+  {
+   "t": "When a plan falls apart",
+   "f": "Dealing with change",
+   "fmt": "read",
+   "min": 11,
+   "img": "im-coc4",
+   "d": "Sort what is lost from what you can still use, and pick the next small step.",
+   "browse": true
+  },
+  {
+   "t": "Notice when someone on your team is running low",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Check how a message will land",
+   "fmt": "watch",
+   "min": 20
+  },
+  {
+   "t": "Keep small promises",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Explain a decision you did not make",
+   "fmt": "listen",
+   "min": 20
+  },
+  {
+   "t": "Get through a week that is already full",
+   "fmt": "listen",
+   "min": 20
+  },
+  {
+   "t": "Disagree with someone you still need",
+   "fmt": "watch",
+   "min": 20
+  },
+  {
+   "t": "If you get frustrated in a meeting",
+   "fmt": "listen",
+   "min": 20
+  },
+  {
+   "t": "Stay steady when your team is anxious",
+   "fmt": "watch",
+   "min": 20
+  },
+  {
+   "t": "Ask why until the problem is clear",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Hand off a task, not just the to-do",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Prepare for a change you have not announced",
+   "fmt": "watch",
+   "min": 20
+  },
+  {
+   "t": "Lead the week after big news",
+   "fmt": "listen",
+   "min": 20
+  },
+  {
+   "t": "Work out which parts of a change your team can still shape, and which parts it cannot",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Set your own limits as a manager",
+   "fmt": "listen",
+   "min": 20
+  },
+  {
+   "t": "Connect a routine task to a result",
+   "fmt": "watch",
+   "min": 20
+  },
+  {
+   "t": "Say no to a request from above",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Tell the team what is going well",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Write down what went right today",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Let a strong feeling pass before you act",
+   "fmt": "listen",
+   "min": 20
+  },
+  {
+   "t": "Switch off after a hard day",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Work without all the answers",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Make a call with what you know",
+   "fmt": "watch",
+   "min": 20
+  },
+  {
+   "t": "Slow down when everything is urgent",
+   "fmt": "listen",
+   "min": 20
+  },
+  {
+   "t": "Review a mistake without blaming yourself",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Picture the other person’s week",
+   "fmt": "watch",
+   "min": 20
+  },
+  {
+   "t": "Give credit where it is due",
+   "fmt": "listen",
+   "min": 20
+  },
+  {
+   "t": "Protect your sleep during a busy stretch",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Take a walk between back-to-back calls",
+   "fmt": "watch",
+   "min": 20
+  },
+  {
+   "t": "Build a short recovery plan for the week",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Block one hour for focused work",
+   "fmt": "listen",
+   "min": 20
+  },
+  {
+   "t": "Find the story you are telling yourself",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Clear your desk before a big task",
+   "fmt": "watch",
+   "min": 20
+  },
+  {
+   "t": "Notice which tasks give you energy",
+   "fmt": "read",
+   "min": 20
+  },
+  {
+   "t": "Write down what you want from this year",
+   "fmt": "listen",
+   "min": 20
+  }
+ ],
+ "courses": [
+  {
+   "t": "Your first year leading people",
+   "m": "5 sections"
+  },
+  {
+   "t": "Running team meetings people want to attend",
+   "m": "4 sections",
+   "min": 120
+  },
+  {
+   "t": "Handing work to people who used to be your peers",
+   "m": "4 sections · 2 hrs",
+   "min": 120
+  },
+  {
+   "t": "Coaching a direct report",
+   "m": "5 sections · 3 hrs",
+   "min": 180
+  },
+  {
+   "t": "Getting useful feedback from peers",
+   "m": "4 sections"
+  },
+  {
+   "t": "Fair treatment on a team",
+   "m": "3 sections",
+   "min": 60
+  },
+  {
+   "t": "Writing a status update people read",
+   "m": "3 sections · 90 min",
+   "min": 90
+  },
+  {
+   "t": "Setting expectations with your manager",
+   "m": "4 sections · 2 hrs",
+   "min": 120
+  }
+ ],
+ "shortReads": [
+  {
+   "id": "meetings",
+   "d": "How to open a feedback conversation so the other person can take it in.",
+   "f": "Giving feedback",
+   "t": "The first five minutes of a feedback talk",
+   "m": "3 min read",
+   "media": [
+    "Audio"
+   ],
+   "fmt": "read",
+   "min": 3,
+   "img": "im-coc1",
+   "aud": "2:50"
+  },
+  {
+   "id": "calm",
+   "d": "What is happening, and what to do with the next sixty seconds.",
+   "f": "Staying calm",
+   "t": "When your voice shakes before you speak",
+   "m": "3 min read",
+   "media": [],
+   "fmt": "read",
+   "min": 3,
+   "img": "im-coc2"
+  },
+  {
+   "id": "change",
+   "d": "A manager talks through how to share news you did not decide.",
+   "f": "Dealing with change",
+   "t": "Telling your team about a change you did not choose",
+   "m": "3 min watch",
+   "media": [
+    "Video"
+   ],
+   "fmt": "watch",
+   "min": 3,
+   "img": "im-coc3",
+   "dur": "2:55"
+  },
+  {
+   "id": "purpose",
+   "d": "A few lines to jot down on Friday so the week does not blur together.",
+   "f": "Dealing with change",
+   "t": "Three notes to write at the end of a week",
+   "m": "3 min read",
+   "media": [],
+   "fmt": "read",
+   "min": 3,
+   "img": "im-coc4"
+  },
+  {
+   "id": "focus",
+   "d": "What to do when the day has been cut into small pieces.",
+   "f": "Staying calm",
+   "t": "What to do after the sixth interruption",
+   "m": "4 min read",
+   "media": [
+    "Audio"
+   ],
+   "fmt": "read",
+   "min": 4,
+   "img": "im-coc5",
+   "aud": "3:35"
+  }
+ ],
+ "activities": [
+  {
+   "f": "Handing off work",
+   "t": "Sort your list into mine, theirs and dropped",
+   "d": "List what is on your plate, then mark what you own, what to hand off and what to drop.",
+   "m": "3 steps · 10 min",
+   "fmt": "practice",
+   "min": 10
+  },
+  {
+   "f": "Giving feedback",
+   "t": "Write the opening for a difficult talk",
+   "d": "Draft the first two sentences and the one question you will ask.",
+   "m": "4 steps · 15 min",
+   "fmt": "practice",
+   "min": 15
+  },
+  {
+   "f": "Staying calm",
+   "t": "Separate what you feel from what you will do",
+   "d": "Write down the feeling, then choose how you want to respond.",
+   "m": "3 steps · 6 min",
+   "fmt": "practice",
+   "min": 6
+  },
+  {
+   "f": "Staying calm",
+   "t": "Find your best working hours",
+   "d": "Look back at the last two weeks and mark when work went well.",
+   "m": "3 steps · 8 min",
+   "fmt": "practice",
+   "min": 8
+  }
+ ],
+ "breathing": [
+  {
+   "t": "Four-count breathing",
+   "d": "Breathe in, hold, out, hold, each for a count of four.",
+   "min": 3,
+   "tone": "teal"
+  },
+  {
+   "t": "Long out-breath",
+   "d": "Breathe out for longer than you breathe in.",
+   "min": 4,
+   "tone": "cerulean"
+  },
+  {
+   "t": "Two breaths before you answer",
+   "d": "Two slow breaths before you say anything back.",
+   "min": 2,
+   "tone": "yellow"
+  },
+  {
+   "t": "Steady in and out",
+   "d": "Keep the in-breath and out-breath the same length.",
+   "min": 6,
+   "tone": "purple"
+  }
+ ],
+ "meditations": [
+  {
+   "t": "Pause between calls",
+   "d": "A short pause to set down the last call before the next one.",
+   "min": 5,
+   "tone": "orange"
+  },
+  {
+   "t": "Come back to one thing",
+   "d": "Pick one thing to attend to, and come back to it when your mind wanders.",
+   "min": 8,
+   "tone": "purple"
+  },
+  {
+   "t": "Close out the workday",
+   "d": "Mark the end of the workday so it does not follow you home.",
+   "min": 10,
+   "tone": "teal"
+  },
+  {
+   "t": "Settle before a tough talk",
+   "d": "Slow your body down and decide how you want to start the talk.",
+   "min": 6,
+   "tone": "green"
+  }
+ ],
+ "focus": [
+  {
+   "t": "Giving feedback",
+   "p": [
+    0
+   ]
+  },
+  {
+   "t": "Handling disagreements",
+   "p": [
+    0,
+    1
+   ]
+  },
+  {
+   "t": "Handing off work",
+   "p": [
+    0
+   ]
+  },
+  {
+   "t": "Dealing with change",
+   "p": [
+    0
+   ]
+  },
+  {
+   "t": "Staying calm",
+   "p": [
+    1
+   ]
+  },
+  {
+   "t": "Speaking up",
+   "p": [
+    0
+   ]
+  }
+ ],
+ "pathways": {
+  "lead": {
+   "name": "Leading your first team",
+   "blurb": "Habits that help a new manager lead people they used to work beside.",
+   "order": [
+    "Giving feedback",
+    "Handling disagreements",
+    "Handing off work",
+    "Speaking up",
+    "Staying calm",
+    "Dealing with change"
+   ],
+   "skills": {
+    "Giving feedback": [
+     "Notice when someone on your team is running low",
+     "Check how a message will land",
+     "Keep small promises",
+     "Tell the team what is going well"
+    ],
+    "Handling disagreements": [
+     "Explain a decision you did not make",
+     "Disagree with someone you still need",
+     "If you get frustrated in a meeting",
+     "Say no to a request from above"
+    ],
+    "Handing off work": [
+     "Ask why until the problem is clear",
+     "Hand off a task, not just the to-do",
+     "Say what done looks like",
+     "Check in without taking the work back"
+    ],
+    "Speaking up": [
+     "Connect a routine task to a result"
+    ],
+    "Staying calm": [
+     "Get through a week that is already full",
+     "Set your own limits as a manager",
+     "Stay steady when your team is anxious"
+    ],
+    "Dealing with change": [
+     "Prepare for a change you have not announced",
+     "Lead the week after big news",
+     "Work out which parts of a change your team can still shape, and which parts it cannot"
+    ]
+   },
+   "practice": {
+    "f": "Handing off work",
+    "t": "Practice a hard conversation"
+   },
+   "midAt": 11,
+   "at": 3,
+   "first": {},
+   "courses": {
+    "Giving feedback": [
+     {
+      "t": "Running team meetings people want to attend",
+      "min": 120
+     }
+    ],
+    "Handing off work": [
+     {
+      "t": "Handing work to people who used to be your peers",
+      "min": 120
+     }
+    ]
+   }
+  },
+  "steady": {
+   "name": "Keeping your head under pressure",
+   "blurb": "Habits that keep you level when a day or a conversation gets tense.",
+   "order": [
+    "Staying calm",
+    "Speaking up",
+    "Handling disagreements",
+    "Giving feedback",
+    "Handing off work",
+    "Dealing with change"
+   ],
+   "skills": {
+    "Staying calm": [
+     "Get back to work after an interruption",
+     "Let a strong feeling pass before you act",
+     "Spot your own stress signals",
+     "Protect your sleep during a busy stretch",
+     "Take a walk between back-to-back calls"
+    ],
+    "Speaking up": [
+     "Work without all the answers",
+     "Make a call with what you know",
+     "Slow down when everything is urgent",
+     "Review a mistake without blaming yourself"
+    ],
+    "Handling disagreements": [
+     "Picture the other person’s week",
+     "Check your first read of a person",
+     "Ask one more question before you answer"
+    ],
+    "Giving feedback": [
+     "Give credit where it is due"
+    ],
+    "Handing off work": [
+     "Find the story you are telling yourself"
+    ],
+    "Dealing with change": [
+     "Write down what went right today",
+     "Clear your desk before a big task",
+     "Notice which tasks give you energy",
+     "Write down what you want from this year"
+    ]
+   },
+   "practice": {
+    "f": "Speaking up",
+    "t": "Practice a tense conversation"
+   },
+   "midAt": 6,
+   "at": 2,
+   "first": {
+    "p": 30
+   },
+   "courses": {
+    "Speaking up": [
+     {
+      "t": "Writing a status update people read",
+      "min": 90
+     }
+    ],
+    "Handling disagreements": [
+     {
+      "t": "Fair treatment on a team",
+      "min": 60
+     }
+    ],
+    "Handing off work": [
+     {
+      "t": "Setting expectations with your manager",
+      "min": 120
+     }
+    ]
+   }
+  }
+ }
+}

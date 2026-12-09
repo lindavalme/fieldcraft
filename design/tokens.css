@@ -1,0 +1,472 @@
+/* ═════════════════════════════════════════════════════════════════════
+   Fieldcraft design tokens   v0.7.3   November 28, 2026
+   Sources: color palette (Oct 13), prototype v2 (patterns and states),
+            voice and type guide, design QA of the
+            prototype dashboard (Oct 15: inverse surfaces, delta, data visualization).
+            Round 2 (Oct 15): secondary action variants,
+            Teal data ramp, Green and Cerulean role changes.
+   Layers:  1 Primitives  >  2 Semantic  >  3 Component. Mood is a theme layer on top.
+   Rule:    Components use semantic tokens only. Nothing outside this file references a primitive.
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* ═════════════════════════════════════════════════════════════════════
+   1. COLOR PRIMITIVES  (palette, Oct 13)
+   ═════════════════════════════════════════════════════════════════════ */
+:root{
+  /* Brand ramps (v0.7.0). The Navy ramp is Deep Midnight Spruce (900 = #0E2229, ink). The Green ramp is Luminous Amber (500 = #F59E0B, the call to action). The Cerulean ramp is Deep Eucalyptus (900 = #3A5F56, progress and completed states). Names are kept so components do not change; neutral-100 is Warm Alabaster #FAF9F6. Every step keeps the relative luminance of the step it replaced, so the contrast figures below still hold. */
+  /* Navy (Spruce) */
+  --spruce-100:#E6E8E8; --spruce-200:#D4D7D8; --spruce-300:#C4C8CA; --spruce-400:#A8ADB0; --spruce-500:#818A8D; --spruce-600:#616C70; --spruce-700:#4E5A5F; --spruce-800:#354349; --spruce-900:#0E2229; --spruce-1000:#131C1F;
+  /* Orange */
+  --ember-100:#FEEDDF; --ember-200:#FDDDC7; --ember-300:#FAC098; --ember-400:#F7A36F; --ember-500:#F27B33;
+  --ember-600:#F06E22; --ember-700:#EC5823; --ember-800:#C75228; --ember-900:#AD4626; --ember-1000:#903920;
+  /* Green */
+  --amber-100:#FFF6ED; --amber-200:#FBDFC0; --amber-300:#F5C68F; --amber-400:#F1AD59; --amber-500:#F59E0B; --amber-600:#CF8505; --amber-700:#B87608; --amber-800:#8F5B0C; --amber-900:#684104; --amber-1000:#583704;
+  /* Teal */
+  --lagoon-100:#F0F9F9; --lagoon-200:#D5ECEC; --lagoon-300:#B2DCDC; --lagoon-400:#8ACACA; --lagoon-500:#5EB1B1;
+  --lagoon-600:#429393; --lagoon-700:#1B7070; --lagoon-800:#165A5A; --lagoon-900:#114545; --lagoon-1000:#0C3232;
+  /* Blue */
+  --blue-100:#F2F8FC; --blue-200:#DDEBF6; --blue-300:#BBD6EB; --blue-400:#92BCD9; --blue-500:#699EBF;
+  --blue-600:#4782A6; --blue-700:#2E678C; --blue-800:#1C5275; --blue-900:#054866; --blue-1000:#032E42;
+  /* Yellow */
+  --yellow-100:#FFF7E7; --yellow-200:#FFEECB; --yellow-300:#FFE19D; --yellow-400:#FFD56F; --yellow-500:#FFC935;
+  --yellow-600:#F8B62F; --yellow-700:#E6A02B; --yellow-800:#D48B26; --yellow-900:#C17621; --yellow-1000:#AE5F1C;
+  /* Red */
+  --red-100:#FFEFEF; --red-200:#FFCBCC; --red-300:#FFA7A9; --red-400:#FF8386; --red-500:#FF5F62;
+  --red-600:#E0494C; --red-700:#BE3538; --red-800:#9C2426; --red-900:#7A1618; --red-1000:#580C0D;
+  /* Cerulean */
+  --eucalyptus-100:#F1F8F6; --eucalyptus-200:#D3EAE3; --eucalyptus-300:#B6DCD1; --eucalyptus-400:#9ACEC1; --eucalyptus-500:#82C2B2; --eucalyptus-600:#69A496; --eucalyptus-700:#53887B; --eucalyptus-800:#406D62; --eucalyptus-900:#3A5F56; --eucalyptus-1000:#1F3A34;
+  /* Purple */
+  --purple-100:#F8F4FF; --purple-200:#E5D3FF; --purple-300:#CEAEFA; --purple-400:#B388EE; --purple-500:#9A6ED7;
+  --purple-600:#7F58B4; --purple-700:#674497; --purple-800:#50327A; --purple-900:#3B225D; --purple-1000:#271540;
+  /* Neutral */
+  --neutral-0:#FFFFFF; --neutral-100:#FAF9F6; --neutral-200:#F1F1F1; --neutral-300:#E2E3E4; --neutral-400:#CDCFD1;
+  --neutral-500:#C3C6C8; --neutral-600:#9EA3A6; --neutral-700:#676C70; --neutral-800:#4A4F52; --neutral-900:#1B1D1E;
+  --neutral-1000:#000000;
+
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   2. SEMANTIC COLOR
+   Components use these tokens. Never reference a primitive directly.
+   ═════════════════════════════════════════════════════════════════════ */
+:root{
+  /* Text */
+  --text-heading:   var(--spruce-900);
+  --text-body:      var(--neutral-900);
+  --text-muted:     var(--neutral-800);
+  --text-subtle:    var(--neutral-700);   /* Placeholder and helper text */
+  --text-inverse:   var(--neutral-0);
+  --text-on-action: var(--spruce-900);   /* On Amber-500: 6.92:1. White fails at 2.44:1. */
+
+  /* Backgrounds: sit behind everything. The page wash (--background-page) is declared per mood
+     scope in the Elevation block below. */
+  --background-page-base: var(--neutral-100);                                        /* Clean near-white. Where the page wash fades to, and the flat fallback */
+  --background-wash-h:    720px;                                                     /* Height of the mood wash at the top of the page */
+  --background-muted:     var(--neutral-200);                                        /* Flat, neutral areas */
+  --background-inverse:   var(--spruce-900);                                           /* Dark bands, toasts, tooltips */
+  --background-scrim:     color-mix(in srgb, var(--spruce-900) 40%, transparent);      /* Behind dialogs */
+
+  /* Surfaces: layers on a background, from most transparent to solid, then fills that carry meaning. */
+  --surface-control:       color-mix(in srgb, var(--neutral-0) 60%, transparent);   /* Secondary buttons, inputs at rest */
+  --surface-card:          color-mix(in srgb, var(--neutral-0) 74%, transparent);   /* Cards and panels. Pair with --blur-surface */
+  --surface-glass:         color-mix(in srgb, var(--neutral-0) 82%, transparent);   /* Pills, chips, segmented controls, cards at rest */
+  --surface-control-hover: color-mix(in srgb, var(--neutral-0) 85%, transparent);   /* Hovered controls and rows */
+  --surface-raised:        var(--neutral-0);                                        /* Solid white: menus, dialogs, focused inputs, current row */
+  --surface-muted:         var(--neutral-200);
+  --surface-inverse:       var(--spruce-900);
+  --surface-disabled:      var(--neutral-300);
+  --surface-wash:          color-mix(in srgb, var(--spruce-900) 7%, transparent);     /* Hovered menu row, segmented track, progress track */
+  --surface-pressed:       color-mix(in srgb, var(--spruce-900) 10%, transparent);    /* Pressed fill */
+  --overlay-press:         var(--surface-pressed);                                  /* Alias of --surface-pressed, retained for backward compatibility */
+
+  --blur-surface: 16px;   /* Backdrop blur for glass surfaces (cards, header) */
+
+  /* Selected state: solid Spruce-900 with white text. Used by the mode switch, chips, option cards, current row, and nav. */
+  --selected-bg:     var(--spruce-900);
+  --selected-text:   var(--neutral-0);
+  --selected-border: var(--spruce-900);
+
+  /* Progress and links. Prototype values: --c-progress #1B86BA, --c-progress-ink #14658C.
+     Cerulean is for links, progress fills, and counts only. It is not used for heatmaps or data ramps. */
+  --progress:     var(--eucalyptus-700);
+  --progress-ink: var(--eucalyptus-800);
+  --text-link:    var(--art-eucalyptus);   /* Deep Eucalyptus 7.1:1 on white, 6.8:1 on Alabaster (2026-11-28) */
+
+  /* Borders and focus */
+  --border-subtle:  color-mix(in srgb, var(--spruce-900) 10%, transparent);
+  --border-default: color-mix(in srgb, var(--spruce-900) 17%, transparent);
+  --border-strong:  color-mix(in srgb, var(--spruce-900) 35%, transparent);
+  --border-glass:   color-mix(in srgb, var(--neutral-0) 90%, transparent);
+  --border-input:   var(--spruce-500);       /* Choice-control edges: checkbox, radio, switch track. 3.5:1 on white, 3.25:1 on canvas base */
+  --border-card:    color-mix(in srgb, var(--neutral-1000) 10%, transparent);  /* Card, row, and panel edge */
+  --border-field:   color-mix(in srgb, var(--neutral-1000) 16%, transparent);  /* Text field, select, and composer edges, and the standard secondary button edge: the hairline, a step darker than the card edge so it holds on a card. Faint by design: the visible label and focus ring identify the field */
+  /* Deprecated in v0.6.0, removed in the next breaking release. Use --border-card and --border-field. Never give --border-control a new value: it would change every card edge with no error. */
+  --border-control:        var(--border-card);
+  --border-control-strong: var(--border-field);
+  --focus-ring:     var(--spruce-900);
+  --focus-width:    2px;
+  --focus-offset:   2px;
+
+  /* Actions */
+  /* Primary action. Light surfaces: Spruce fill, Alabaster text (15.6:1). Focal moments (dark cards, Scout): Amber fill, Spruce text (7.6:1). Never put both on one surface. */
+  --action-primary-bg:      var(--spruce-900);
+  --action-primary-text:    var(--neutral-100);
+  --action-focal-bg:        var(--amber-500);
+  --action-focal-text:      var(--spruce-900);
+  --action-danger-bg:       var(--red-200);       /* Tinted fill. Matches the error banner surface */
+  --action-danger-text:     var(--red-900);       /* 7.50:1 on Red-200. 7.14:1 under the pressed overlay */
+
+  /* Green marks call-to-action buttons. Solid Amber-500 with Neutral-900 text is the primary action (one per view).
+     The accent tone of the secondary button is the outline version for a call to action that repeats, such as Create campaign on each priority row: fill
+     --surface-raised (solid white), 1px --action-accent-border, label and icon --action-accent-text, standard overlay. */
+  --action-accent-border:   var(--amber-700);     /* Secondary accent-tone border. 3.73:1 on white, 3.66:1 on a card */
+  --action-accent-text:     var(--amber-800);     /* Secondary accent-tone label and icon. 5.70:1 on white */
+  --action-inverse-border:  color-mix(in srgb, var(--neutral-0) 50%, transparent);   /* Secondary inverse-tone border. 3.56:1 on #0F4F5B, 4.80:1 on Spruce-900 */
+
+  /* Interaction overlay. Hover and pressed paint one translucent layer over the unchanged fill.
+     Values are percentages of the ink color: Neutral-1000 for all variants, Red-400 for danger.
+     Pressed also scales to .98. */
+  --interaction-ink:        var(--neutral-1000);
+  --interaction-ink-danger: var(--red-400);
+  --interaction-ink-inverse: var(--neutral-0);   /* On selected (Spruce-900) fills */
+  --interaction-hover:      5;
+  --interaction-pressed:    10;
+  --press-scale:            .98;
+  --action-on-inverse:      var(--amber-400);   /* Action text on Spruce-900 (toast). 7.89:1 */
+  --scrim:                  var(--background-scrim);
+  --action-disabled-bg:     var(--neutral-300);
+  --action-disabled-text:   var(--neutral-700);
+
+  /* Feedback roles: solid = fill and border, surface = background, ink = text on the surface,
+     icon = non-text graphics on the surface. Values follow the Product/UI palette usage list (Oct 13).
+     Names: neutral, info, success, warning, error. "Danger" is reserved for destructive actions (--action-danger-*). */
+  --error-solid:  var(--red-700);           --error-surface:  var(--red-200);    --error-ink:  var(--red-900);   --error-icon:  var(--red-700);
+  --warning-solid: var(--yellow-600);        --warning-surface: var(--yellow-200); --warning-ink: var(--neutral-900); --warning-icon: var(--yellow-900); /* Icon: 3.12:1 on Yellow-200 */
+  --info-solid:    var(--blue-800);          --info-surface:    var(--blue-200);   --info-ink:    var(--blue-900);  --info-icon:    var(--blue-800);  /* Matches the platform banner. The usage list's #BBD6EB (Blue-300) is the hover step */
+  --success-solid: var(--lagoon-700);          --success-surface: var(--lagoon-200);   --success-ink: var(--lagoon-900);  --success-icon: var(--lagoon-700);  /* Teal is success feedback. Green marks calls to action, never feedback. Teal also carries the data ramp (see Decisions) */
+
+  /* Banner hover surfaces (interactive banners only): one step darker than rest, matching the platform banner. */
+  --error-surface-hover:  var(--red-300);
+  --warning-surface-hover: var(--yellow-300);
+  --warning-icon-hover:    var(--yellow-1000);   /* Yellow-900 is 2.81:1 on Yellow-300. Yellow-1000 is 3.7:1 */
+  --info-surface-hover:    var(--blue-300);
+  --success-surface-hover: var(--lagoon-300);
+  /* Neutral: banner type with no urgency. Border Spruce-300, title and body Neutral-900. */
+  --neutral-surface: var(--neutral-0);  --neutral-surface-hover: var(--blue-200);
+  --neutral-ink: var(--neutral-900);    --neutral-icon: var(--spruce-900);   --neutral-border: var(--spruce-300);
+
+  /* Category: groups such as team or content type. Never status. surface = fill, ink = text and icon.
+     None of these hues overlaps a status color. The chromatic surfaces are the 200 step at 50% over white,
+     so category stays quieter than status. More than four categories needs a different separation
+     from status, such as solid status fills and tinted category fills (see Decisions). */
+  --category-purple-surface:   var(--surface-sage-tint);   --category-purple-ink:   var(--text-eucalyptus);   /* calm category pills: one Sage Mist and Eucalyptus set for every type */
+  --category-ember-surface:   var(--surface-sage-tint);   --category-ember-ink:   var(--text-eucalyptus);
+  --category-eucalyptus-surface: var(--surface-sage-tint);   --category-eucalyptus-ink: var(--text-eucalyptus);
+  /* Identity tokens (v0.7.1). Sage Mist and Eucalyptus carry calm labels; Stone is a quiet overlay for progress. */
+  --surface-sage-tint:#E6EFEA;   /* Soft Sage Mist: category pills and the ground of card artwork. Eucalyptus text on it is 6.1:1 */
+  --text-eucalyptus:#3A5F56;     /* Deep Eucalyptus text on Sage Mist or Alabaster */
+  --surface-stone:#F5F3EC;       /* subtle progress overlays; Eucalyptus on it is 6.4:1 */
+  /* Artwork palette. Amber is a single small dot, under 5% of any illustration. */
+  --art-spruce:#0E2229; --art-eucalyptus:#3A5F56; --art-sage:#DCE7E3; --art-mist:#E6EFEA; --art-stone:#F5F3EC; --art-sage-mid:#8CA89E; --art-alabaster:#FAF9F6; --art-amber:#F59E0B;
+  /* Card wash accents (v0.7.2). Three muted hues for gentle gradient washes, each fading into Warm Alabaster. A wash starts at 30% of the hue (the -start token, precomputed) and is Alabaster by 75% of the card, so Spruce ink stays 11.4:1 or better on the strongest stop and Eucalyptus text 5.0:1 or better. Never put Alabaster text on a wash, and never use the raw hue as a fill behind text (Spruce on the raw hues is 4.9:1 to 7.8:1, Alabaster on them is 2.0:1 to 3.2:1). A wash is never an action: the primary CTA stays Spruce or Amber, and Amber stays at or under 5%. */
+  --wash-terracotta-hue:#C47A5A;  --wash-terracotta-start:#EAD3C7;   /* Baked Clay Terracotta: milestone and playbook cards. Spruce on start 11.4:1 */
+  --wash-slate-hue:#7B96A4;       --wash-slate-start:#D4DBDD;        /* Misty Slate Blue: focus, planning and analytical cards. Spruce on start 11.7:1 */
+  --wash-blush-hue:#D9A7A0;       --wash-blush-start:#F0E0DC;        /* Soft Blushed Clay: check-in and reflection cards. Spruce on start 12.8:1 */
+  --wash-terracotta: linear-gradient(160deg, var(--wash-terracotta-start) 0%, var(--neutral-100) 75%);
+  --wash-slate:      linear-gradient(160deg, var(--wash-slate-start) 0%, var(--neutral-100) 75%);
+  --wash-blush:      linear-gradient(160deg, var(--wash-blush-start) 0%, var(--neutral-100) 75%);
+  --category-neutral-surface:  var(--neutral-200);   --category-neutral-ink:  var(--neutral-900);
+
+  /* Count: the number pill. White on Eucalyptus-800 is 5.88:1. Spruce-900 disappears on selected rows. */
+  --count-surface: var(--eucalyptus-800);  --count-ink: var(--neutral-0);
+
+  /* Inverse surfaces: Spruce-900 panels (--surface-inverse, plus the fixed gradient below).
+     Worst-case contrast is measured at the gradient's lightest pixel, #0F4F5B.
+     Never put Cerulean text on an inverse surface: Eucalyptus-800 on Spruce-900 is 2.59:1.
+     Cerulean is allowed there only as a graphic (--progress-on-inverse). */
+  --text-inverse-muted:   var(--neutral-300);   /* Secondary text on inverse. 7.14:1 */
+  --progress-on-inverse:  var(--eucalyptus-300);  /* Progress fills on inverse. 6.16:1 on #0F4F5B, 3.61:1 against the track at its lightest */
+  --focus-ring-inverse:   var(--neutral-0);     /* 2px ring on inverse surfaces */
+  --surface-inverse-gradient:
+    radial-gradient(circle at 92% 8%,  color-mix(in srgb, var(--eucalyptus-800) 60%, transparent) 0, transparent 46%),
+    radial-gradient(circle at 70% 120%, color-mix(in srgb, var(--eucalyptus-700) 22%, transparent) 0, transparent 50%);
+                                                /* Fixed, not mood-driven. Paint it over --surface-inverse */
+
+  /* Delta: change over time. Not status. Arrow = direction of movement, color = valence (set per metric, so a
+     falling lower-is-better metric is green), number = signed, with a true minus (U+2212).
+     Arrows mean movement over time only. A gap against a peer or benchmark median shows the signed number with no arrow.
+     Color applies to the arrow and the signed number only. Supporting words stay --text-muted.
+     Exception: on an inverse card the whole line is colored (arrow, number, and words). Nowhere else.
+     Never for badges, banners, or progress. Delta text is Amber-800 (Amber-500 is a fill and fails as text). */
+  --delta-good-ink:    var(--art-eucalyptus);    --delta-good-on-inverse:    var(--eucalyptus-300);   /* Eucalyptus 7.1:1 on white / Sage 11.1:1 on Spruce (2026-11-28, was teal) */
+  --delta-bad-ink:     var(--red-700);      --delta-bad-on-inverse:     var(--red-300);     /* 5.59:1 on white / 4.96:1 on #0F4F5B */
+  --delta-neutral-ink: var(--neutral-700);  --delta-neutral-on-inverse: var(--neutral-300); /* 5.31:1 on white / 7.14:1 on #0F4F5B */
+
+  /* Data visualization. Sequential ramp (Teal): each step carries its own text color (--viz-seq-N-ink),
+     which flips from Spruce-900 to white at step 4. Cerulean is not used for data.
+     Adjacent steps are close in value (1 to 2 is 1.39:1, 2 to 3 is 1.69:1, 3 to 4 is 3.18:1, 4 to 5 is 1.74:1),
+     so separate neighbors with a 2px gap or a 2px surface-colored line, and always show the number.
+     Teal is also the Success feedback color, so the ramp is for values and never signals status. */
+  --viz-seq-1: var(--lagoon-100);  --viz-seq-1-ink: var(--spruce-900);   /* 14.2:1 */
+  --viz-seq-2: var(--lagoon-300);  --viz-seq-2-ink: var(--spruce-900);   /* 10.3:1. Also Mastery "In development" */
+  --viz-seq-3: var(--lagoon-500);  --viz-seq-3-ink: var(--spruce-900);   /* 6.1:1 */
+  --viz-seq-4: var(--lagoon-800);  --viz-seq-4-ink: var(--neutral-0);  /* 7.9:1 */
+  --viz-seq-5: var(--lagoon-1000); --viz-seq-5-ink: var(--neutral-0);  /* 13.8:1 */
+  --viz-fill:   var(--spruce-900);        /* Filled marks: gauge segments, mastered cells, low-score dots. Not --selected-bg or --surface-inverse */
+  --viz-track:  var(--surface-wash);    /* Unfilled track */
+  --viz-range:  var(--spruce-500);        /* Range band, such as the peer range. 3.53:1 on white */
+  --viz-marker: var(--selected-bg);     /* Point marker on a range */
+  --viz-track-on-inverse:  color-mix(in srgb, var(--neutral-0) 20%, transparent);   /* White at 20%. Decorative: 1.87:1 on Spruce-900 and 1.71:1 on #0F4F5B, so the fill must carry the value */
+  --viz-range-on-inverse:  var(--spruce-400);   /* 6.73:1 on Spruce-900 */
+  --viz-marker-on-inverse: var(--neutral-0);
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   MOOD THEME LAYER
+   A mood changes three things: the orb, the page background gradient, and the
+   shadow tint. Nothing else changes. Selected states, links, progress, focus, and
+   all controls stay constant. Set data-mood on html, body, or any container.
+   The dashboard sets data-mood="coach" on <html>.
+   Prototype equivalents: orb = --o1..3, background = the atmosphere shader's
+   four colors per mood, shadow = --sh.
+   ═════════════════════════════════════════════════════════════════════ */
+@property --orb-1{syntax:'<color>';inherits:true;initial-value:#CAEBD5}
+@property --orb-2{syntax:'<color>';inherits:true;initial-value:#7ACC94}
+@property --orb-3{syntax:'<color>';inherits:true;initial-value:#2CA3DC}
+@property --shadow-tint{syntax:'<color>';inherits:true;initial-value:#3B225D}
+@property --canvas-1{syntax:'<color>';inherits:true;initial-value:#BBD6EB}
+@property --canvas-2{syntax:'<color>';inherits:true;initial-value:#E5D3FF}
+@property --canvas-3{syntax:'<color>';inherits:true;initial-value:#DDEBF6}
+@property --canvas-base{syntax:'<color>';inherits:true;initial-value:#F8F4FF}
+
+:root,
+[data-mood="talk"],[data-mood="nurture"]{            /* Talk (concept name: Nurture) */
+  --orb-1: var(--amber-200);  --orb-2: var(--amber-400);  --orb-3: var(--eucalyptus-600);
+  --shadow-tint: var(--purple-900);
+  --canvas-1: var(--blue-300);  --canvas-2: var(--purple-200);  --canvas-3: var(--blue-200);  --canvas-base: var(--purple-100);
+}
+[data-mood="morning"]{                                /* Talk: home screen after day 7 */
+  --orb-1: var(--amber-200);  --orb-2: var(--amber-400);  --orb-3: var(--eucalyptus-600);
+  --shadow-tint: var(--blue-800);
+  --canvas-1: var(--blue-300);  --canvas-2: var(--amber-200);  --canvas-3: var(--purple-200);  --canvas-base: var(--blue-100);
+}
+[data-mood="coach"]{
+  --orb-1: var(--lagoon-200);   --orb-2: var(--lagoon-500);   --orb-3: var(--eucalyptus-700);
+  --shadow-tint: var(--lagoon-800);
+  --canvas-1: var(--lagoon-300);  --canvas-2: var(--amber-200);  --canvas-3: var(--blue-300);  --canvas-base: var(--lagoon-100);
+}
+[data-mood="rehearse"]{
+  --orb-1: var(--ember-200); --orb-2: var(--ember-400); --orb-3: var(--red-400);
+  --shadow-tint: var(--ember-1000);
+  --canvas-1: var(--ember-200);  --canvas-2: var(--ember-100);  --canvas-3: var(--ember-100);  --canvas-base: var(--neutral-100);
+}
+[data-mood="content"]{                                /* Reading and hush states */
+  --orb-1: var(--amber-200);  --orb-2: var(--amber-400);  --orb-3: var(--eucalyptus-600);
+  --shadow-tint: var(--eucalyptus-1000);
+  --canvas-1: var(--blue-100);  --canvas-2: var(--neutral-100);  --canvas-3: var(--blue-100);  --canvas-base: var(--neutral-100);
+}
+
+/* Page background. Use var(--background-page) or this helper class. */
+.mood-canvas{background:var(--background-page)}
+
+/* Card wash helpers (v0.7.2). Add to a light card; ink stays the normal text color. */
+.wash-terracotta{background:var(--wash-terracotta)}
+.wash-slate{background:var(--wash-slate)}
+.wash-blush{background:var(--wash-blush)}
+
+/* ═════════════════════════════════════════════════════════════════════
+   ELEVATION, BACKGROUND GRADIENT, AND LAYERING
+   Declared on every mood scope so nested scopes recompute. Shadows take their tint
+   from the active mood, so they never look grey on a colored background. The page
+   wash reads the four canvas stops and fades into --background-page-base over
+   --background-wash-h. Rest and hover shadows are constant navy.
+   ═════════════════════════════════════════════════════════════════════ */
+:root,[data-mood]{
+  --background-header: color-mix(in srgb, var(--canvas-base) 70%, transparent);   /* Sticky bars. Pair with --blur-surface. Declared per mood scope so it follows --canvas-base */
+  --background-header-solid: color-mix(in srgb, var(--canvas-base) 94%, transparent);   /* Sticky bars on pages with inverse panels, where 70% turns muddy gray. Pair with --blur-surface. Also per mood scope */
+  --background-page:
+    linear-gradient(to bottom, transparent 0%, transparent 30%, var(--background-page-base) 100%) top / 100% var(--background-wash-h) no-repeat,
+    radial-gradient(60% 100% at 6% 0%,  var(--canvas-1) 0%, transparent 72%) top / 100% var(--background-wash-h) no-repeat,
+    radial-gradient(60% 90% at 94% 0%,  var(--canvas-2) 0%, transparent 72%) top / 100% var(--background-wash-h) no-repeat,
+    radial-gradient(55% 70% at 28% 36%, var(--canvas-3) 0%, transparent 72%) top / 100% var(--background-wash-h) no-repeat,
+    linear-gradient(var(--canvas-base), var(--canvas-base)) top / 100% var(--background-wash-h) no-repeat,
+    var(--background-page-base);
+  --elev-1: 0 1px 2px 0 color-mix(in srgb, var(--shadow-tint) 9%, transparent);
+  --elev-2: 0 1px 2px 0 color-mix(in srgb, var(--shadow-tint) 7%, transparent),
+            0 10px 24px -12px color-mix(in srgb, var(--shadow-tint) 28%, transparent);
+  --elev-3: 0 2px 4px 0 color-mix(in srgb, var(--shadow-tint) 6%, transparent),
+            0 30px 60px -24px color-mix(in srgb, var(--shadow-tint) 40%, transparent);
+  --elev-rest:  0 1px 2px 0 color-mix(in srgb, var(--spruce-900) 5%, transparent);
+  --elev-hover: 0 2px 6px 0 color-mix(in srgb, var(--spruce-900) 16%, transparent);
+}
+
+/* Elevation recipes: surface, border, shadow, blur, and radius combined. */
+.elevation-0{background:var(--surface-control);border:1px solid var(--border-card);border-radius:var(--radius-md)}
+.elevation-1{background:var(--surface-glass);border:1px solid var(--border-subtle);box-shadow:var(--elev-1);border-radius:var(--radius-pill)}
+.elevation-2{background:var(--surface-card);border:1px solid var(--border-glass);box-shadow:var(--elev-2);border-radius:var(--radius-xl);-webkit-backdrop-filter:blur(var(--blur-surface));backdrop-filter:blur(var(--blur-surface))}
+.elevation-3{background:var(--surface-raised);border:1px solid var(--border-subtle);box-shadow:var(--elev-3);border-radius:var(--radius-lg)}
+.elevation-hover{box-shadow:var(--elev-hover)}   /* Deprecated. Hover uses the interaction overlay. */
+
+/* Layering (z-index). Use these tokens, never raw numbers. */
+:root{
+  --z-base: 0;  --z-raised: 10;  --z-sticky: 20;  --z-dropdown: 40;
+  --z-scrim: 60;  --z-dialog: 70;  --z-toast: 80;  --z-tooltip: 90;
+}
+
+
+/* ═════════════════════════════════════════════════════════════════════
+   3. TYPOGRAPHY
+   Type scale: 12 · 14 · 16 · 20 · 24 fixed, then three fluid steps (28–36, 32–48, 40–64).
+   Fluid steps scale between 360px and 1440px viewports.
+   Line heights sit on a 4px grid. Values are in px; convert to rem (16px root) at build.
+   ═════════════════════════════════════════════════════════════════════ */
+:root{
+  --font-sans:  "Source Sans 3","Source Sans Pro",system-ui,sans-serif;
+  --font-serif: "Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+
+  --fs-xs:  12px;                               --lh-xs: 16px;
+  --fs-sm:  14px;                               --lh-sm: 20px;
+  --fs-md:  16px;                               --lh-md: 24px;
+  --fs-lg:  20px;                               --lh-lg: 28px;   /* Serif reading text uses 32px */
+  --fs-xl:  24px;                               --lh-xl: 32px;
+  --fs-2xl: clamp(28px, 25.33px + 0.741vw, 36px);   --lh-2xl: 1.2;
+  --fs-3xl: clamp(32px, 26.67px + 1.481vw, 48px);   --lh-3xl: 1.1;
+  --fs-4xl: clamp(40px, 32px + 2.222vw, 64px);      --lh-4xl: 1.05;
+
+  --fw-regular: 400;  --fw-medium: 500;  --fw-semibold: 600;  --fw-bold: 700;
+
+  --tracking-display: -0.025em;  --tracking-h1: -0.02em;  --tracking-h2: -0.015em;
+  --tracking-h3: -0.01em;        --tracking-overline: 0.08em;
+}
+/* Text styles. Serif carries voice (display, headings, Scout's speech). Sans carries the UI.
+   Color: headings use --text-heading (Spruce-900), body and reading text use --text-body (Neutral-900),
+   captions and overlines use --text-muted (Neutral-800). */
+.t-display {font:var(--fw-medium)   var(--fs-4xl)/var(--lh-4xl) var(--font-serif);letter-spacing:var(--tracking-display);color:var(--text-heading)}
+.t-h1      {font:var(--fw-medium)   var(--fs-3xl)/var(--lh-3xl) var(--font-serif);letter-spacing:var(--tracking-h1);color:var(--text-heading)}
+.t-h2      {font:var(--fw-medium)   var(--fs-2xl)/var(--lh-2xl) var(--font-serif);letter-spacing:var(--tracking-h2);color:var(--text-heading)}
+.t-h3      {font:var(--fw-medium)   var(--fs-xl)/var(--lh-xl)   var(--font-serif);letter-spacing:var(--tracking-h3);color:var(--text-heading)}
+.t-h4      {font:var(--fw-medium)   var(--fs-lg)/var(--lh-lg)   var(--font-serif);color:var(--text-heading)}
+.t-message {font:var(--fw-regular)  var(--fs-lg)/32px           var(--font-serif);color:var(--text-body)}
+.t-lead    {font:var(--fw-regular)  var(--fs-lg)/var(--lh-lg)   var(--font-sans);color:var(--text-body)}
+.t-body    {font:var(--fw-regular)  var(--fs-md)/var(--lh-md)   var(--font-sans);color:var(--text-body)}
+.t-title   {font:var(--fw-semibold) var(--fs-md)/var(--lh-md)   var(--font-sans);color:var(--text-body)}
+.t-label   {font:var(--fw-medium)   var(--fs-sm)/var(--lh-sm)   var(--font-sans);color:var(--text-body)}
+.t-caption {font:var(--fw-regular)  var(--fs-xs)/var(--lh-xs)   var(--font-sans);color:var(--text-muted)}
+.t-overline{font:var(--fw-semibold) var(--fs-xs)/var(--lh-xs)   var(--font-sans);letter-spacing:var(--tracking-overline);text-transform:uppercase;color:var(--text-muted)}
+
+/* ═════════════════════════════════════════════════════════════════════
+   4. SPACE (8pt grid, one 4px half-step)
+   ═════════════════════════════════════════════════════════════════════ */
+:root{
+  --space-0: 0;
+  --space-half: 4px;     /* Tight internal spacing only, such as inside a badge. Icon to label is --control-gap */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+
+  /* Layout roles */
+  --stack-tight: var(--space-1);   /* Related items */
+  --stack:       var(--space-2);   /* Default vertical rhythm */
+  --stack-loose: var(--space-4);   /* Between groups */
+  --inset-card:  var(--space-3);
+  --gutter:      var(--space-3);
+  --section-gap: var(--space-8);
+
+  --header-h: 64px;
+  --col: 800px;                    /* Conversation and reading column width */
+}
+@media (max-width:640px){
+  :root{--gutter:var(--space-2);--section-gap:var(--space-6);--header-h:56px}
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   5. SHAPE
+   ═════════════════════════════════════════════════════════════════════ */
+:root{
+  --radius-xs: 4px;   --radius-sm: 8px;   --radius-md: 12px;
+  --radius-lg: 16px;  --radius-xl: 24px;  --radius-pill: 999px;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   6. MOTION
+   ═════════════════════════════════════════════════════════════════════ */
+:root{
+  --dur-instant: 100ms;   /* Press feedback, toggles */
+  --dur-fast:    200ms;   /* Hover, color, border, shadow */
+  --dur-base:    300ms;   /* Menus, toasts, popovers, card lift */
+  --dur-slow:    500ms;   /* Reveals, view changes, step transitions */
+  --dur-slower:  800ms;   /* Mood and atmosphere shifts, orb morph, entrances */
+  --dur-loop:    1200ms;  /* Activity indicators: typing, spinner, pulse */
+  --dur-ambient: 10s;     /* Breathing loops only */
+  --stagger:     80ms;    /* Delay between siblings */
+
+  --ease-out:    cubic-bezier(.22,.7,.2,1);   /* Default curve: enter, move, hover */
+  --ease-in:     cubic-bezier(.4,0,1,1);      /* Exit */
+  --ease-in-out: cubic-bezier(.65,0,.35,1);   /* Ambient loops, mood shifts */
+}
+@media (prefers-reduced-motion:reduce){
+  :root{
+    --dur-instant:1ms; --dur-fast:1ms; --dur-base:1ms; --dur-slow:1ms; --dur-slower:1ms; --stagger:0ms;
+  }
+  /* Ambient loops must also set animation: none */
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   7. CONTROLS (default and compact)
+   Components use the --control-* tokens. Set data-density="compact" on any container.
+   ═════════════════════════════════════════════════════════════════════ */
+:root{
+  --control-h-default: 36px;   --control-h-compact: 32px;
+  --control-px-default: 12px;  --control-px-compact: 10px;
+  --control-fs-default: var(--fs-sm);  --control-fs-compact: var(--fs-sm);
+  --control-lh-default: var(--lh-sm);  --control-lh-compact: var(--lh-sm);
+  --icon-default: 20px;        --icon-compact: 16px;
+  --icon-large: 32px;          /* Decorative icon size */
+  /* Text typed into fields stays 16px by default so iOS does not zoom on focus. */
+  --field-fs-default: var(--fs-md);    --field-fs-compact: var(--fs-sm);
+  --field-lh-default: var(--lh-md);    --field-lh-compact: var(--lh-sm);
+
+  --control-h:  var(--control-h-default);
+  --control-px: var(--control-px-default);
+  --control-fs: var(--control-fs-default);
+  --control-lh: var(--control-lh-default);
+  --field-fs: var(--field-fs-default);
+  --field-lh: var(--field-lh-default);
+  --field-px: var(--control-px-default);
+  --control-icon: var(--icon-compact);
+  --control-gap: var(--space-1);
+  --control-radius: var(--radius-sm);
+
+  /* Every pressable control uses this scale: 36px default, 32px compact. An invisible hit area
+     extends the tappable box to --hit-target. */
+  --hit-target: 44px;
+}
+[data-density="compact"]{
+  --control-h:  var(--control-h-compact);
+  --control-px: var(--control-px-compact);
+  --control-fs: var(--control-fs-compact);
+  --control-lh: var(--control-lh-compact);
+  --field-fs: var(--field-fs-compact);
+  --field-lh: var(--field-lh-compact);
+  --field-px: var(--control-px-compact);
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   8. COMPONENT TOKENS
+   Component-specific values that no shared token covers.
+   ═════════════════════════════════════════════════════════════════════ */
+:root{
+  --field-radius: var(--radius-sm);                                         --textarea-min-h: 96px;
+  --menu-item-h: 36px;                   --menu-radius: var(--radius-lg);    --menu-inset: var(--space-1);
+  --check-size: 20px;                    --switch-w: 40px;  --switch-h: 24px;  --switch-thumb: 16px;
+  --progress-h: 8px;                     --badge-h: 24px;                      --count-size: 20px;
+  --tooltip-max: 240px;                  --dialog-w: 480px;                  --dialog-pad: var(--space-4);
+  --card-pad: var(--inset-card);         --card-radius: var(--radius-xl);    --card-row-pad: var(--space-2);
+  --tab-h: var(--control-h);             --tab-indicator: 2px;   --label-max: 240px;   /* Chips, pills, tabs, and tags truncate at this width */
+}

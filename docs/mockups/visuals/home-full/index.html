@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home with sprig</title>
+<style>
+:root{--spruce:#0E2229;--alabaster:#FAF9F6;--amber:#F59E0B;--euc:#3A5F56;--muted:#4B5F63}
+*{box-sizing:border-box}body{margin:0;background:#d9d6cf;font-family:Inter,system-ui,sans-serif;color:var(--spruce)}
+.row{display:flex;gap:28px;padding:28px;justify-content:center;flex-wrap:wrap}
+.phone{width:390px;height:844px;background:var(--alabaster);border-radius:36px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,.18);position:relative;display:flex;flex-direction:column}
+.scroll{flex:1;position:relative;overflow:hidden}
+.hero{position:relative}
+.zone{background:var(--spruce);color:var(--alabaster);padding:40px 24px 64px;position:relative}
+.tex{position:absolute;left:0;right:0;top:0;height:100%;mix-blend-mode:screen;background:url(spruce_texture_final.webp) 0 0/100% 100%;pointer-events:none}
+.brand{font:600 15px Georgia,serif;margin-bottom:16px;position:relative}
+.kit{display:flex;align-items:center;gap:10px;margin-bottom:12px;position:relative}.dot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbbf4a,#f59e0b)}
+.kit span{font:400 15px Inter;opacity:.85}
+h1{font:600 28px/1.2 Georgia,serif;margin:0 0 10px;position:relative}
+.msg{font:400 20px/1.35 Georgia,serif;margin:0 0 16px;position:relative}
+.sub{font-size:16px;line-height:1.5;margin:0 0 16px;position:relative}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;position:relative}
+.chip{background:var(--alabaster);color:var(--spruce);border-radius:999px;padding:11px 16px;font-weight:600;font-size:15px}
+.composer{display:flex;justify-content:space-between;align-items:center;border:1.5px solid rgba(250,249,246,.55);border-radius:999px;padding:12px 8px 12px 18px;font-size:15px;color:rgba(250,249,246,.8);position:relative}
+.composer i{width:30px;height:30px;border-radius:50%;background:rgba(250,249,246,.18);display:grid;place-items:center}
+.meta{font-size:14px;opacity:.85;position:relative;margin-bottom:6px}.title{font:600 24px/1.25 Georgia,serif;margin:0 0 6px;position:relative}
+.btn{display:block;text-align:center;font-weight:700;font-size:16px;padding:12px;border-radius:999px;position:relative;margin-top:16px}
+.amber{background:var(--amber);color:var(--spruce)}.dark{background:var(--spruce);color:var(--alabaster)}
+.edge{display:block;width:100%;height:auto;margin-top:-1px}
+.corner{position:absolute;top:-10px;right:-18px;height:150px;opacity:.16;transform:rotate(315deg);pointer-events:none}
+.sprig{position:absolute;right:-10px;bottom:-34px;height:128px;opacity:.55;transform:rotate(10deg);pointer-events:none;z-index:3}
+.page{padding:14px 24px 6px}
+.eyebrow{font-size:14px;color:var(--euc);font-weight:600;margin:10px 0 4px}
+.page .title{font-size:22px}
+.page .small{font-size:14px;color:var(--muted);margin:0}
+.hr{height:1px;background:#dcdad4;margin:10px 0}
+.ack{display:flex;gap:10px;align-items:flex-start;font:400 19px/1.35 Georgia,serif;margin:8px 0}
+.score{display:flex;gap:14px;align-items:flex-end;margin-top:4px}.num{font:600 44px/1 Georgia,serif}
+.bars{margin-top:10px;display:grid;gap:7px}.bar{display:grid;grid-template-columns:90px 1fr 28px;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.bar b{color:var(--spruce);font-weight:600;text-align:right}.track{height:6px;border-radius:3px;background:#e3e1db}.track i{display:block;height:100%;border-radius:3px;background:var(--euc)}
+nav{display:flex;border-top:1px solid #dcdad4;background:var(--alabaster);padding:10px 4px 22px}
+nav a{flex:1;text-align:center;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px}
+nav a.on{color:var(--spruce);font-weight:700}nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav .kd{width:24px;height:24px}
+.composer svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap{text-align:center;font-size:13px;color:#333;margin:8px 0 0;max-width:390px}
+</style></head><body><div class="row" id="root"></div>
+<script>
+const ic={home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',ins:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',path:'<path d="M12 13v8"/><path d="M12 3v3"/><path d="M18 6H5.2a2 2 0 0 0-1.4.6l-1.4 1.4a1 1 0 0 0 0 1.4l1.4 1.4a2 2 0 0 0 1.4.6H18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/>',disc:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',send:'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24">'+ic[k]+'</svg>';
+const nav=ai=>'<nav><a class="on">'+svg('home')+'Home</a><a>'+svg('ins')+'Insights</a>'+(ai?'<a><span class="dot kd"></span>Kit</a>':'')+'<a>'+svg('path')+'Pathway</a><a>'+svg('disc')+'Discover</a></nav>';
+const scores='<div class="score"><div class="num">63</div><div><div style="font-size:16px">Your last session moved Restraint +2.</div><p class="small">Resilience. Estimate, based on your last check and your practice.</p></div></div><div class="bars"><div class="bar">Restraint<div class="track"><i style="width:64%"></i></div><b>64</b></div><div class="bar">Perspective<div class="track"><i style="width:61%"></i></div><b>61</b></div><div class="bar">Composure<div class="track"><i style="width:57%"></i></div><b>57</b></div></div>';
+const next=(btn)=>'<div class="eyebrow">Next up · Part 3 · Composure</div><div class="title">Rehearse: give feedback to Dana</div><p class="small">10 min · Practice</p><div class="btn '+btn+'" style="margin-top:14px">Continue</div>';
+const hero=(z,sp)=>'<div class="hero"><div class="zone"><div class="tex"></div><img class="corner" alt="" src="vz_twig2_light.svg">'+z+'</div><img class="edge" src="home_edge_final.webp" alt="" width="1200" height="146">'+(sp?'<img class="sprig" alt="" src="vz_twig2_mid.svg">':'')+'</div>';
+const P=[
+['1. Check-in',hero('<div class="brand">Fieldcraft</div><div class="kit"><span class="dot"></span><span>Kit</span></div><h1>Good morning, Sam</h1><p class="msg">On Thursday you planned to use SBI with Dana. How did it go?</p><div class="chips"><span class="chip">Went well</span><span class="chip">Not yet</span><span class="chip">Tell me more</span></div><div class="composer">Reply to Kit<i>'+svg('send')+'</i></div>')+'<div class="page">'+next('dark')+'<div class="hr"></div>'+scores+'</div>',1],
+['2. After you reply',hero('<div class="brand">Fieldcraft</div><div class="kit"><span class="dot"></span><span>Kit</span></div><p class="msg" style="font-size:22px">Good to hear. I will note that for Restraint.</p><div class="meta" style="margin-top:26px">Next up · Part 3 · Composure</div><div class="title" style="font-size:26px">Rehearse: give feedback to Dana</div><div class="meta">10 min · Practice</div><div class="btn amber">Continue</div><div class="composer" style="margin-top:14px">Reply to Kit<i>'+svg('send')+'</i></div>')+'<div class="page">'+scores+'</div>',1],
+['3. Back after weeks',hero('<div class="brand">Fieldcraft</div><div class="kit"><span class="dot"></span><span>Kit</span></div><h1>Welcome back, Sam.</h1><p class="sub">Last time you were working on Restraint. Want a two-minute step to pick it back up?</p><div class="chips"><span class="chip">Yes, a short one</span><span class="chip">Something else</span></div><div class="composer">Reply to Kit<i>'+svg('send')+'</i></div>')+'<div class="page"><div class="eyebrow">Or pick up where you left off · Part 3</div><div class="title">Rehearse: give feedback to Dana</div><p class="small">10 min · Practice</p><div class="btn dark" style="margin-top:14px">Continue</div><div class="hr"></div><p style="font-size:16px;margin:0">Your scores are as you left them.</p></div>',1],
+['4. AI off',hero('<div class="brand">Fieldcraft</div><h1>Good morning, Sam</h1><div class="meta" style="margin-top:20px">Next up · Part 3 · Composure</div><div class="title" style="font-size:28px">Rehearse: give feedback to Dana</div><div class="meta">10 min · Walkthrough</div><div class="btn amber">Continue</div><div style="height:30px"></div>')+'<div class="page">'+scores+'</div>',0]];
+document.getElementById('root').innerHTML=P.map(p=>'<div><div class="phone"><div class="scroll">'+p[0+1]+'</div>'+nav(p[2])+'</div><p class="cap">'+p[0]+'</p></div>').join('');
+</script></body></html>

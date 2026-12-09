@@ -1,0 +1,226 @@
+/* ---------- rehearse ---------- */
+.rbar{min-height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:var(--space-1) var(--space-2) var(--space-1) var(--space-3)}
+.rbar>.btn{flex:none;height:var(--hit-target,44px);padding:0 var(--space-3)}   /* Finish: top right, 44px tall, one word (it was "End and get feedback") */
+.rchips{display:flex;padding:0 var(--space-3) var(--space-1)}
+.persona{display:flex;align-items:center;gap:12px;min-width:0;text-align:left}
+.persona .pt{display:flex;flex-direction:column;min-width:0}
+.persona .orb{width:40px;height:40px;flex:none;margin:0}
+.persona b{font:var(--fw-sans-semibold,var(--fw-semibold)) var(--fs-md)/22px var(--font-sans);color:var(--text-heading)}
+.persona small{font:var(--fw-sans-regular,var(--fw-regular)) var(--fs-xs)/var(--lh-xs) var(--font-sans);color:var(--text-muted)}
+/* the scenario is context, not a control: a plain line under the bar with a hairline, no pill */
+.scene{margin:0 var(--space-3);padding:var(--space-1) 0;border-top:1px solid var(--border-subtle);display:flex;align-items:baseline;gap:var(--space-1);font:var(--fw-sans-medium,var(--fw-medium)) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-heading)}
+.scene small{font:var(--fw-sans-semibold,var(--fw-semibold)) var(--fs-xs)/var(--lh-xs) var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle)}
+.scene span:last-child{font-variant-numeric:tabular-nums;color:var(--text-heading)}
+.rthread{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:var(--space-2) var(--space-3);scrollbar-width:none}
+.rthread>:first-child{margin-top:auto}
+.m-char{align-self:flex-start;max-width:84%;background:var(--surface-raised);border:1px solid var(--border-card);border-radius:var(--radius-xs) var(--radius-xl) var(--radius-xl) var(--radius-xl);padding:12px var(--space-2);font:var(--fw-sans-regular,var(--fw-regular)) var(--fs-md)/var(--lh-md) var(--font-sans);box-shadow:var(--elev-1)}
+.m-char .who{display:block;font:var(--fw-sans-semibold,var(--fw-semibold)) var(--fs-xs)/var(--lh-xs) var(--font-sans);color:var(--text-muted);margin-bottom:2px}
+.m-whisper{align-self:center;max-width:94%;border:1.5px dashed var(--hint-border,var(--border-strong));border-radius:var(--radius-lg);padding:12px var(--space-2);background:var(--hint-surface,var(--surface-card));font:var(--fw-serif-regular,var(--fw-regular)) var(--fs-note,var(--fs-md))/var(--lh-note,var(--lh-md)) var(--font-serif);letter-spacing:0;color:var(--text-body)}
+
+.rdock{transition:padding-bottom var(--dur-base) var(--ease-out);padding:0 0 var(--space-3)}
+/* Trust note under every AI composer: what is private, and what Scout is and is not */
+.trust{margin:var(--space-1) var(--space-3) var(--space-1);text-align:center;text-wrap:balance;font:var(--fw-sans-regular,var(--fw-regular)) var(--fs-xs)/16px var(--font-sans);color:var(--text-muted)}   /* 16px line height (4px grid), a step under --lh-xs: two short lines read as one footnote */
+.tr-l{display:block}
+.tr-l+.tr-l{margin-top:var(--space-half)}
+.tr-i{display:inline-flex;vertical-align:-2px;margin-right:var(--space-half)}
+.tr-i svg{width:14px;height:14px}
+
+.trust b{font-weight:inherit;color:inherit}   /* "Private to you." reads as part of the sentence, not a headline */
+.rchips .chip svg{color:var(--hint-label,currentColor)}
+
+/* ---------- sheets ---------- */
+.scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;visibility:hidden;transition:opacity var(--dur-base) var(--ease-out),visibility 0s var(--dur-base);z-index:var(--z-scrim)}
+.scrim.on{opacity:1;visibility:visible;transition-delay:0s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow-y:auto;background:var(--surface-raised);box-shadow:var(--elev-3);border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:12px var(--space-3) var(--space-5);transform:translateY(105%);transition:transform var(--dur-slow) var(--ease-out);z-index:var(--z-dialog);scrollbar-width:none}
+.sheet.on{transform:none}
+.grab{display:block;position:relative;z-index:1;width:96px;height:44px;margin:-11px auto -20px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.grab::before{content:"";position:absolute;left:50%;top:11px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--border-default)}
+.grab:focus-visible{outline:2px solid var(--spruce-900);outline-offset:-6px;border-radius:12px}
+.sheet h2{font:var(--fw-display,var(--fw-medium)) var(--fs-3xl)/var(--lh-3xl) var(--font-display);letter-spacing:var(--tracking-h1);color:var(--text-heading);margin:0 0 var(--space-half)}
+.sheet .sub{margin:0;font:var(--fw-sans-regular,var(--fw-regular)) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-muted)}
+.q{font:var(--fw-sans-semibold,var(--fw-semibold)) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-heading);margin:var(--space-3) 0 var(--space-1)}
+.opts{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.opts.seg{display:grid;grid-template-columns:repeat(3,1fr)}
+.opt{display:inline-flex;align-items:center;justify-content:center;min-height:var(--chip-h,0);border:1px solid var(--border-default);background:var(--surface-glass);border-radius:var(--radius-pill);padding:8px var(--chip-px,16px);font:var(--fw-sans-medium,var(--fw-medium)) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-body)}
+.else-field{margin-top:12px}
+.fld{width:100%;height:var(--field-h,var(--hit-target));border:1px solid var(--border-field);border-radius:var(--field-radius);background:var(--surface-control);padding:0 var(--space-2);font:var(--fw-sans-regular,var(--fw-regular)) var(--field-fs-default)/var(--field-lh-default) var(--font-sans);color:var(--text-body);outline:none}
+.fld::placeholder{color:var(--text-subtle)}
+.fld:focus{background:var(--surface-raised);border-color:var(--focus-ring)}
+.sheet .btn.block{margin-top:var(--space-3)}
+.sheet .btn.block+.btn.block{margin-top:var(--space-1)}
+.db{display:flex;gap:12px;padding:var(--space-2) 0;border-bottom:1px solid var(--border-subtle)}
+.db[hidden]{display:none}
+.db i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--art-eucalyptus)}
+.db b{display:block;font:var(--fw-sans-semibold,var(--fw-semibold)) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-heading)}
+.db span{font:var(--fw-sans-regular,var(--fw-regular)) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-muted)}
+.db.plain span{font:var(--fw-sans-regular,var(--fw-regular)) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-heading)}
+
+.toast{position:absolute;top:calc(var(--safe-top) + 8px);left:50%;transform:translate(-50%,-14px);background:var(--background-inverse);color:var(--text-inverse);border-radius:var(--radius-md);padding:10px var(--space-2);font:var(--fw-sans-medium,var(--fw-medium)) var(--fs-sm)/var(--lh-sm) var(--font-sans);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out),visibility 0s;z-index:var(--z-toast)}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ---------- Short Reads reader ---------- */
+.screen[data-read="serif"]{--rw:var(--fw-serif-regular,var(--fw-regular));--rf:var(--font-serif);--rs:var(--fs-read-serif,19px);--rl:var(--lh-read-serif,30px);--rls:0}
+.screen[data-read="sans"]{--rw:var(--fw-sans-regular,var(--fw-regular));--rf:var(--font-sans);--rs:var(--fs-read-sans,18px);--rl:var(--lh-read-sans,28px);--rls:var(--ls-read-sans,0)}
+.tag.tag-m{background:var(--category-eucalyptus-surface);color:var(--category-eucalyptus-ink)}
+.art-bar{height:56px;flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 var(--space-1)}
+.art-kind{text-align:center;font:var(--fw-sans-semibold,var(--fw-semibold)) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-heading)}
+.art-prog{height:3px;flex:none;margin:0 var(--space-3);border-radius:var(--radius-pill);background:var(--viz-track);overflow:hidden}
+.art-prog i{display:block;height:100%;width:0;border-radius:inherit;background:var(--progress)}
+.art-scroll{flex:1;min-height:0;overflow-y:auto;position:relative;padding:var(--space-3) var(--space-3) var(--space-6);scrollbar-width:none}
+.art-scroll::-webkit-scrollbar{display:none}
+.art-title{font:var(--fw-hero,var(--fw-medium)) var(--fs-3xl)/var(--lh-3xl) var(--font-display);letter-spacing:var(--tracking-h1);color:var(--text-heading);margin:0 0 var(--space-1)}
+.art-meta{margin:0 0 var(--space-3);font:var(--fw-sans-regular,var(--fw-regular)) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-muted)}
+.art-media{margin:0 0 var(--space-3)}
+.art-media:empty{display:none}
+.art-body{font-weight:var(--rw,400);font-family:var(--rf);font-size:var(--rs);line-height:var(--rl);letter-spacing:var(--rls);color:var(--text-body)}
+.art-body p{margin:0 0 calc(var(--rl)*.6)}
+.art-body h2{font:var(--fw-title,var(--fw-medium)) var(--fs-xl)/var(--lh-xl) var(--font-display);letter-spacing:var(--tracking-h3);color:var(--text-heading);margin:calc(var(--rl)*1.1) 0 calc(var(--rl)*.3)}
+.art-body ul{list-style:none;margin:0 0 calc(var(--rl)*.6);padding:0}
+.art-body li{position:relative;padding-left:24px;margin:0 0 6px}
+.art-body li::before{content:"";position:absolute;left:5px;top:calc(var(--rl)/2 - 3px);width:6px;height:6px;border-radius:50%;background:var(--text-subtle)}
+.art-body a{color:var(--text-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.art-more{margin-top:var(--space-5)}
+.aud{display:flex;align-items:center;gap:var(--space-2);padding:12px var(--space-2) 12px 12px}
+/* the read-aloud button: green, with a soft halo so it reads as the thing to tap */
+.aud-btn{width:48px;height:48px;border-radius:50%;border:0;background:var(--action-primary-bg);color:var(--action-primary-text);display:grid;place-items:center;flex:none;box-shadow:0 0 0 5px color-mix(in srgb,var(--action-primary-bg) 24%,transparent)}
+.aud-btn svg{width:22px;height:22px;stroke-width:2.4}
+.aud-txt{flex:1;min-width:0}
+.aud-txt b{display:block;font:var(--fw-sans-semibold,var(--fw-semibold)) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-heading)}
+.aud-txt small{font:var(--fw-sans-regular,var(--fw-regular)) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-muted)}
+.aud-bar{height:var(--progress-h);border-radius:var(--radius-pill);background:var(--viz-track);margin-top:8px;overflow:hidden}
+.aud-bar i{display:block;height:100%;width:0;background:var(--progress);border-radius:inherit}
+/* Video: a clean poster, a solid white play button that works on any photo, and a slim player bar with the length. Tapping plays and pauses. */
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:var(--radius-xl);overflow:hidden;text-align:left}
+.vid .vbg{position:absolute;inset:0}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--surface-inverse) 62%,transparent),transparent 45%)}
+.vid .play{position:absolute;left:50%;top:50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--text-inverse) 94%,transparent);color:var(--surface-inverse);box-shadow:0 10px 28px -8px color-mix(in srgb,var(--surface-inverse) 65%,transparent);transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+.vid .play svg{width:26px;height:26px}
+.vid.playing .play{opacity:0;transform:scale(.9)}
+.vid .vctrl{position:absolute;left:16px;right:14px;bottom:12px;z-index:2;display:flex;align-items:center;gap:10px;color:var(--text-inverse);font:var(--fw-sans-medium,var(--fw-medium)) var(--fs-xs)/var(--lh-xs) var(--font-sans);font-variant-numeric:tabular-nums}
+.vid .vtrack{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--text-inverse) 38%,transparent);overflow:hidden}
+.vid .vtrack i{display:block;height:100%;width:0;border-radius:inherit;background:var(--text-inverse)}
+.vid .vfs{display:inline-flex}
+.vid .vfs svg{width:16px;height:16px}
+/* the same white circle, small, on a video's thumbnail */
+.cthumb .vp{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--text-inverse) 94%,transparent);color:var(--surface-inverse);box-shadow:0 4px 12px -3px color-mix(in srgb,var(--surface-inverse) 60%,transparent)}
+.cthumb .vp svg{width:13px;height:13px}
+.art-hero{margin:0 0 var(--space-3)}
+.art-hero:empty{display:none}
+.art-hero-img{aspect-ratio:16/9;border-radius:var(--radius-xl)}
+.screen[data-hero="wide"] .art-prog{margin:0;border-radius:0}
+.screen[data-hero="wide"] .art-scroll{padding-top:0}
+.screen[data-hero="wide"] .art-hero{margin:0 calc(var(--space-3)*-1) var(--space-3)}
+.screen[data-hero="wide"] .art-hero-img,.screen[data-hero="wide"] .vid{border-radius:0}
+.art-skel i{display:block;height:12px;border-radius:6px;background:var(--viz-track);margin:0 0 14px}
+.art-skel i:nth-child(3n){width:78%}.art-skel i:nth-child(5n){width:52%}
+.art-note{margin:0 0 var(--space-2);font:var(--fw-sans-regular,var(--fw-regular)) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-muted)}
+@media (max-width:1000px) and (min-width:521px){.stage{grid-template-columns:1fr;justify-items:center;gap:40px}.notes{max-width:540px}.dev-wrap{position:static}}
+@media (max-width:520px){
+  .screen{--safe-top:calc(env(safe-area-inset-top,0px) + 8px)}
+  body{background:var(--background-page-base)}
+  .stage{display:block;padding:0}
+  .notes,.island,.status,.home-ind{display:none}
+  .dev-wrap{width:100vw;height:100dvh;position:static}
+  .device{width:100vw;height:100dvh;padding:0;border-radius:0;transform:none;box-shadow:none;background:none}
+  .device::after{display:none}
+  .screen{border-radius:0}
+  .screen{--safe-bottom:max(env(safe-area-inset-bottom,0px),12px)}
+}
+@media (prefers-reduced-motion:reduce){.orb,.orb::before,.typing i{animation:none!important}}
+
+/* Scout tab (Focus, AI on), result cards in the thread, loading skeletons */
+.tabs.five{grid-template-columns:repeat(5,1fr)}
+
+.m-results{align-self:stretch;display:flex;flex-direction:column;gap:var(--space-1);margin:var(--space-1) 0}
+.m-results .srow{background:var(--surface-card);border:1px solid var(--border-card);border-radius:var(--card-radius);padding:var(--space-2)}
+.m-seeall{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--hit-target,44px);padding:0 var(--space-2);border:1px solid var(--border-card);border-radius:var(--card-radius);background:none;font:var(--fw-sans-semibold,var(--fw-semibold)) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-link)}
+.m-seeall svg{width:18px;height:18px}
+.skel{display:block;border-radius:var(--radius-xs,6px);background:linear-gradient(90deg,var(--viz-track) 25%,color-mix(in srgb,var(--viz-track) 40%,var(--surface-card)) 50%,var(--viz-track) 75%);background-size:200% 100%;animation:skel 1.4s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.skel-row{pointer-events:none}
+.skl-t{height:16px;width:92%}
+.skl-t.s{width:64%;margin-top:var(--space-1)}
+.skl-m{height:12px;width:40%;margin-top:var(--space-1)}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+
+/* Focus Home with AI on: focusing the field keeps you on Home; the rest of the page dims and a tap on it puts the keyboard away */
+
+/* Scout results: the rest of the results open in place; follow-up chips sit under them */
+.m-more{display:flex;flex-direction:column;gap:var(--space-1)}
+.m-more[hidden]{display:none}
+.m-chips{display:flex;flex-wrap:wrap;gap:var(--space-1);align-self:flex-start;margin:var(--space-1) 0}
+.m-browse{display:inline-flex;align-items:center;gap:var(--space-1);align-self:flex-start;min-height:var(--hit-target,44px);padding:0;border:0;background:none;font:var(--fw-sans-semibold,var(--fw-semibold)) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-link)}   /* the quiet way out of a results thread */
+.m-browse svg{width:18px;height:18px}
+
+/* Capture mode (D-061): ?capture=1 only. Flat 390px frames for a design tool: no Panel, no bezel, no motion. The page runs at its full height; with ?sheet= the frame keeps one phone height so the sheet sits over the page. */
+[data-capture] *{animation:none!important;transition:none!important}
+[data-capture] .stage{display:block;padding:0;min-height:0}
+[data-capture] .notes{display:none}
+[data-capture] .dev-wrap{width:390px;height:auto;position:static}
+[data-capture] .device::after{display:none}
+[data-capture] .device{width:390px;height:auto;padding:0;border-radius:0;box-shadow:none;transform:none}
+[data-capture] .screen{height:auto;min-height:844px;border-radius:0}
+[data-capture]:not([data-sheet]) .view.on{position:relative;inset:auto;min-height:844px}
+[data-capture]:not([data-sheet]) .view:not(.on){display:none}
+[data-capture]:not([data-sheet]) .page{overflow:visible;flex:none}
+[data-capture][data-sheet] .screen{height:844px}
+
+/* Primary button polarity. Light surfaces use the default (Spruce fill, Alabaster text). Focal moments use Amber with Spruce text: dark inverse cards and Scout (the Ask Scout button, the Scout tab and the practice chat). Never both on one surface. */
+.inv,#v-role{--action-primary-bg:var(--action-focal-bg);--action-primary-text:var(--action-focal-text)}
+
+@media (hover:hover){.btn.primary:hover{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--neutral-0) 14%,transparent)}
+  :is(.inv,#v-coach,#v-role) .btn.primary:hover{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--interaction-ink) calc(var(--interaction-hover)*1%),transparent)}}
+.btn.primary:active{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--neutral-0) 22%,transparent)}
+:is(.inv,#v-coach,#v-role) .btn.primary:active{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--interaction-ink) calc(var(--interaction-pressed)*1%),transparent)}
+
+/* Embed mode: ?embed=1 only. Notes panel hidden, phone scaled to the frame by fit(), a slim scenario bar above it. On a phone-width frame the prototype goes full-bleed and the bar is hidden. */
+.ebar,.egate{display:none}
+[data-embed] .notes{display:none}
+[data-embed] .stage{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:12px;min-height:100dvh}
+[data-embed] .dev-wrap{position:relative;top:auto}
+[data-embed] .ebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-1);max-width:720px}
+.ebar-l{font:var(--fw-sans-medium,var(--fw-medium)) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-muted);margin-right:4px}
+.echip{height:var(--hit-target,44px);padding:0 var(--space-2);border-radius:var(--radius-pill);border:1px solid var(--border-field);background:var(--surface-control);color:var(--text-heading);font:var(--fw-sans-medium,var(--fw-medium)) var(--fs-sm)/1 var(--font-sans);cursor:pointer}
+.echip.on{background:var(--art-spruce);border-color:var(--art-spruce);color:var(--art-alabaster)}
+.echip:focus-visible,.egate:focus-visible{outline:3px solid var(--art-eucalyptus);outline-offset:2px}
+[data-embed] .egate,.dev-wrap[data-embed] .egate{display:grid;place-items:center;position:absolute;inset:0;z-index:50;border:0;border-radius:64px;background:color-mix(in srgb,var(--art-spruce) 30%,transparent);cursor:pointer}
+.egate span{display:inline-flex;align-items:center;height:var(--hit-target,44px);padding:0 var(--space-3);border-radius:var(--radius-pill);background:var(--art-spruce);color:var(--art-alabaster);font:var(--fw-sans-semibold,var(--fw-semibold)) var(--fs-md)/1 var(--font-sans)}
+@media (max-width:520px){[data-embed] .ebar,[data-embed] .egate,.dev-wrap[data-embed] .egate{display:none}[data-embed] .stage{display:block;padding:0}}
+
+/* Selected options inside sheets: Sage Mist fill, Eucalyptus text and a 2px Eucalyptus border, so the one Spruce button (the sheet's CTA) stays the single focus. Eucalyptus on Sage Mist is 6.1:1; the border is 7.1:1 on white. Selection is also carried by the border and semibold weight, not colour alone. Filter chips outside sheets keep the Spruce selected state. */
+.sheet .opt.on{background:var(--surface-sage-tint);border:2px solid var(--art-eucalyptus);color:var(--text-eucalyptus)}
+
+/* Rehearse calm-down (2026-11-28): Finish is the one filled Spruce shape with a check icon; everything else on the screen is quieter. Hint card is a ruled note (no dashed box), Dana's bubble and the composer lose their shadows, and "Get a hint" is a text button. */
+.rbar>.btn.secondary{display:inline-flex;align-items:center;gap:8px;background:var(--surface-sage-tint);border:1px solid color-mix(in srgb,var(--art-eucalyptus) 40%,transparent);color:var(--text-eucalyptus)}
+.rbar>.btn svg{width:18px;height:18px}
+#v-role .m-whisper{align-self:stretch;max-width:100%;border:0;border-left:2px solid var(--border-strong);border-radius:0;background:none;padding:var(--space-half) 0 var(--space-half) 14px}
+
+#v-role .m-char{box-shadow:none}
+
+.rdock .rchips .chip{min-height:var(--hit-target,44px);padding:0;border:0;background:none;box-shadow:none;color:var(--text-eucalyptus);font-weight:var(--fw-sans-semibold,var(--fw-semibold))}
+.rdock .rchips .chip svg{color:var(--text-eucalyptus)}
+
+/* Composers (every chat field matches, 2026-11-28): one fixed 30px radius, so the box is a pill at one line and a soft rectangle when taller, with no shape switch. The field is a textarea that grows to 5 lines; its height eases, and the mic and send buttons stay at the bottom. */
+.composer{margin:0 var(--space-2);background:var(--surface-card);border:1px solid var(--border-field);box-shadow:var(--elev-2);-webkit-backdrop-filter:blur(var(--blur-surface));backdrop-filter:blur(var(--blur-surface));display:flex;gap:2px;--composer-radius:30px;border-radius:30px;align-items:flex-end;padding:4px 8px 4px 6px;min-height:0}
+.composer textarea{box-sizing:content-box;display:block;resize:none;width:100%;height:24px;padding:8px 4px;margin:0 0 2px;overflow-y:auto;scrollbar-width:none;font-family:var(--font-sans);line-height:24px;transition:height var(--dur-base) var(--ease-out)}
+.composer textarea::-webkit-scrollbar{display:none}
+.composer .send{margin-bottom:2px}
+.field{position:relative;flex:1;min-width:0;display:flex;align-self:flex-end;align-items:flex-start}
+@media (prefers-reduced-motion:reduce){.composer textarea{transition:none}}
+
+/* Chat bubbles wrap anything, including one long unbroken string, and never push past their max width or the phone edge (2026-11-28). */
+.m-me,.m-char,.m-coach,.m-whisper,.nudge{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+
+/* Discover: 24px from the title to the search row, the same gap Home has between its title and search field (measured 2026-11-28; it was 12px earlier the same day). 16px from the search row to the tabs. The other page titles keep the shared 32px gap. */
+#disc-body>.m-display{margin-bottom:24px}
+
+/* Pathway milestone nodes share the .ms class with the course milestone rows; neutralise that row's padding, border and type so the glyph centres in the 40px circle */
+
+/* Your progress card (2026-11-28, second pass): the same documented Terracotta wash as every standard card, a linear 160deg fade from --wash-terracotta-start (#EAD3C7, Spruce 11.4:1) to the card surface by 75%, so there is no saturated corner and no hard edge. The grain sits on top at 3% so it reads as paper, not as a smear. The earlier corner radial (58% hue) went muddy and is retired. */
+
+/* Click ripple on buttons: a soft circle in the label color spreads from the tap point. Off under reduced motion. */
+.rip-host{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.rip-host i{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);animation:btn-rip 450ms var(--ease-out) forwards}
+@keyframes btn-rip{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rip-host{display:none}}
+

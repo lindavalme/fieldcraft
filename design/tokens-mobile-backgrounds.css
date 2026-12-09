@@ -1,0 +1,68 @@
+/* ═════════════════════════════════════════════════════════════════════
+   Fieldcraft mobile background options   DRAFT v0.1.0
+   Extends tokens.css and tokens-mobile.css. Load after tokens-mobile.css.
+
+   Two candidate page backgrounds. Choose one with data-bg="glow" or data-bg="cream"
+   on the same element as data-platform="mobile". With no data-bg, the mobile layer's
+   current background applies.
+
+   This file is a draft. Once one option is chosen, its block moves into tokens-mobile.css
+   (as v0.2.0) and the other block is deleted.
+
+   glow   Near-white page lit by the orb. One color per screen, following the mood.
+          The halo's position follows the orb (--halo-x / --halo-y), so it sits behind
+          the orb on Today and moves with it between screens.
+   cream  Apricot cream with a lavender glow in the bottom-right corner and a peach hint
+          at the bottom-left. Does not change with the mood.
+
+   New tokens:  --glow-strength  --halo-x  --halo-y  --bg-tint
+                --cream-base  --cream-glow  --cream-glow-2  --cream-strength
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* The halo moves with the orb, so its position is animatable */
+@property --halo-x{syntax:'<percentage>';inherits:true;initial-value:25%}
+@property --halo-y{syntax:'<percentage>';inherits:true;initial-value:39%}
+
+[data-platform="mobile"]{
+  /* glow */
+  --glow-strength:20%;            /* Orb-1 mixed into the page at the halo's center. 0 to 60% is the useful range */
+  --halo-x:25%; --halo-y:39%;     /* Where the halo sits. Set per screen so it follows the orb */
+  --bg-tint:var(--amber-100);     /* Soft light in the top-right corner. Follows the mood (below) */
+
+  /* cream */
+  --cream-base:#FFEDDD;           /* Apricot. Off-palette: if adopted, add as one named token (for example, a warm page background) */
+  --cream-glow:var(--purple-300); /* Lavender, bottom-right */
+  --cream-glow-2:var(--ember-200);/* Peach, bottom-left */
+  --cream-strength:55%;
+}
+
+/* Corner tint per mood (used by glow) */
+[data-platform="mobile"][data-mood="talk"],   [data-platform="mobile"][data-mood="nurture"],
+[data-platform="mobile"][data-mood="morning"]{--bg-tint:var(--amber-100)}
+[data-platform="mobile"][data-mood="coach"]  {--bg-tint:var(--lagoon-100)}
+[data-platform="mobile"][data-mood="rehearse"]{--bg-tint:var(--ember-100)}
+[data-platform="mobile"][data-mood="content"]{--bg-tint:var(--blue-100)}
+
+/* ── Option 1 · Orb glow ───────────────────────────────────────────────
+   One page surface for every screen: the Home glow. Its color, corner tint and halo position are fixed here and do not follow the mood, so Pathway, Discover, Insights, Scout and the reader sit on the same ground as Home. The mood still colors the orb and the shadow tint. */
+[data-platform="mobile"][data-bg="glow"][data-mood]{
+  --surface-glow:var(--amber-200);   /* Home's glow: the soft tint of the call-to-action family */
+  --surface-tint:var(--amber-100);   /* Home's corner light */
+  --background-header-solid:color-mix(in srgb, var(--background-page-base) 94%, transparent);
+  --background-page:
+    radial-gradient(78% 42% at 25% 39%,
+      color-mix(in srgb, var(--surface-glow) var(--glow-strength), transparent) 0%,
+      color-mix(in srgb, var(--surface-glow) calc(var(--glow-strength) * .4), transparent) 42%,
+      transparent 80%),
+    radial-gradient(70% 28% at 100% 0%, var(--surface-tint) 0%, transparent 70%),
+    var(--background-page-base);
+}
+
+/* ── Option 2 · Warm cream ───────────────────────────────────────────── */
+[data-platform="mobile"][data-bg="cream"][data-mood]{
+  --background-header-solid:color-mix(in srgb, var(--cream-base) 90%, transparent);
+  --background-page:
+    radial-gradient(120% 62% at 100% 100%, color-mix(in srgb, var(--cream-glow) var(--cream-strength), transparent) 0%, transparent 62%),
+    radial-gradient(90% 45% at 0% 100%,   color-mix(in srgb, var(--cream-glow-2) var(--cream-strength), transparent) 0%, transparent 62%),
+    var(--cream-base);
+}

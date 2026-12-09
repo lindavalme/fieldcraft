@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Empty state</title><style>
+:root{--spruce:#0E2229;--alabaster:#FAF9F6;--euc:#3A5F56;--muted:#4B5F63}*{box-sizing:border-box}body{margin:0;background:#d9d6cf;font-family:Inter,system-ui,sans-serif;color:var(--spruce)}
+.row{display:flex;gap:28px;padding:28px;justify-content:center;flex-wrap:wrap}.phone{position:relative;width:390px;height:620px;background:var(--alabaster);border-radius:36px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,.18)}
+.top{padding:48px 24px 0}.top h2{font:600 28px Georgia,serif;margin:0}
+.empty{margin:56px 24px 0;text-align:center}.art{position:relative;width:132px;height:132px;margin:0 auto 34px}.blob{position:absolute;left:12px;top:14px}
+.art{width:130px;height:150px}.art img{position:absolute;left:50%;top:50%}.art .sp{}.art .wash{width:260px;height:300px;transform:translate(-50%,-50%)}
+.empty h3{font:600 22px Georgia,serif;margin:0 0 8px}.empty p{font-size:16px;line-height:1.5;margin:0 auto 12px;max-width:30ch}.priv{position:absolute;left:0;right:0;bottom:34px;font-size:14px!important;color:var(--muted)}.priv b{color:var(--spruce)}.priv u{color:var(--euc)}
+.cap{text-align:center;font-size:13px;color:#333;margin:8px 0 0}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs>
+<filter id="wc" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n1"/>
+<feDisplacementMap in="SourceGraphic" in2="n1" scale="9" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.07 0.05" numOctaves="4" seed="9" result="n2"/>
+<feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 0.05" result="mott"/>
+<feComposite in="wob" in2="mott" operator="in" result="pig"/>
+<feMorphology in="wob" operator="erode" radius="2.2" result="er"/>
+<feComposite in="wob" in2="er" operator="out" result="rim"/>
+<feGaussianBlur in="rim" stdDeviation="0.8" result="rimb"/>
+<feMerge><feMergeNode in="pig"/><feMergeNode in="rimb"/><feMergeNode in="rimb"/></feMerge>
+</filter></defs></svg><div class="row"><div><div class="phone"><div class="top"><h2>Kept</h2></div><div class="empty"><div class="art"><img class="wash" src="fern_wash.webp" alt=""><img class="sp" src="vz_fern.svg" alt="" style="height:150px;transform:translate(-50%,-50%) rotate(14deg)"></div><h3>No kept notes yet</h3><p>When you fold and keep a reflection, it will be stored here.</p></div><p class="priv"><b>Private to you.</b> Saved on this device, and your manager and team can't see it. <u>Privacy policy</u></p></div><p class="cap">Sage blob, fern</p></div><div><div class="phone"><div class="top"><h2>Kept</h2></div><div class="empty"><div class="art"><img class="wash" src="twig_wash.webp" alt=""><img class="sp" src="vz_twig.svg" alt="" style="height:160px;transform:translate(-50%,-50%) rotate(-8deg)"></div><h3>No kept notes yet</h3><p>When you fold and keep a reflection, it will be stored here.</p><p class="priv"><b>Private to you.</b> Saved on this device, and your manager and team can't see it. <u>Privacy policy</u></p></div></div><p class="cap">Blush wash blob, twig</p></div><div><div class="phone"><div class="top"><h2>Kept</h2></div><div class="empty"><div class="art"><img class="wash" src="twig2_wash.webp" alt=""><img class="sp" src="vz_twig2.svg" alt="" style="height:160px;transform:translate(-50%,-50%) rotate(14deg)"></div><h3>No kept notes yet</h3><p>When you fold and keep a reflection, it will be stored here.</p><p class="priv"><b>Private to you.</b> Saved on this device, and your manager and team can't see it. <u>Privacy policy</u></p></div></div><p class="cap">Slate wash blob, twig</p></div></div></body></html>

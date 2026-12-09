@@ -1,0 +1,838 @@
+/* ----- Home sheet ----- */
+.h2-zone{padding-bottom:20px}
+.hk-greet{margin-top:6px}
+.hk-leaf{width:20px;height:20px;flex:none}
+.hk-q{margin:0 0 14px;font:500 20px/1.35 var(--font-sans);color:var(--neutral-100);overflow-wrap:anywhere}   /* UX pass 2: the question leads the zone */
+.hk-ctx{margin:0 0 6px;font:500 13px/1.3 var(--font-sans);letter-spacing:.02em;color:var(--on-zone-soft)}
+.hk-pills{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin:0 0 18px}
+.hk-pill{font-size:15.5px}
+
+.hk-pill.solid{background:var(--surface-sage-tint);border-color:var(--surface-sage-tint);color:var(--spruce-900);font-weight:600}
+.hk-pill.solid:disabled{background:transparent;border-color:rgba(250,249,246,.45);color:var(--on-zone-muted)}
+.hk-write{font-size:15.5px;display:block;width:100%;min-height:56px}
+.hk-skip{display:block;margin:4px auto 0;padding:0 8px}
+
+/* chat: the sheet comes down and Next up shrinks to one row under the edge */
+.h2body .h2-zone.hz-chat{display:flex;flex-direction:column;height:calc(100% - var(--tabs-h) - 101px);min-height:340px}   /* 101 = torn edge (47) + the docked Next up row (54) */
+.hz-chat>.bar,.hz-chat>.h2-kit{flex:none}
+.hk-slot{flex:1;min-height:0;display:flex;flex-direction:column}
+.screen.kb .h2body:has(.hz-chat){display:flex;flex-direction:column}
+.screen.kb .h2body .h2-zone.hz-chat{flex:1 1 auto;height:auto;min-height:0}   /* keyboard open: the docked Next up row steps aside (Valmé, 2026-12-06) and the chat takes its room */
+.screen.kb .h2body:has(.hz-chat) .h2-edge{flex:none}
+.screen.kb .h2body:has(.hz-chat) .h2-page{display:none}
+.screen.kb .hk-peek{display:none}
+.screen.kb .h2body:has(.hz-chat){padding-bottom:calc(var(--kb-h) + 16px)!important}
+.hk-peek{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% + 48px);min-height:54px;margin:0 -24px;padding:10px 24px 0;border:0;border-radius:0;background:var(--neutral-100);text-align:left;color:var(--spruce-900);font:600 15px/1.35 var(--font-sans);overflow-wrap:anywhere;touch-action:none}   /* UX pass 2026-12-06: a full-width row on the nav, like the Ask Kitt strip; drag it up or tap to open */
+.h2-page:has(.hk-peek){padding-top:0}
+.hk-peek>span:last-child{font-size:22px;line-height:1}   /* points right: it is the call to action */
+.hz-chat{position:relative}
+.h2body .h2-zone.hz-chat{padding-bottom:24px}   /* room for the grab bar above the torn edge */
+.hk-grab{border:0;padding:0;background:none;position:absolute;left:50%;bottom:0;width:120px;height:28px;margin-left:-60px;touch-action:none;cursor:grab}
+.hk-grab:focus-visible{outline:2px solid var(--neutral-100);outline-offset:-4px;border-radius:14px}
+.hk-grab::before{content:"";position:absolute;left:50%;bottom:5px;width:40px;height:4px;margin-left:-20px;border-radius:3px;background:rgba(250,249,246,.55)}
+.hk-peek>span:first-child{min-width:0}
+.hk-peek-eb{display:inline-block;margin-right:8px;color:var(--eucalyptus-900)}
+
+/* away: the sheet is a thin band, and the step fades in on Alabaster 300 ms later */
+.h2body .h2-zone.hz-away{padding-bottom:10px}
+.hk-handle{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;padding:0;border:0;background:none;color:var(--neutral-100);font:500 15.5px/1.2 var(--font-sans)}
+.hk-undo{margin-top:2px;font:400 15px/1.5 var(--font-sans);color:var(--on-zone-soft)}
+.hk-undo p{margin:0 0 4px}
+.hk-dest{margin-top:8px;padding:6px 16px 18px;border-radius:14px;background:var(--paper-cream);box-shadow:var(--paper-shadow);animation:azf .24s ease-out .3s both;outline:none}
+.hk-dest i{display:block;height:1px;margin-top:28px;background:var(--paper-line)}
+.hk-dest .hk-stub{margin-top:14px}
+.hk-saved{margin:12px 0 0;font:400 14px/1.45 var(--font-sans);color:var(--ink-soft)}
+
+/* AI off: the app's own note */
+.hk-ask{display:block;margin:4px 0 12px;font:var(--fw-serif-regular,400) 20px/1.4 var(--font-serif);color:var(--neutral-100)}
+.hk-ta{display:block;width:100%;padding:14px;border:2px solid transparent;border-radius:14px;resize:none;background:var(--paper-cream);color:var(--spruce-900);font:400 16px/1.45 var(--font-sans)}
+.hk-ta::placeholder{color:var(--ink-soft);opacity:1}
+.hk-row{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;margin-top:14px}
+.hk-row .hk-skip{margin:0}
+.hk-priv{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;margin-top:10px}
+.hk-tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid rgba(250,249,246,.55);border-radius:99px;color:var(--on-zone-soft);font:600 13px/1 var(--font-sans)}
+.hk-tag svg{width:14px;height:14px}
+.hk-lnk{padding:0 4px;font-size:14.5px}
+
+/* motion */
+.h2body.hk-flash>*{animation:azf .12s linear both}
+.h2body.hk-moving .h2-zone{will-change:height}
+@media (prefers-reduced-motion:no-preference){.hz-chat .hk-slot{animation:azf .16s linear .14s both}.hk-peek{animation:azf .2s ease-out .12s both}}
+@media (prefers-reduced-motion:reduce){.hk-dest{animation:azf .12s linear both}}
+
+/* ----- The Kitt thread, on Spruce wherever it is mounted ----- */
+.kchat{flex:1;min-height:0;display:flex;flex-direction:column;color:var(--neutral-100)}
+.kmain{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none}
+.kmain::-webkit-scrollbar{display:none}
+/* a short chat sits in the middle of the sheet; a long one fills it and scrolls */
+.kmain:not(.chatting)::before,.kmain:not(.chatting)::after{content:"";flex:1 1 0}
+.kchat .thread{display:flex;flex-direction:column;gap:12px;margin-top:0;padding:2px 2px 12px}
+.kchat .thread>*{flex:none}
+/* in the Ask Kitt sheet the chat builds up from the composer, and Kitt speaks in bubbles */
+.ksb .kmain{overscroll-behavior:contain}
+.ksb .kmain:not(.chatting)::after{content:none}
+.ksb .kchat .m-message.m-coach{max-width:96%;padding:0;border-radius:0;background:none;font-size:19px;line-height:1.45}   /* Kitt's words sit on the surface, no bubble (Valmé, 2026-12-06) */
+.k-entry{display:flex;flex-direction:column;gap:16px;margin-bottom:-4px}
+.k-day{margin:0;text-align:center;font:500 12.5px/1.4 var(--font-sans);color:var(--on-zone-muted)}
+.k-ctx{padding:12px 16px 14px;border-radius:4px 4px 14px 14px;background:var(--paper-cream);color:var(--spruce-900)}
+.k-ctx span,.k-ctx b,.k-ctx small{display:block;overflow-wrap:anywhere}
+.k-ctx-eb{color:var(--eucalyptus-900)}
+.k-ctx b{margin-top:4px;font:var(--fw-display,600) 18px/1.3 var(--font-display)}
+.k-ctx small{margin-top:2px;font:400 13.5px/1.4 var(--font-sans);color:var(--ink-soft)}
+.k-who{display:flex;align-items:center;gap:8px;font:600 14px/1.2 var(--font-sans)}
+.h2-zone .k-who{display:none}   /* Home already names Kitt above the chat */
+@media (max-height:700px){.ksb .k-day{display:none}.ksb .k-entry{gap:10px}}
+.hk-asked{font:400 15px/1.45 var(--font-sans);color:var(--on-zone-muted)}
+.kchat .m-me{background:var(--neutral-100);color:var(--spruce-900);border:0;border-radius:18px 18px 4px 18px;box-shadow:none;padding:10px 16px}
+.kchat .m-message.m-coach{align-self:flex-start;max-width:96%;margin:0;color:var(--neutral-100);font-size:20px;line-height:1.42}
+.kchat .typing i{background:var(--on-zone-muted)}
+.kchat .m-chips,.kchat .k-offers{display:flex;flex-wrap:wrap;flex-direction:row;gap:10px;margin:0}
+.kchat .m-results .srow{background:var(--paper-cream);border:0;color:var(--spruce-900)}
+.kchat .m-seeall,.kchat .m-browse{color:var(--neutral-100)}
+.hk-sug{padding:14px 16px 16px;border-radius:14px;background:var(--paper-cream);color:var(--spruce-900)}
+.hk-sug-eb{color:var(--eucalyptus-900)}
+.hk-sug h3{margin:3px 0 2px;font:var(--fw-display,600) 19px/1.3 var(--font-display)}
+.hk-sug p{margin:0 0 10px;font:400 14px/1.45 var(--font-sans);color:var(--ink-soft)}
+.hk-tonal{min-height:44px;padding:0 18px;border:1px solid var(--eucalyptus-900);border-radius:99px;background:var(--surface-sage-tint);color:#2F4F47;font:600 15px/1.2 var(--font-sans)}
+.kdock{flex:none}
+.kway{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.kway:empty{display:none}
+.kchat .composer{margin:0;background:var(--neutral-100);border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.kchat .composer textarea::placeholder{color:var(--ink-soft);opacity:1}
+.kchat .composer .send{background:#E3E1DB;color:var(--ink-soft)}
+.kchat .composer .send.ready{background:var(--spruce-900);color:var(--neutral-100)}
+.kchat .trust{margin:8px 0 0;color:var(--on-zone-muted)}
+.kchat .tr-link{color:var(--neutral-100)}
+.h2-zone .kchat .trust{margin-top:6px}
+.ksb :focus-visible,.db-strip :focus-visible,.kchat :focus-visible{outline:2px solid var(--neutral-100);outline-offset:2px}
+.kchat .composer:focus-within{border-color:var(--neutral-100);box-shadow:0 0 0 2px var(--spruce-900),0 0 0 4px var(--neutral-100)}
+.kchat .composer textarea:focus-visible{outline:none}
+.kchat .hk-sug :focus-visible,.kchat .m-results :focus-visible,.hk-dest :focus-visible{outline-color:var(--spruce-900)}
+
+/* ----- Ask Kitt: strip and bottom sheet ----- */
+.screen{--strip-h:64px}
+.ksb{position:absolute;left:0;right:0;bottom:0;top:127px;z-index:18;display:flex;flex-direction:column;visibility:hidden;pointer-events:none;transform:translateY(calc(100% - var(--tabs-h) - var(--strip-h)));transition:transform .46s cubic-bezier(.32,.72,0,1),z-index 0s .46s}
+.ksb.avail{visibility:visible}
+.ksb.open{z-index:30;transform:none;transition:transform .56s cubic-bezier(.32,.72,0,1)}
+/* while it is being dragged, the sheet stays under the finger */
+.ksb.dragging,.ksb.dragging .ksb-in,.screen.kdrag .kdim,.screen.kdrag .tabs{transition:none}
+.ksb.open.dragging .ksb-in{opacity:1;visibility:visible}
+.ksb .ksb-edge{pointer-events:auto;touch-action:none;cursor:grab}
+.ksb:not(.open) .ksb-z,.ksb-grab,.ksb-top{touch-action:none;cursor:grab}
+.ksb.dragging,.ksb.dragging *{cursor:grabbing;user-select:none;-webkit-user-select:none}
+/* Closed, the strip is light paper with a level torn edge and the composer in Sage Mist; open, it is Kitt's Spruce sheet. Same tear both ways, only the paper changes. */
+.ksb-edge{position:relative;flex:none;width:100%;aspect-ratio:1200/64;margin-bottom:-1px;transform:scaleY(-1);pointer-events:none}
+.ksb-edge::before,.ksb-edge::after{content:"";position:absolute;inset:0;transition:opacity .2s}
+.ksb-edge::before{background:var(--strip-edge) center/100% 100% no-repeat}
+.ksb-edge::after{background:var(--neutral-100);-webkit-mask:var(--strip-edge) 0 0/100% 100% no-repeat;mask:var(--strip-edge) 0 0/100% 100% no-repeat;opacity:0}
+.ksb:not(.open),.db-strip{filter:drop-shadow(0 -2px 5px rgba(14,34,41,.18))}
+.ksb:not(.open) .ksb-edge::before,.db-strip .ksb-edge::before,.ksb:not(.open) .ksb-z::before{opacity:0}
+.ksb:not(.open) .ksb-edge::after,.db-strip .ksb-edge::after{opacity:1}
+.ksb:not(.open) .ksb-z,.db-strip-z{background:var(--neutral-100)}
+.ksb-z{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--zone-spruce);color:var(--neutral-100);isolation:isolate;pointer-events:auto;transition:background-color .2s}
+.ksb-ask{position:relative;display:flex;align-items:center;gap:10px;flex:none;height:40px;margin:-4px 24px 0;padding:0 12px;border:1px solid var(--eucalyptus-900);border-radius:20px;background:var(--surface-sage-tint);color:var(--spruce-900);text-align:left;font:400 15px/1 var(--font-sans);touch-action:none}
+.ksb-ask::after{content:"";position:absolute;inset:-5px 0}   /* the pill looks 40px tall; the tap area is 48px */
+.ksb-ask .h2-dot{width:16px;height:16px}
+.ksb .ksb-ask:focus-visible,.db-strip .ksb-ask:focus-visible{outline:2px solid var(--spruce-900);outline-offset:3px}
+.ksb-in{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 24px calc(var(--safe-bottom) - 4px);visibility:hidden;opacity:0;transition:opacity .16s,visibility 0s .36s}
+.ksb.open .ksb-ask{display:none}
+.ksb.open .ksb-in{visibility:visible;opacity:1;transition:opacity .3s .22s}
+.ksb:not(.open) .ksb-in{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+.ksb-grab{width:44px;height:5px;margin:2px auto 0;border-radius:3px;background:rgba(250,249,246,.5);padding:0;touch-action:none}
+.ksb-top{display:flex;align-items:center;gap:2px;min-height:52px;margin:2px -12px 6px;touch-action:none}
+.ksb-top .sp{flex:1;align-self:stretch}
+.ksb-back{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--neutral-100);font:500 15.5px/1.2 var(--font-sans)}
+.ksb-top .ib{color:var(--neutral-100)}
+.ksb-slot{flex:1;min-height:0;display:flex;flex-direction:column}
+.screen.kb .ksb.open .ksb-in{padding-bottom:calc(var(--kb-h) + 8px)}
+.screen.kb .ksb:not(.open){visibility:hidden}   /* typing in another field: the strip steps aside */
+.kdim{position:absolute;inset:0;z-index:25;border:0;background:rgba(14,34,41,.46);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.screen.kopen .kdim{opacity:1;visibility:visible;transition:opacity .5s}
+.tabs{transition:transform var(--dur-slow) var(--ease-out),opacity .2s}
+.screen.kopen .tabs{opacity:0;pointer-events:none}
+.screen.kstrip .view.on .page{padding-bottom:calc(var(--tabs-h) + var(--strip-h) + 8px)}
+.screen.kstrip .view.on .page.h2body{padding-bottom:0!important}
+.screen.kstrip .view.on .h2-page{padding-bottom:calc(var(--tabs-h) + var(--strip-h) + 8px)}
+@media (prefers-reduced-motion:reduce){
+  .ksb,.ksb.open,.ksb-in,.ksb.open .ksb-in,.ksb-z,.ksb-edge::before,.ksb-edge::after,.kdim,.screen.kopen .kdim{transition:none}
+  .ksb.open .ksb-z,.ksb.open .ksb-edge{animation:azf .12s linear both}
+}
+
+
+/* the same strip at the foot of the debrief */
+.db-strip{margin:6px calc(-1 * var(--space-3)) calc(-1 * var(--space-5))}
+.db-strip .ksb-edge{margin-bottom:-1px}
+.db-strip-z{display:flex;flex-direction:column;padding-bottom:calc(var(--safe-bottom) + 8px)}
+
+/* ----- What "Private to you" means ----- */
+.priv-rows{margin:8px 0 4px}
+.priv-rows .db{padding:10px 0}
+.priv-pol{margin:4px 0 0;text-align:center}
+.priv-pol .tlink{padding:0}
+@media (max-height:700px){.embed #sheet-privacy,#sheet-privacy{max-height:96%;padding-bottom:12px}}
+
+/* ----- Small adjustments that used to be inline styles ----- */
+.icf.icf{display:flex}
+.defs{position:absolute}
+.mt-12.mt-12{margin-top:12px}
+#rf-body{padding:6px 0 40px}
+.az-zone .h2-kit.az-kit{margin-top:56px}
+.az-h.az-first{margin-top:20px}
+.az-zone .bar.az-top-bar{padding:0;margin:0 -12px 6px -12px}
+.az-p.az-res{margin-bottom:20px}
+.btn.block.az-go{margin:22px 0 14px}
+.sb-body.flush{padding:0}
+.k-empty .sb-h{align-self:flex-start}
+.k-mid{margin-top:30px}
+.sb-lead.tight{margin-bottom:12px}
+.sb-lead.tight b{color:var(--spruce-900);font-weight:600}
+.fs-pM .fs-c{top:-120px}
+.fs-pB .fs-c{top:-240px}
+.fs-pT .fs-c{top:0}
+.fs-btns .lnk.fs-open{padding:10px;font-weight:600}
+
+/* ----- Kitt's face (red panda art, 2026-12-06): Valmé-supplied AI-generated, logged in docs/mockups/visuals/asset-log.md -----
+   .k-av is the simple head for small spots; .k-live follows Kitt's mood (calm, listening, thinking, encouraging). Decorative: the name is always written beside it. */
+.k-face{--kf:32px;--kimg:url(../assets/img/i-56afc23b34.webp);display:inline-block;flex:none;width:var(--kf);height:var(--kf);background:var(--kimg) center/contain no-repeat}
+.k-face.k-av,.ksb-ask .k-face{--kimg:url(../assets/img/i-c0f09e79dd.webp)}
+.ksb-ask .k-face{--kf:26px;margin:-3px 0}
+.k-face[data-k=listening]{--kimg:url(../assets/img/i-5f4ef49090.webp)}
+.k-face[data-k=thinking]{--kimg:url(../assets/img/i-63d7cd98b2.webp)}
+.k-face[data-k=encouraging]{--kimg:url(../assets/img/i-6537c098c7.webp)}
+.h2-kit .k-face{--kf:34px;margin:-4px 0}
+.k-top{--kf:34px;margin:0 6px}
+@media (prefers-reduced-motion:no-preference){.k-live.k-pop{animation:k-pop 220ms cubic-bezier(.2,.8,.2,1)}}
+@keyframes k-pop{from{transform:scale(.9)}}
+.hk-read{margin:14px 0 20px}
+.hk-read p{margin:0 0 14px;font:400 var(--read-size,17px)/1.6 var(--font-text,var(--font-sans));color:var(--spruce-900)}
+.art-done{margin:24px 0 8px}
+
+/* Home, simplified (2026-12-06): one check-in topic at a time. Once it is answered or skipped, one line with a check mark and Next up sit in the Spruce zone; the Ask Kitt strip takes over as the way in. */
+.hk-done{display:flex;align-items:center;gap:10px;margin:6px 0 18px;font:500 16px/1.4 var(--font-sans);color:var(--neutral-100)}
+.hk-ck{width:22px;height:22px;flex:none}
+.hk-nu .h2-eb{margin:0 0 4px;font:600 14px/1.4 var(--font-sans);color:var(--on-zone-soft)}
+.hk-nu .h2-small{margin:0 0 14px;font:400 14.5px/1.4 var(--font-sans);color:var(--on-zone-soft)}
+.hk-nu .btn{margin-top:4px}
+
+/* Kitt typing (2026-12-06): the thinking pose beside three soft dots. The pose breathes slowly; reduced motion shows both still. */
+.typing{align-items:center;gap:10px}
+.typing .k-face{--kf:30px}
+.ty-dots{display:flex;gap:5px}
+.typing .k-face{animation:kbreathe 2.4s ease-in-out infinite}
+@keyframes kbreathe{0%,100%{opacity:.8}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.typing .k-face{animation:none}}
+
+/* Typing: the face moves through Kitt's own expressions (thinking, listening, calm) instead of dots. Still on thinking with reduced motion. */
+@keyframes kexp{0%{background-image:var(--e1)}33%{background-image:var(--e2)}66%{background-image:var(--e3)}}
+.typing .k-face{--e1:url(../assets/img/i-63d7cd98b2.webp);--e2:url(../assets/img/i-5f4ef49090.webp);--e3:url(../assets/img/i-63d7cd98b2.webp)}
+@media (prefers-reduced-motion:reduce){.typing .k-face{animation:none}}
+
+.hk-fern{margin:36px auto 0;opacity:.75}
+/* quieter acknowledgement (2026-12-06): small, soft, and more room before Next up */
+.hk-done{margin:2px 0 30px;font:400 14px/1.4 var(--font-sans);color:var(--on-zone-muted);gap:8px}
+.hk-ck{width:18px;height:18px;opacity:.75}
+
+.hk-ctx{margin:0 0 8px;font:400 16px/1.45 var(--font-sans);letter-spacing:0;color:var(--on-zone-soft)}   /* the opening reads as a sentence, not a label (2026-12-06) */
+
+/* Home check-in, taller (2026-12-06): the Spruce zone takes about two thirds of the page, Next up (or the side step row) the rest. Top: Kitt, one line of context, the question. Bottom: answers, composer, skip. */
+.h2body .h2-zone.hz-tall{display:flex;flex-direction:column;min-height:calc((100% - var(--tabs-h))*.66 - 47px);padding-bottom:28px}
+.hz-tall .bar{margin-bottom:28px}
+.hz-tall .h2-kit{margin:0 0 10px}
+.hz-tall .hk-ctx{margin:0 0 6px;font:400 15.5px/1.45 var(--font-sans);color:var(--on-zone-muted)}
+.hz-tall .hk-q{margin:0;font:var(--fw-display,600) 28px/1.22 var(--font-display);color:var(--neutral-100)}
+.hz-tall .hk-pills{margin-top:auto;padding-top:28px}
+.hz-tall .hk-nu{margin-top:auto;padding-top:28px}
+
+/* the Spruce reaches every edge of the frame: the screen itself is Spruce behind the clipped rounded corners, so no light sliver shows when the sheet is open or on a Spruce-topped tab (2026-12-06) */
+.screen.kopen,.screen.home-dark{background:var(--zone-spruce)}
+
+/* Settings is an icon in a solid disc: Alabaster on Spruce zones, Spruce on light pages (Valmé, 2026-12-06) */
+.av{background:rgba(14,34,41,.82);color:var(--text-inverse)}
+.av svg{width:20px;height:20px}
+.h2-zone .av,.az-zone .av{background:rgba(250,249,246,.82);color:var(--spruce-900)}
+/* a new learner's opener: the greeting leads, so the question stays small */
+.hz-tall .hk-greet~.hk-q{font:500 20px/1.4 var(--font-sans);margin-top:4px}
+
+/* other options under a suggestion (2026-12-06) */
+.hk-more{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.hk-more-eb{margin:6px 0 0;font:600 13px/1.4 var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--on-zone-muted)}
+.hk-more-row{display:flex;flex-direction:column;gap:2px;width:100%;min-height:52px;padding:10px 14px;text-align:left;border:1px solid rgba(250,249,246,.35);border-radius:12px;background:transparent;color:var(--neutral-100)}
+.hk-more-row b{font:600 15.5px/1.3 var(--font-sans)}
+.hk-more-row small{font:400 13.5px/1.3 var(--font-sans);color:var(--on-zone-soft)}
+.hk-more-link{min-height:44px;padding:0;font:500 15.5px/1.2 var(--font-sans)}
+
+/* Pathway: Next up is a card like the hero on Discover (22px corners, soft shadow), on Alabaster with the light crumpled-paper texture (Valmé, 2026-12-06). */
+.ps-note{padding:18px 18px 18px;border-radius:22px;background:var(--neutral-100);box-shadow:0 0 0 1px rgba(14,34,41,.08),0 1px 2px rgba(14,34,41,.10),0 10px 24px -12px rgba(14,34,41,.38)}
+.ps-note::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(../assets/img/i-9b501150c2.webp) 30% 20%/220% auto;mix-blend-mode:multiply;opacity:.5;pointer-events:none}
+.ps-note .ps-top{font:600 14px/1.4 var(--font-sans);color:var(--text-eucalyptus)}
+.ps-note .ps-t{margin-top:4px;font:var(--fw-display,600) 22px/1.25 var(--font-display)}
+.ps-note .ps-go{margin-top:16px}
+
+/* Spruce pin, cream dot, no outline. The spot it stands on is a small Amber dot (Valmé, 2026-12-06). */
+.ps-pin svg{position:relative}
+.ps-pin::before{content:"";position:absolute;left:50%;bottom:-6px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--action-focal-bg);box-shadow:0 0 0 2.5px var(--neutral-100)}
+.ps-meta{display:block;margin-top:4px;font:400 14px/20px var(--font-sans);color:var(--ink-soft)}
+
+/* reply pills sit on the right, where Sam's replies go */
+.hk-pills,.kway{justify-content:flex-end}
+
+/* Kitt replies a little smaller and lighter (Valmé, 2026-12-07) */
+.kchat .m-message.m-coach,.ksb .kchat .m-message.m-coach{font-size:17px;font-weight:400;line-height:1.5}
+.kchat .m-message.m-coach b,.kchat .m-message.m-coach strong{font-weight:600}
+
+/* more room between the thread and the composer (Valmé, 2026-12-07) */
+.kdock{padding-top:18px}
+.kway{margin-bottom:14px}
+
+
+/* First-run intro (js/intro.js). One direction of travel: an all-Spruce welcome, then a torn paper page rises and stays. Motion plays once; nothing loops. */
+.in-root{position:absolute;inset:0;overflow:hidden;background:var(--zone-spruce);isolation:isolate;--in-move:cubic-bezier(.2,.8,.2,1);--in-rise:720ms}
+.in-root::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(../assets/img/i-9b14a60d02.webp) center/cover;mix-blend-mode:screen}
+
+/* ---------- welcome ---------- */
+.in-welcome{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--safe-top) 24px max(20px,env(safe-area-inset-bottom));color:var(--neutral-100);overflow:hidden auto;scrollbar-width:none;transition:transform var(--in-rise) var(--in-move),opacity 420ms linear}
+.in-welcome>*{flex:none;position:relative}
+.in-welcome .az-top-bar{margin:0 -24px;padding:0 24px}
+.in-welcome .vmark{color:var(--neutral-100)}
+.in-welcome .in-twig{position:absolute;right:-30px;top:calc(var(--safe-top) + 20px);width:120px;height:228px;pointer-events:none;opacity:.22;transform:rotate(318deg);transform-origin:80% 90%;background:url(../assets/img/i-635d6b9720.webp) center/contain no-repeat}
+.in-welcome .in-hello{margin:auto 0;padding:48px 0 clamp(72px,16vh,150px)}   /* sits above centre, with the sprig overhead */
+.in-hi{margin:0 0 10px;font:var(--fw-sans-medium,500) 20px/1.3 var(--font-sans);color:var(--on-zone-muted);overflow-wrap:anywhere}
+.in-lead{margin:0;font:400 clamp(22px,6.8vw,30px)/1.38 var(--font-display);text-wrap:balance}
+.in-ul{position:relative;white-space:nowrap}
+.in-ul svg{position:absolute;left:0;bottom:-8px;width:100%;height:10px;overflow:visible;fill:none;stroke:var(--art-sage-mid);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.in-ul path{stroke-dasharray:1;stroke-dashoffset:1;animation:in-draw 1200ms cubic-bezier(.4,.1,.3,1) 1300ms forwards}
+.in-start{display:grid;gap:6px}
+.in-skip{min-height:44px;justify-self:center;border:0;background:none;padding:0 12px;color:inherit;font:600 15px/1 var(--font-sans);text-decoration:underline;text-underline-offset:3px}
+.in-twig{animation:in-twig 2600ms cubic-bezier(.3,.1,.2,1) 300ms both}
+.in-welcome .az-top-bar,.in-hi,.in-lead,.in-start{animation:in-up 620ms var(--in-move) both}
+.in-hi{animation-delay:180ms}.in-lead{animation-delay:340ms}.in-start{animation-delay:620ms}
+.in-welcome .az-top-bar{animation-name:azf}
+.in-root.up .in-welcome{transform:translateY(-56px);opacity:0}
+
+/* ---------- the top row, which stays on Spruce ---------- */
+.in-head{position:absolute;left:0;right:0;top:var(--safe-top);color:var(--neutral-100);opacity:0;visibility:hidden;transition:opacity 300ms linear,visibility 0s 300ms}
+.in-root.up .in-head{opacity:1;visibility:visible;transition:opacity 420ms linear 260ms,visibility 0s}
+.in-bar{display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px;min-height:44px}
+.in-bar .az-back{min-height:44px}
+.in-bar .in-skip{margin-left:auto}
+.in-head .az-prog{margin:4px 24px 0}
+.in-head :focus-visible,.in-welcome :focus-visible{outline:2px solid var(--neutral-100);outline-offset:2px}
+
+/* ---------- Kitt, center stage ---------- */
+.in-stage{position:absolute;left:0;right:0;top:calc(var(--safe-top) + 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 28px;text-align:center;color:var(--neutral-100)}
+.in-stage>*{flex:none}
+.in-figwrap{position:relative;flex:none;margin:calc(var(--fh) * .3) 0 10px;display:flex;justify-content:center;--fh:clamp(132px,19.5vh,196px)}
+.in-figwrap::after{content:"";position:absolute;left:50%;bottom:calc(var(--fh) * -.035);width:calc(var(--fh) * .78);height:calc(var(--fh) * .1);transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.34),rgba(0,0,0,0));pointer-events:none;z-index:0;animation:in-orb 700ms cubic-bezier(.3,1.2,.5,1) 200ms both}   /* soft ground shadow under Kitt's body */
+.in-figwrap .in-fig{position:relative;z-index:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.28));margin:0 calc(var(--fh) * .156) 0 0;--fh:inherit}   /* Kitt's tail pulls the picture's middle to the left of his body; this puts his body on the page's center line */
+/* The leaf backdrop is Valmé's AI-generated art (assets/kitt/kitt-backdrop.webp, logged in docs/mockups/visuals/asset-log.md). It fades in slowly once. */
+.in-sprigs{position:absolute;left:50%;bottom:calc(var(--fh) * -.05);z-index:0;width:calc(var(--fh) * .99);aspect-ratio:820/716;transform:translateX(-50%);background:url(../assets/img/i-6c8ac5d3eb.webp) center bottom/100% 100% no-repeat;pointer-events:none;animation:in-soft 2000ms cubic-bezier(.3,.05,.2,1) 250ms both}
+.in-fig{width:calc(var(--fh) * .82);height:var(--fh);--fh:clamp(150px,23vh,230px);margin:8px 0 12px;background:url(../assets/img/i-ab92eb3733.webp) center bottom/contain no-repeat;animation:in-orb 700ms cubic-bezier(.3,1.2,.5,1) 200ms both}
+.in-kh{margin:0 0 8px;font:var(--fw-display,500) 42px/1.1 var(--font-display)}
+.in-ks{max-width:300px;margin:0 0 20px;font:400 18px/1.45 var(--font-sans)}
+.in-kh{animation:in-up 620ms cubic-bezier(.2,.8,.2,1) 420ms both}
+.in-ks{animation:in-up 620ms cubic-bezier(.2,.8,.2,1) 540ms both}
+
+/* ---------- the paper page ---------- */
+.in-sheet{position:absolute;left:0;right:0;bottom:0;top:100%;display:flex;flex-direction:column;visibility:hidden;filter:drop-shadow(0 -8px 14px rgba(0,0,0,.28));transition:top var(--in-rise) var(--in-move),visibility 0s var(--in-rise)}
+.in-root.up .in-sheet{top:calc(var(--safe-top) + 58px);visibility:visible;transition-delay:0s}
+.in-root.up.kit .in-sheet{top:var(--in-low)}
+.in-tear{flex:none;width:100%;aspect-ratio:1200/137;margin-bottom:-1px;transform:scaleY(-1);background:var(--neutral-100);-webkit-mask:url(../assets/img/i-91523d8f62.webp) 0 0/100% 100% no-repeat;mask:url(../assets/img/i-91523d8f62.webp) 0 0/100% 100% no-repeat}
+.in-paper{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--neutral-100);color:var(--spruce-900)}
+.in-paper :focus-visible{outline:2px solid var(--spruce-900);outline-offset:2px}
+.in-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.in-page{padding:0 24px 8px}
+.in-foot{padding:12px 24px max(20px,env(safe-area-inset-bottom))}
+.in-h{margin:10px 0 10px;font:var(--fw-display,500) 32px/1.18 var(--font-display);overflow-wrap:anywhere}
+.in-h:focus,.in-hi:focus,.az-h:focus{outline:none!important}
+.in-p{margin:0 0 10px;font:400 17px/1.5 var(--font-sans)}
+/* What Kitt is for: one line each, so the page never needs to scroll */
+.in-does{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.in-does li{display:flex;align-items:center;gap:12px;font:500 16px/1.35 var(--font-sans)}
+.in-does .in-ic{width:34px;height:34px;border-radius:10px}
+.in-does .in-ic svg{width:19px;height:19px}
+.in-ic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--surface-sage-tint);color:var(--text-eucalyptus)}
+.in-ic svg{width:22px;height:22px}
+.in-lock{width:48px;height:48px;margin-top:6px}
+.in-note{margin:14px 0 0;font:400 14px/1.5 var(--font-sans);color:var(--ink-soft)}
+.in-pol{margin:0}
+.in-fine{margin:0 0 12px;text-align:center;font:400 14px/1.5 var(--font-sans);color:var(--ink-soft)}
+.in-fine[hidden]{display:none}
+/* The seven areas, arriving one after another. Labels, not buttons */
+.in-seven{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px;padding:0;list-style:none}
+.in-seven li{padding:9px 14px;border-radius:8px;background:var(--surface-sage-tint);color:var(--text-eucalyptus);font:500 15px/1.2 var(--font-sans);animation:in-pop 480ms var(--in-move) calc(260ms + var(--i)*70ms) both}
+
+/* Page contents arrive piece by piece; going back they come from the other side */
+.in-page>*,.in-does li,.in-page .priv-rows .db{--in-x:28px;animation:in-side 520ms var(--in-move) both}
+.in-page.rev>*,.in-page.rev .in-does li,.in-page.rev .priv-rows .db{--in-x:-28px}
+.in-page>.in-does,.in-page>.priv-rows,.in-page>.in-seven,.in-page.rev>.in-seven{animation:none}
+.in-page>:nth-child(2){animation-delay:60ms}.in-page>:nth-child(3){animation-delay:120ms}
+.in-does li:nth-child(1),.priv-rows .db:nth-child(1){animation-delay:180ms}
+.in-does li:nth-child(2),.priv-rows .db:nth-child(2){animation-delay:260ms}
+.in-does li:nth-child(3){animation-delay:340ms}
+.priv-rows .db:nth-child(3){animation-delay:340ms}.priv-rows .db:nth-child(4){animation-delay:420ms}
+.in-page>.in-note,.in-page>.in-pol{animation-delay:460ms}
+.in-page>.in-lock{animation:in-pop 620ms cubic-bezier(.3,1.5,.5,1) 300ms both}
+
+/* Into the first statement: its strip drops over the page, with the Spruce top held behind it */
+.sb-body.in-drop{background:linear-gradient(var(--zone-spruce) 0 var(--safe-top),var(--neutral-100) var(--safe-top))}
+.in-drop>.az-zone,.in-drop>.az-edge{animation:in-drop 620ms cubic-bezier(.2,.8,.2,1) both}
+.az-zone p.az-res{border-bottom:0}
+.in-drop>.az-q,.in-drop>.az-opts,.in-drop>.az-hint,.in-drop>.az-pg{animation:in-up 520ms cubic-bezier(.2,.8,.2,1) 260ms both}
+
+/* Mounted without motion (coming back from the first statement) */
+.in-root.still .in-sheet,.in-root.still .in-welcome,.in-root.still .in-head{transition:none}
+.in-root.kit .in-foot{padding-top:8px}
+
+@keyframes in-soft{from{opacity:0;transform:translateX(-50%) scale(.94)}}   /* a slow fade with a little settle, no hard reveal edge */
+@keyframes in-draw{to{stroke-dashoffset:0}}
+@keyframes in-orb{from{opacity:0;transform:translateY(10px) scale(.92)}}
+@keyframes in-up{from{opacity:0;transform:translateY(18px)}}
+@keyframes in-side{from{opacity:0;transform:translateX(var(--in-x))}}
+@keyframes in-pop{from{opacity:0;transform:scale(.4)}}
+@keyframes in-twig{from{opacity:0;clip-path:inset(100% 0 0 0)}}   /* grows from its base, once */
+@keyframes in-drop{from{transform:translateY(-380px)}}
+@media (max-height:700px){.in-fine{margin-bottom:8px}.in-foot{padding-top:8px}.in-hi{font-size:18px}.in-h{font-size:27px}.in-welcome .in-twig{opacity:.12}
+  .in-page>.in-lock{display:none}.in-page .priv-rows .db{padding:8px 0}
+  .in-stage{padding-top:6px}.in-figwrap{--fh:96px;margin:calc(var(--fh) * .18) 0 2px}.in-kh{font-size:30px;margin-bottom:4px}.in-ks{font-size:16px;margin-bottom:10px}}
+@media (max-height:640px){.in-does{gap:6px}.in-does .in-ic{width:30px;height:30px}.in-foot{padding-bottom:12px}}
+@media (prefers-reduced-motion:reduce){
+  .in-sheet,.in-welcome,.in-head,.in-root.up .in-sheet,.in-root.up .in-head{transition:none}
+  .in-root.up .in-welcome{transform:none}
+  .in-ul path{animation:none;stroke-dashoffset:0}
+  .in-twig,.in-welcome .az-top-bar,.in-hi,.in-lead,.in-start,.in-page>*,.in-does li,.in-page .priv-rows .db,.in-seven li,.in-drop>*,.in-fig,.in-figwrap::after,.in-sprigs,.in-kh,.in-ks{animation:none!important}
+  .in-welcome,.in-page,.in-stage,.in-drop{animation:azf .2s linear both}
+}
+.az-pg p.az-lead{margin:18px 0 0;color:var(--ink-soft);font-size:15px}
+
+/* the seven areas read as one plain sentence, not chips (Valmé, 2026-12-06) */
+.in-areas{margin:6px 0 22px;font:400 16px/1.55 var(--font-sans);color:var(--ink-soft)}
+.in-page .sb-priv{margin:0}
+
+/* seven areas as a ruled list: number, name, one plain line (replaces the sentence, 2026-12-06) */
+ol.in-areas{margin:14px 0 6px;padding:0;list-style:none;font:inherit;color:inherit}
+.in-areas li{display:grid;grid-template-columns:22px auto;grid-template-rows:auto auto;column-gap:10px;padding:7px 0;border-top:1px solid var(--paper-line)}
+.in-areas li:last-child{border-bottom:1px solid var(--paper-line)}
+.in-an{grid-row:1/3;font:600 14px/1.5 var(--font-sans);color:var(--text-eucalyptus)}
+.in-areas b{font:600 16px/1.3 var(--font-sans);color:var(--spruce-900)}
+.in-areas li>span:last-child{font:400 14px/1.35 var(--font-sans);color:var(--ink-soft)}
+.in-pre{margin:14px 0 0;font:600 14px/1.4 var(--font-sans);color:var(--text-eucalyptus)}
+ol.in-areas{margin-top:8px}
+
+.in-kp{margin:0 0 4px}.in-kpriv{margin-top:14px}
+
+.fc-next{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--paper-line);font:500 15px/1.45 var(--font-sans);color:var(--text-eucalyptus)}
+
+/* statements: the Spruce stays one height across the check, text sits at the bottom */
+.az-stmt{min-height:143px;display:flex;align-items:flex-end;margin-bottom:10px}
+
+/* results: bars or radar */
+.az-vh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.az-vh .az-eb2{margin:0}
+.az-vt{display:inline-flex;padding:3px;border-radius:99px;background:var(--surface-sage-tint)}
+.az-vt button{min-height:44px;padding:0 14px;border:0;border-radius:99px;background:transparent;color:var(--spruce-900);font:600 14px/1 var(--font-sans);display:inline-flex;align-items:center;gap:6px}
+.az-vt button [data-i]{display:inline-flex}.az-vt button svg{width:16px;height:16px}
+.az-vt button[aria-pressed="true"]{background:var(--spruce-900);color:var(--neutral-100)}
+.az-vt button:focus-visible{outline:2px solid var(--spruce-900);outline-offset:2px}
+.az-rad{margin:6px -6px 8px}
+.rd{display:block;width:100%;height:auto;overflow:visible}
+.rd-ring{fill:none;stroke:var(--paper-line);stroke-width:1}
+.rd-spoke{stroke:var(--paper-line);stroke-width:1}
+.rd-shape{fill:rgba(58,95,86,.24);stroke:var(--eucalyptus-900);stroke-width:2;stroke-linejoin:round;transform-origin:180px 164px;animation:rd-in var(--dur-slower,600ms) var(--ease-out,ease-out) both}
+.rd-dot{fill:var(--eucalyptus-900);stroke:var(--alabaster,#FAF9F6);stroke-width:1.5}
+.rd-lab{font:500 12px/1 var(--font-sans);fill:var(--spruce-900)}
+.rd-v{font-weight:700}
+@keyframes rd-in{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rd-shape{animation:none}}
+
+/* results rework (2026-12-07) */
+.az-est{padding:2px 9px;font:500 12px/1.2 var(--font-sans);opacity:.85}
+.az-big{align-items:baseline}
+.az-cards .az-res:first-child{padding-top:6px}
+.az-cards .az-res b{font-size:19px}
+.az-cards .az-res:last-child{border-bottom:0}
+.az-bar.go .az-trk i{background:var(--action-focal-bg)}
+.rd-dot.go{fill:var(--action-focal-bg);stroke:var(--spruce-900);stroke-width:2}
+
+/* gathering screen before the results */
+.az-gather{min-height:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding-bottom:12vh}
+.az-gather .az-gk{--kf:112px;margin-bottom:10px;animation:az-gk-in 520ms var(--ease-out,ease-out) both}
+.az-gather .vmark{margin-bottom:12px}
+.az-gather .az-h{margin:0;font-size:26px;max-width:15em}
+.az-gather .az-p{margin:0;opacity:.85}
+.az-gather .ty-dots{margin-top:14px;color:var(--neutral-100)}
+@keyframes az-gk-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.az-gather .az-gk{animation:none}}
+.az-p.az-res{font-size:14px;line-height:1.4;opacity:.8}
+.az-gather .typing i{background:var(--neutral-100);opacity:.8}
+.az-gather .typing{margin:14px 0 0;padding:0;background:none}
+.az-gather .typing{align-self:center;justify-content:center}
+
+/* results: score and type side by side */
+.az-hero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;margin:8px 0 10px}
+.az-sc{display:flex;flex-direction:column;gap:6px}
+.az-sl{font:600 12px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.az-ty{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding-left:20px;border-left:1px solid rgba(250,249,246,.28)}
+.az-tic{grid-row:1/3;display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center}
+.az-tic svg{width:44px;height:44px}
+.az-tk{font:500 13px/1.2 var(--font-sans);opacity:.85;align-self:end}
+.az-ty b{font:500 22px/1.2 var(--font-display);align-self:start}
+.az-p.az-td{margin:0 0 24px;font-size:15px;line-height:1.45;opacity:.9}
+.az-nr{display:flex;align-items:baseline;gap:3px}
+.az-sc .az-num{font-size:56px}
+.az-of{font:500 18px/1 var(--font-sans);opacity:.75}
+.az-sl{font:500 14px/1.2 var(--font-sans);letter-spacing:0;text-transform:none;opacity:.9}
+/* type first, score second */
+.az-hero{grid-template-columns:1fr auto;gap:18px}
+.az-ty{padding-left:0;border-left:0;padding-right:18px;border-right:1px solid rgba(250,249,246,.28)}
+.az-ty{grid-template-rows:auto auto;row-gap:6px;align-items:center}
+.az-tk{grid-column:1/-1;align-self:start}
+.az-tic{grid-row:auto}
+.az-ty b{font-size:24px;line-height:1.15;align-self:center}
+.az-sc .az-num{font-size:52px}
+.az-hero{align-items:start}
+.az-sc{gap:6px;align-self:start}
+.az-sc .az-sl{font:500 13px/1.2 var(--font-sans);opacity:.85;text-transform:none;letter-spacing:0}
+.az-sc .az-nr{min-height:55px;align-items:center}
+.az-sc .az-nr{align-items:baseline}
+.az-hero{margin-top:18px}
+
+/* results polish (2026-12-07) */
+.rd-lab{font-size:13.5px}
+.rd-dot.top{fill:var(--eucalyptus-900);stroke:var(--spruce-900);stroke-width:2}
+.az-key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.az-key.top{background:var(--eucalyptus-900);box-shadow:0 0 0 1.5px var(--spruce-900)}
+.az-key.go{background:var(--action-focal-bg);box-shadow:0 0 0 1.5px var(--spruce-900)}
+.az-band{font:500 13px/1.2 var(--font-sans);opacity:.9}
+.az-why{display:inline;min-height:0;border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.az-why:focus-visible{outline:2px solid var(--neutral-100);outline-offset:2px}
+.az-p.az-wh{margin:-14px 0 20px;font-size:14px;opacity:.85}
+.az-rad{margin:0 -12px 4px}
+
+/* count-up keeps its width: the final number is laid out, invisible, under the live one */
+.az-num{display:inline-grid;font-variant-numeric:tabular-nums lining-nums}
+.az-num>b{grid-area:1/1;font:inherit;font-weight:inherit}
+.az-gh{visibility:hidden}
+.az-live{justify-self:end}
+.az-rad.seq .rd-shape{animation-delay:4100ms}
+.az-rad.seq .rd-dot{animation:rd-fade 400ms ease-out 4400ms both}
+@keyframes rd-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.az-rad.seq .rd-dot{animation:none}}
+
+/* score moved above the chart; the Spruce top holds the type */
+.az-hero{grid-template-columns:1fr;margin:8px 0 8px}
+.az-ty{border-right:0;padding-right:0;grid-template-columns:auto 1fr;column-gap:14px}
+.az-ty b{font-size:28px}
+.az-tic{width:56px;height:56px}.az-tic svg{width:50px;height:50px}
+.az-vh{margin-top:22px;align-items:center}
+.az-vh .az-sc{gap:2px;align-self:center}
+.az-vh .az-sc .az-sl{color:var(--ink-soft);opacity:1;font:500 14px/1.2 var(--font-sans)}
+.az-vh .az-sc .az-nr{min-height:0}
+.az-vh .az-num{color:var(--spruce-900);font-size:44px}
+.az-vh .az-of{color:var(--ink-soft);opacity:1}
+
+/* Insights polish (2026-12-07) */
+.rd-ghost{fill:none;stroke:var(--eucalyptus-900);stroke-width:1.5;stroke-dasharray:4 4;opacity:.6;stroke-linejoin:round}
+.rd-lab[data-act]{cursor:pointer}
+.rd-lab:focus-visible{outline:2px solid var(--spruce-900);outline-offset:3px}
+.az-key.st{background:var(--eucalyptus-900);box-shadow:0 0 0 1.5px var(--spruce-900)}
+.ins-rad{margin:0 -12px}
+#dims-legend{margin:6px 0 14px;font:400 14px/1.6 var(--font-sans);color:var(--ink-soft)}
+#dims-legend .az-key{margin-left:10px}#dims-legend .az-key:first-child{margin-left:0}
+.in-lab{margin:0}
+#v-insights .sh.in-sh{align-items:center;margin-top:22px}
+.ins-eb{text-transform:none;letter-spacing:0;font:500 14px/1.2 var(--font-sans);margin-top:18px}
+.in-of{font:500 20px/1 var(--font-sans);opacity:.75;margin-bottom:8px}
+.ins-typewrap{margin-top:14px}
+.ins-type{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 4px 6px 0;border:0;background:none;color:var(--neutral-100);text-align:left;font:inherit;cursor:pointer}
+.ins-tic{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center}.ins-tic svg{width:36px;height:36px}
+.ins-tt{display:flex;flex-direction:column;flex:1}.ins-tt small{font:500 13px/1.2 var(--font-sans);opacity:.85}.ins-tt b{font:500 22px/1.2 var(--font-display)}
+.ins-type .icf{transform:rotate(180deg);opacity:.8}
+.ins-type:focus-visible{outline:2px solid var(--neutral-100);outline-offset:2px;border-radius:8px}
+.dim .dn{display:inline-flex;align-items:center;font-weight:600}
+.fac-sc{margin:2px 0 0;font:500 16px/1.4 var(--font-sans);color:var(--ink-soft)}.fac-sc b{font:600 28px/1 var(--font-display);color:var(--spruce-900);margin-right:6px}
+.fac-sc .es-chip{margin-left:10px}
+.fac-dim{border-bottom:0;padding:8px 0 0}
+.fac-cap{margin:6px 0 14px;font:400 14px/1.4 var(--font-sans);color:var(--ink-soft)}
+.az-vh+.az-bars{margin-top:14px}
+#dims-legend{margin:10px 0 18px}
+.in-big{gap:6px}
+
+/* area sheet polish */
+#sheet-factor h2{font-size:30px;line-height:1.15}
+.fac-k{display:flex;align-items:center;margin:8px 0 0;font:600 12px/1.2 var(--font-sans);letter-spacing:.09em;text-transform:uppercase;color:var(--text-eucalyptus)}
+.fac-k[hidden]{display:none}
+.fac-sc{margin:12px 0 0;font:500 15px/1.4 var(--font-sans);color:var(--ink-soft)}.fac-sc b{font:600 26px/1 var(--font-display);color:var(--spruce-900);margin-right:6px}
+.fac-dim{padding:8px 0 4px}
+.fac-ends{display:flex;justify-content:space-between;gap:12px;margin:2px 0 16px;font:400 13px/1.4 var(--font-sans);color:var(--ink-soft)}
+.fac-ends .es-chip{margin-left:4px}
+.fac-said{margin:4px 0 16px;padding:14px 16px;border-radius:14px;background:var(--surface-sage-tint)}
+.fac-said .az-eb{margin:0 0 6px;color:var(--text-eucalyptus)}
+.fac-q{margin:0;font:400 16px/1.45 var(--font-display);color:var(--spruce-900)}
+.fac-a{margin:6px 0 0;font:400 14px/1.4 var(--font-sans);color:var(--ink-soft)}.fac-a b{font-weight:600;color:var(--spruce-900)}
+
+/* open a kept note */
+.k-open{display:flex;gap:12px;align-items:center;flex:1;min-width:0;min-height:52px;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.k-open:focus-visible{outline:2px solid var(--spruce-900);outline-offset:3px;border-radius:12px}
+.kn-sheet{margin-top:14px}
+.kn-a{margin:2px 0 6px;font:400 16px/28px var(--font-sans);color:var(--spruce-900);background:repeating-linear-gradient(transparent 0 27px,#E3DAC4 27px 28px);overflow-wrap:anywhere}
+.kn-a.empty{color:var(--ink-soft)}
+.kn-del{margin:18px 24px 0}
+.kn-sure{margin-top:12px;padding:14px;border-radius:14px;background:var(--surface-sage-tint)}
+.kn-sure p{margin:0 0 10px;font:400 15px/1.4 var(--font-sans);color:var(--spruce-900)}
+.kn-btns{display:flex;gap:8px}.kn-btns .btn{flex:1;height:44px}
+.kn-sure[hidden]{display:none}
+/* kept note: the paper fills the screen, the privacy line and delete sit at the bottom */
+#v-note .sb-body{display:flex;flex-direction:column;padding-bottom:calc(var(--safe-bottom,16px) + 8px)}
+#v-note .kn-sheet{flex:1 1 auto;margin:14px 24px 0;padding:24px 22px 28px}
+#v-note .kn-foot{margin-top:auto;padding-top:14px}
+#v-note .kn-foot .rf-priv{margin-top:0}
+#v-note .kn-sheet{margin:14px 14px 0}
+#v-note .kn-foot .kn-del{margin:12px 14px 0}
+#v-note .kn-foot .rf-priv{margin:0 14px}
+
+
+/* Focus picks, the pathway offer and the employer notice (js/focus.js). Colors come from tokens; selected is Sage Mist with a Eucalyptus border, as in the sheets. */
+.fc-chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.fc-chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--paper-line);background:var(--paper-cream);color:var(--spruce-900);font:500 16px/1.2 var(--font-sans);transition:background-color 160ms linear,border-color 160ms linear}
+.fc-chip i{display:none;width:16px;height:16px}
+.fc-chip i svg{width:16px;height:16px}
+.fc-chip.on{background:var(--surface-sage-tint);border:2px solid var(--eucalyptus-900);color:var(--text-eucalyptus)}
+.fc-chip.on i{display:inline-block}
+.fc-chip.dim{opacity:.55}
+.fc-grp{display:block}
+.fc-card{display:flex;width:100%;gap:14px;align-items:flex-start;padding:16px;margin:12px 0 0;border-radius:16px;border:1px solid var(--paper-line);background:var(--paper-cream);color:var(--spruce-900);text-align:left;transition:background-color 160ms linear,border-color 160ms linear}
+.fc-card.on{background:var(--surface-sage-tint);border:2px solid var(--eucalyptus-900);padding:15px}
+.fc-dot{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:2px;border-radius:50%;border:2px solid var(--eucalyptus-900);color:var(--neutral-0)}
+.fc-card.box .fc-dot{border-radius:6px}
+.fc-dot i{display:none;width:12px;height:12px}
+.fc-dot i svg{width:12px;height:12px}
+.fc-card.on .fc-dot{background:var(--eucalyptus-900)}
+.fc-card.on .fc-dot i{display:block}
+.fc-txt{min-width:0;flex:1}
+.fc-card b{display:block;margin:6px 0 4px;font:600 20px/1.3 var(--font-display);overflow-wrap:anywhere}
+.fc-card .t{display:block;font:400 15px/1.45 var(--font-sans);color:var(--ink-soft)}
+.fc-q{margin:22px 0 0;font:600 17px/1.3 var(--font-display)}
+.fc-tag{display:inline-block;padding:4px 9px;border-radius:6px;background:var(--surface-sage-tint);color:var(--text-eucalyptus);font:600 12px/1.2 var(--font-sans)}
+.fc-card.on .fc-tag{background:var(--neutral-0)}
+.in-chips-note{margin-top:14px}
+/* Home: one slim row, above Next up */
+.fc-org{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:0 0 16px;padding:10px 14px;border-radius:14px;border:1px solid var(--paper-line);background:var(--paper-cream);color:var(--spruce-900);text-align:left}
+.fc-org[hidden]{display:none}
+.fc-org>span{flex:1;min-width:0}
+.fc-org b{display:-webkit-box;margin-top:5px;font:600 17px/1.35 var(--font-display);overflow-wrap:anywhere;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fc-org i{font:400 26px/1 var(--font-sans);font-style:normal;color:var(--text-eucalyptus)}
+/* The switch sheet's row tag sits above the name */
+.gl-row .fc-tag{margin-bottom:4px}
+.fc-chip:focus-visible,.fc-card:focus-visible,.fc-org:focus-visible{outline:2px solid var(--spruce-900);outline-offset:2px}
+/* The offer shows no top row, so the paper page rises under the bare Spruce */
+.in-root.offer .in-head{display:none}
+@media (prefers-reduced-motion:reduce){.fc-chip,.fc-card{transition:none}}
+@media (max-height:700px){.fc-chips{gap:8px;margin-top:12px}.fc-chip{min-height:44px;padding:0 16px}.fc-card{padding:12px;margin-top:10px}.fc-card.on{padding:11px}.fc-card b{font-size:18px}}
+
+/* Slice chrome (outside the phone) */
+.rx{min-height:100vh}
+.rx-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px 16px;font:500 14px/1.2 var(--font-sans,system-ui);color:#0E2229}
+.rx-bar strong{font-weight:600;margin-right:8px}
+.rx-bar button{height:36px;padding:0 14px;border-radius:999px;border:1px solid #0E2229;background:#fff;color:#0E2229;font:inherit;cursor:pointer}
+
+/* ---------- intro, one page (2026-12-07): welcome folded into Kitt's page, statements three to a page ---------- */
+ol.in-steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.in-steps li{display:flex;align-items:center;gap:12px;font:500 16px/1.35 var(--font-sans)}
+.in-steps li span{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--surface-sage-tint);color:var(--text-eucalyptus);font:600 14px/1 var(--font-sans)}
+.az-zone .az-stmt.az-ask{min-height:0;margin-bottom:4px;font-size:27px}
+.az-grid{display:grid;gap:22px;margin:22px 24px 0}
+.az-it{margin:0;padding:0;border:0;min-width:0}
+.az-itq{margin:0 0 12px;font:400 20px/1.35 var(--font-display);color:var(--spruce-900);overflow-wrap:anywhere}
+.az-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.az-pt{height:48px;border-radius:14px;border:1px solid var(--paper-line);background:var(--paper-cream);color:var(--spruce-900);font:500 17px/1 var(--font-sans);transition:background-color var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast)}
+.az-pt[aria-checked=true]{background:var(--eucalyptus-900);border-color:var(--eucalyptus-900);color:var(--neutral-100)}
+.az-ends{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:8px;font:400 13px/1.3 var(--font-sans);color:var(--ink-soft)}
+.az-ends span:last-child{text-align:right}
+.az-ends .az-cap{font-weight:600;color:var(--text-eucalyptus);text-align:center}
+.az-foot{margin:24px 24px 28px}
+.in-drop>.az-grid,.in-drop>.az-foot{animation:in-up 520ms cubic-bezier(.2,.8,.2,1) 260ms both}
+@media (prefers-reduced-motion:reduce){.in-drop>.az-grid,.in-drop>.az-foot{animation:none!important}}
+.in-kh{font-size:38px}.in-pre.in-first{margin-top:4px}
+
+.az-hint.az-hint-top{margin:18px 24px 0}.az-hint-top+.az-grid{margin-top:16px}
+.az-ends{font-size:14px;font-weight:500}
+.az-pg p.az-basis{margin:6px 0 0;font:400 14px/1.4 var(--font-sans);color:var(--ink-soft)}
+
+@media (max-height:700px){.in-figwrap{--fh:68px;margin:calc(var(--fh) * .1) 0 0}.in-kh{font-size:30px}.in-ks{font-size:15px;line-height:1.35;margin-bottom:4px}.in-steps{gap:5px;margin-top:6px}.in-steps li{font-size:15px}.in-pre.in-first{font-size:13px;margin-top:0}.in-kpriv{margin-top:8px}}
+
+/* ---------- intro polish 3 (2026-12-07) ---------- */
+.btn .btn-ar{display:inline-grid;place-items:center;width:20px;height:20px;flex:none}
+.btn .btn-ar svg{width:20px;height:20px}
+.az-it .az-itq,.az-it .az-scale{transition:opacity var(--dur-base) var(--ease-out)}
+.az-it.dim .az-itq,.az-it.dim .az-scale{opacity:.7}
+.fc-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.fc-pill{padding:4px 10px;border-radius:999px;background:var(--surface-sage-tint);color:var(--text-eucalyptus);font:500 13px/1.3 var(--font-sans)}
+.fc-card.on .fc-pill{background:var(--neutral-0)}
+.fc-card .fc-meta{display:block;margin-top:8px;font:400 14px/1.4 var(--font-sans);color:var(--ink-soft)}
+@media (max-height:700px){.in-figwrap{--fh:52px}.in-kh{font-size:28px;margin-bottom:2px}.in-ks{font-size:14px}.in-pre.in-first{font-size:12px}.in-steps li{font-size:14px}.in-steps li span{width:22px;height:22px}.in-kpriv{font-size:14px}}
+
+/* ---------- intro polish 4 (2026-12-07) ---------- */
+.az-back{gap:6px;padding-left:0}.az-back svg{width:24px;height:24px;margin-left:-4px}
+/* the standard privacy line */
+.priv-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 5px;margin:0 0 12px;font:400 14px/1.4 var(--font-sans);color:var(--ink-soft)}
+.priv-line .pl-ic{display:inline-grid;place-items:center;width:14px;height:14px}.priv-line .pl-ic svg{width:14px;height:14px}
+.priv-line .tlink{font-size:14px}
+.in-foot .in-fine{margin:10px 0 0;font-size:13px}
+.az-foot .priv-line{margin-bottom:12px}
+/* first page: Kitt bigger, steps joined by a path */
+.in-figwrap{--fh:clamp(160px,27vh,260px)}
+ol.in-steps{gap:16px;margin-top:14px}
+.in-steps li{position:relative;min-height:28px}
+.in-steps li span{width:28px;height:28px}
+.in-steps li:not(:last-child)::before{content:"";position:absolute;left:13px;top:31px;height:13px;width:2px;border-radius:1px;background:color-mix(in srgb,var(--eucalyptus-900) 35%,transparent)}
+/* focus rows */
+.fc-rows{display:grid;gap:8px;margin:18px 0 6px}
+.fc-row{display:grid;grid-template-columns:40px 1fr 24px;align-items:center;gap:14px;width:100%;min-height:56px;padding:7px 14px 7px 8px;border-radius:16px;border:1px solid var(--paper-line);background:var(--paper-cream);color:var(--spruce-900);font:500 17px/1.3 var(--font-sans);text-align:left;transition:background var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out),opacity var(--dur-base)}
+.fc-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface-sage-tint);color:var(--text-eucalyptus)}
+.fc-ic svg{width:20px;height:20px}
+.fc-ck{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--paper-line)}
+.fc-ck svg{width:14px;height:14px;opacity:0}
+.fc-row.on{background:var(--surface-sage-tint);border:2px solid var(--eucalyptus-900);padding:6px 13px 6px 7px}
+.fc-row.on .fc-ic{background:var(--neutral-0)}
+.fc-row.on .fc-ck{background:var(--eucalyptus-900);border-color:var(--eucalyptus-900);color:var(--neutral-0)}
+.fc-row.on .fc-ck svg{opacity:1}
+.fc-row.dim{opacity:.55}
+.fc-row:focus-visible{outline:2px solid var(--spruce-900);outline-offset:2px}
+@media (max-height:700px){.fc-row{min-height:48px}.fc-ic{width:34px;height:34px}.fc-rows{gap:6px;margin-top:12px}.in-figwrap{--fh:96px}}
+
+/* first visit Home (2026-12-07) */
+.hk-newmeta{margin:8px 0 18px;font:400 15px/1.4 var(--font-sans);color:var(--neutral-100);opacity:.85}
+.hk-ctx+.hk-q{margin-top:2px}
+.h2-zone .btn.focal+.composer{margin-top:16px}
+.in-foot .priv-line{margin-bottom:2px}
+.az-foot .priv-line{margin-bottom:2px}
+.priv-line .tlink{min-height:0;padding:2px 0}
+
+/* polish 5 (2026-12-07): the button keeps one place on every intro page; the two small lines sit below it */
+.in-foot .priv-line{margin:14px 0 0}
+.in-foot .in-fine{margin:4px 0 0;min-height:20px}
+.in-foot .in-fine.off{visibility:hidden}
+.in-ks .in-ul svg{bottom:-7px}
+.in-ks .in-ul path{animation-delay:1000ms}
+@media (prefers-reduced-motion:reduce){.in-ks .in-ul path{animation:none;stroke-dashoffset:0}}
+.az-foot .priv-line,.az-res .priv-line{margin:14px 0 0}
+.btn.block.az-go+.priv-line{margin:0 0 6px}
+div p.priv-line{font-size:14px;line-height:1.4;color:var(--ink-soft)}
+
+/* AI off: the note field in the check-in, and the standard privacy line on Spruce (2026-12-07) */
+.composer.hk-quick{margin-top:16px}
+.composer.hk-quick .field{flex:1;padding:0 6px}
+.composer.hk-quick textarea{width:100%}
+.h2-zone .priv-line{margin:14px 0 0;color:var(--neutral-100);opacity:.9}
+.h2-zone div p.priv-line{color:var(--neutral-100)}
+.h2-zone .priv-line .tlink{color:var(--neutral-100);min-height:0;padding:2px 0}
+.composer textarea:placeholder-shown{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Scenario switcher (React build): a guided story panel beside the phone on wide screens, a sheet on narrow ones. */
+.rx{display:flex;justify-content:center;align-items:flex-start;gap:48px;padding:16px;flex-wrap:nowrap}
+.rx>.dev-wrap{flex:none}
+.sc-panel{width:340px;flex:none;position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border-radius:20px;background:#FAF9F6;color:#0E2229;border:1px solid rgba(14,34,41,.14);font:400 15px/1.45 var(--font-sans,system-ui)}
+.sc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sc-head h2{margin:0;font:600 20px/1.2 var(--font-sans,system-ui)}
+.sc-x,.sc-open{display:none}
+.sc-intro{margin:8px 0 14px;color:#2f4a52}
+.sc-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sc-row{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.sc-row:hover{background:rgba(14,34,41,.05)}
+.sc-row.on{background:#0E2229;color:#FAF9F6}
+.sc-row b{display:block;font-weight:600}
+.sc-row small{display:block;font-size:13.5px;opacity:.85}
+.sc-n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--font-sans,system-ui);border:1px solid currentColor}
+.sc-nav{display:flex;gap:8px;margin:12px 0 4px}
+.sc-btn{flex:1;height:40px;border-radius:999px;border:1px solid #0E2229;background:transparent;color:#0E2229;font:600 15px/1 var(--font-sans,system-ui);cursor:pointer}
+.sc-btn.primary{background:#F59E0B;border-color:#F59E0B}
+.sc-btn:disabled{opacity:.4;cursor:default}
+.sc-sub{margin:16px 0 6px;font:600 13px/1.2 var(--font-sans,system-ui);letter-spacing:.04em;text-transform:uppercase;color:#2f4a52}
+.sc-ai{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:14px;border:1px solid rgba(14,34,41,.14);cursor:pointer}
+.sc-ai small{display:block;font-size:13.5px;color:#2f4a52}
+.sc-ai input{width:20px;height:20px;accent-color:#3A5F56;flex:none}
+.sc-restart{margin-top:10px;background:none;border:0;padding:6px 0;color:#0E2229;text-decoration:underline;font:inherit;cursor:pointer}
+.sc-scrim{display:none}
+.rx.embed .sc-panel,.rx.embed .sc-open{display:none}
+@media (max-width:1000px){
+  .rx{display:block;padding:0}
+  .sc-open{display:block;position:fixed;top:10px;right:10px;z-index:60;height:36px;padding:0 14px;border-radius:999px;border:1px solid #0E2229;background:#FAF9F6;color:#0E2229;font:600 14px/1 var(--font-sans,system-ui);cursor:pointer}
+  .sc-panel{display:none;position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:82dvh;z-index:80;border-radius:20px 20px 0 0}
+  .sc-panel.open{display:block}
+  .sc-x{display:block;background:none;border:0;font:inherit;text-decoration:underline;color:#0E2229;cursor:pointer}
+  .sc-scrim{display:block;position:fixed;inset:0;z-index:70;background:rgba(14,34,41,.45);border:0}
+}
+@media (max-width:520px){.sc-open{top:calc(env(safe-area-inset-top,0px) + 12px);right:58px;height:32px;font-size:13px;opacity:.95}}
+.fs.fs-home{z-index:60}
+
+/* Gathering screen (2026-12-08): the parts arrive one after another instead of all at once. */
+@keyframes az-rise{from{opacity:0;transform:translateY(10px)}}
+.az-gather>:not(.az-gk){animation:az-rise 460ms var(--ease-out,ease-out) both}
+.az-gather>.az-h{animation-delay:180ms}.az-gather>.az-p{animation-delay:300ms}.az-gather>.typing{animation-delay:420ms}
+@media (prefers-reduced-motion:reduce){.az-gather>:not(.az-gk){animation:none}}
+/* Page moves in the starting point check (2026-12-08) */
+@keyframes mv-out{to{opacity:0;transform:translateX(calc(var(--mx,18px) * -1))}}
+@keyframes mv-in{from{opacity:0;transform:translateX(var(--mx,18px))}}
+@keyframes mv-out-soft{to{opacity:0;transform:scale(.985)}}
+@keyframes mv-in-soft{from{opacity:0;transform:scale(1.015)}}
+.mv-out{animation:mv-out 190ms cubic-bezier(.4,0,.6,1) forwards}
+.mv-in{animation:mv-in 300ms cubic-bezier(.2,.8,.2,1)}
+.mv-out.mv-soft{animation:mv-out-soft 280ms cubic-bezier(.4,0,.6,1) forwards}
+.mv-in.mv-soft{animation:mv-in-soft 480ms cubic-bezier(.2,.8,.2,1)}
+
+/* Small touches (2026-12-08): replies and cards arrive one after another, a chosen rating pops, the saved line eases in. */
+@keyframes pt-pop{40%{transform:scale(1.14)}}
+.az-pt[aria-checked="true"]{animation:pt-pop 280ms var(--ease-out,ease-out)}
+.hk-offer .chip{animation:rise var(--dur-base,240ms) var(--ease-out,ease-out) both}
+.hk-offer .chip:nth-child(2){animation-delay:70ms}.hk-offer .chip:nth-child(3){animation-delay:140ms}.hk-offer .chip:nth-child(4){animation-delay:210ms}
+.hk-sug,.hk-more{animation:rise var(--dur-base,240ms) var(--ease-out,ease-out) both}
+.hk-saved{animation:rise var(--dur-base,240ms) var(--ease-out,ease-out) both}
+@media (prefers-reduced-motion:reduce){.az-pt[aria-checked="true"],.hk-offer .chip,.hk-sug,.hk-more,.hk-saved{animation:none}}
+
+/* Score landing, tab bounce, step slide-in (2026-12-08) */
+
+@keyframes tab-bounce{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-4px) scale(1.06)}100%{transform:none}}
+.tab.on .ico svg,.tab.on .ico i{animation:tab-bounce 360ms cubic-bezier(.3,1.5,.5,1)}
+@keyframes ps-slide{from{opacity:0;transform:translateY(14px)}}
+.ps-step.now.pop{animation:ps-slide 520ms var(--ease-out,ease-out) both}
+.ins-whyt{display:block;margin:10px auto 0;padding:6px 8px;font:inherit;font-size:14px}
+@media (prefers-reduced-motion:reduce){.tab.on .ico svg,.tab.on .ico i,.ps-step.now.pop{animation:none}}
+
+/* scenario button + rows: read as demo controls, not app UI */
+.sc-open{display:inline-flex;align-items:center;gap:7px;background:#0E2229;color:#FAF9F6;border:1px solid #F59E0B;box-shadow:0 2px 10px rgba(14,34,41,.35);opacity:1}
+.sc-open::before{content:"";width:0;height:0;border-left:8px solid #F59E0B;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.sc-open:hover{background:#17323b}
+.sc-open:focus-visible,.sc-row:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.sc-row{align-items:center;background:#fff;border:1px solid rgba(14,34,41,.28);box-shadow:0 1px 0 rgba(14,34,41,.08);transition:background .15s,border-color .15s}
+.sc-row>span:nth-child(2){flex:1}
+.sc-row::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);opacity:.6}
+.sc-row:hover{background:#F1EFE8;border-color:#0E2229}
+.sc-row.on{background:#0E2229;border-color:#0E2229}
+.sc-row.on:hover{background:#17323b}
+.sc-list{gap:8px}
+@media (max-width:520px){.sc-open{height:34px;font-size:13px}}
+/* selected scenario: a quiet "you are here", not a primary button */
+.sc-row.on,.sc-row.on:hover{background:#E6EEEA;color:#0E2229;border:2px solid #3A5F56;box-shadow:none;padding:9px 11px}
+.sc-row.on .sc-n{background:#3A5F56;border-color:#3A5F56;color:#FAF9F6}
+.sc-row.on small{opacity:1;color:#2f4a52}
+
+/* Composer to sheet (2026-12-08): the prototype keyboard rises with the sheet, same curve and length. */
+.screen.kopen .kbd{transition:transform .56s cubic-bezier(.32,.72,0,1)}
+/* Composer to sheet: the opening question is already there, so it eases in with the sheet instead of typing in (2026-12-08). */
+.ksb.open .thread .m-coach:first-child{animation:azf .3s .2s both}
+@media (prefers-reduced-motion:reduce){.ksb.open .thread .m-coach:first-child{animation:none}}
+
+/* The scenario button is for narrow screens only; on wide screens the panel is always open beside the phone. */
+@media (min-width:1001px){.sc-open{display:none}}
+
+/* Framed (iframe) phone-width mode: reserve a status-bar strip so the page reads as a phone screen. The time and indicators are dimmed and blend against whatever sits behind (light on Spruce, dark on Alabaster, about 5:1 either way). The scenario button lives in the strip as embed chrome. Normal app and wide frames are unchanged. */
+.fbar{display:none}
+@media (max-width:520px){
+  .rx.framed .screen{--safe-top:calc(env(safe-area-inset-top,0px) + 52px)}
+  .rx.framed .fbar{display:flex;position:fixed;top:0;left:0;right:0;height:52px;padding:6px 30px 0;align-items:center;justify-content:space-between;z-index:70;pointer-events:none;color:#fff;mix-blend-mode:difference;opacity:.55;font:600 15px/1 var(--font-sans,system-ui)}
+  .rx.framed .fbar-i{display:flex;gap:6px;align-items:center}
+  .rx.framed .sc-open{top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;right:auto;transform:translateX(-50%);height:30px;padding:0 12px;font-size:12.5px;gap:6px;background:#0E2229;color:#FAF9F6;border:1px solid rgba(250,249,246,.4);box-shadow:none;z-index:71}
+  .rx.framed .sc-open::before{border-left-color:#FAF9F6;border-left-width:7px;border-top-width:4.5px;border-bottom-width:4.5px}
+  .rx.framed .sc-open:focus-visible{outline-color:#FAF9F6}
+}
+

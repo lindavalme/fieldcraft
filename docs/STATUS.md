@@ -1,0 +1,52 @@
+# Where things stand (read first, update when you finish a round)
+
+Last updated 2026-12-08 (build thread added the React sync note below).
+
+## Case study
+- Working draft is the mockup: docs/case-study/template-mockup-v10.html, private link https://claude.ai/artifact/7W7pDbs1BzGrCAzaYxgiQJ
+- The Framer draft and a new case-study template were built on Dec 8; the Framer thread owns them.
+- docs/case-study/01-fieldcraft-mobile-app.md is the older long write-up and is behind the mockup.
+- Highlights Valmé chose: Kitt out of the tab bar, scores off Home, Rehearse card buttons, the red panda and Kitt rename, code cleanup. Also: coaching research (desk research) and the React build.
+- Voice: plain and natural. No slogans or clipped lines.
+- Cover: docs/images/hero/fieldcraft-cover-bezel-3x2.png
+
+## App
+- Plain build in src, React and TypeScript build in react. Valmé has tried the React build on their phone and is iterating on it in another thread.
+- 2026-12-07/08 from this thread: Rehearse offer card is now filled Start practice, outline Save for later, close icon. Changed in both builds (react/src/App.tsx, react/src/legacy.css). Carry this into any newer copy of react/.
+
+## Needed from the other React thread
+- What changed since the files on this Mac, whether its copy is newer, and what the phone testing found.
+
+## Primary button arrow
+- Done and final (Valmé, 2026-12-08): the right arrow on primary buttons is removed in both builds. Do not add it back.
+
+## 2026-12-08, intro thread
+- Removed the primary button arrow in both builds (src/css/intro.css, react/src/legacy.css); rebuilt both and republished the plain preview. Carry this into any newer copy of react/.
+
+## 2026-12-08, build thread: React copy is current
+- react/ on this Mac now holds the latest React build: the Try a scenario panel (restyled as a demo control, selected row is a quiet tint), employer-assigned pathway, "See a starting point" going results then pathway offer then new-user Home, Home check-in note folding into Kept notes, smoother fold-and-keep, page transitions, Why-this-type sheet, stepped score count-up (slow start, jumps of three, then single ticks easing to a trickle, about 3.9 s), plus the other threads' Rehearse card and no-arrow changes. It was merged and checked (tsc, build, scenario flow) before this note. Private preview https://claude.ai/artifact/59Ls1BuiAbAd4Nati3mgPG matches it.
+- Earlier today react/src was behind the cloud copy; that is fixed. If another thread edits react/src, edit in place, do not overwrite from a copy.
+
+## 2026-12-08, repo thread: the project is in git (pushed)
+- Private GitHub repo lindavalme/fieldcraft (Valmé approved the push), branch main. react/ is the main build; the plain build is in src/. This Mac folder is the checkout. Pull before you edit, commit when you finish a round.
+- Kept out of the repo on purpose (.gitignore): old archives, original art files, scratch files, planning and case-study log notes, local check scripts, ds-casestudy/, screenshots and videos under docs/, older case-study mockups. They stay on the Mac.
+- Pre-publish scan of committed files on 2026-12-08: no third-party names, old titles, local paths or secrets found. Images were not read for text.
+- Vercel: https://fieldcraft-app-henna.vercel.app (react/) and https://fieldcraft-design-system.vercel.app (ds-fieldcraft/dist). Both require Valmé's Vercel sign-in; do not turn that off without their OK. Deployed by CLI (vercel deploy --prod); pushing to GitHub does not redeploy.
+- 2026-12-08: Git is connected to both Vercel projects (roots react and ds-fieldcraft/dist); this line is the first auto-redeploy test.
+- 2026-12-08: set each Vercel project's root folder; deploy by pushing to main, not with the CLI from a subfolder.
+
+## 2026-12-08, repo thread: design-system site matches the app
+- ds-fieldcraft rebuilt from the React build: Home, intro, six areas and results, Kitt, Ask Kitt, side steps, Rehearse card, privacy sheet, no button arrows, the two builds. New source file ds-fieldcraft/current_pages.py. Live at https://fieldcraft-design-system.vercel.app (sign-in required).
+- Specified, not built: side step re-plan, employer-assigned side steps, AI-off add from Discover, keep a Kitt message as a note, privacy storage and policy page, dark mode, offline and failure states.
+
+## 2026-12-08, buttons thread: placement rule
+- Stack by default, primary first; side by side only for two short labels, secondary left and primary right. Applied to the Rehearse offer card and Kept notes delete pair in both builds; rule added to CLAUDE.md, PRODUCT-SPEC and the design-system Button page (dist edited directly; build.py updated too, but it cannot be rebuilt from the repo because assets/logo is not committed).
+
+## 2026-12-08, repo thread: the app link is public (Valmé asked)
+- https://fieldcraft-app-henna.vercel.app (use ?embed=1 in Framer). Pushing to main now publishes straight to this public link, so scan before pushing. Previews and the design-system site stay behind sign-in.
+
+## 2026-12-09, repo cleanup
+- The plain build (`src/`, `deploy/`) is removed from main; it lives at commit `4ff5081`. Shared tokens, fonts, icons and art moved to `design/`; ds-fieldcraft reads from there; the logo files in `design/assets/logo/` are now named `fieldcraft-logomark*`, which the design-system build expects.
+- React build: lint, tests and build run in CI (`.github/workflows/build.yml`); styles are in `react/src/styles`; `npm run build:web` is what Vercel runs.
+- The app link is public. Earlier lines here that say it needs sign-in are out of date.
+- 2026-12-09, layout: the `react/` folder was flattened into the repo root (standard layout: `src/`, `package.json`, `vite.config.ts` at the top). Vercel's app project must use the repo root as its Root Directory (was `react`). `react/README.md` is now `docs/REACT-PORT.md`.

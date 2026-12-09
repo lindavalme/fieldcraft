@@ -1,0 +1,217 @@
+/* ===== Home, paper direction (2026-12-02) =====
+   Spruce zone with a faint crumple texture (screen blend, 65%), a torn plum-over-grey edge image, and a leaf sprig (assets/sprigs/sprig-fern.webp) at about 24% bleeding off the top right. Everything below the edge is Alabaster. Decorative layers carry no meaning and are aria-hidden or pseudo-elements. */
+#t-noai>.bar{display:none}
+#v-today{padding-top:0}
+.screen.home-dark .status{color:var(--neutral-100)}
+.h2body{padding:0!important;background:var(--neutral-100);overflow-y:auto;scrollbar-width:none}
+.h2-zone{position:relative;overflow:hidden;background:var(--spruce-900);color:var(--neutral-100);padding:var(--safe-top) 24px 32px;isolation:isolate}
+.h2-zone::before,.az-zone.sp::before,.ksb-z::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(../assets/img/i-9b14a60d02.webp) 0 0/100% 100%;mix-blend-mode:screen}
+.h2-zone::after{content:"";position:absolute;top:-10px;right:-18px;width:79px;height:150px;z-index:-1;pointer-events:none;opacity:.24;transform:rotate(315deg);background:url(../assets/img/i-635d6b9720.webp) center/contain no-repeat}
+.h2-zone .bar{margin:0 -24px 8px;position:relative;z-index:1}   /* full width, so the mark and avatar sit where they do on the light tabs */
+.h2-zone .bar .vmark{color:var(--neutral-100)}
+.h2-zone .av{background:var(--neutral-100);color:var(--spruce-900)}
+/* the one torn edge: the Home sheet, and flipped on top of the Ask Kitt strip. Transparent below the fibers, so it sits on any page */
+.h2-edge{display:block;width:100%;aspect-ratio:1200/146;background:url(../assets/img/i-45d70b58a4.webp) center/100% 100% no-repeat}
+.h2-edge{margin-top:-1px}
+.h2-page{padding:4px 24px calc(var(--tabs-h) + 16px);background:var(--neutral-100)}
+.h2-kit{display:flex;align-items:center;gap:10px;margin:8px 0 12px;font:var(--fw-sans-regular,400) 15px/1 var(--font-sans)}
+.h2-dot{width:22px;height:22px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#FBBF4A,#F59E0B)}
+.h2-h{margin:0 0 10px;font:var(--fw-display,600) 30px/1.18 var(--font-display);color:var(--neutral-100);overflow-wrap:anywhere}
+
+.h2-title{margin:0 0 6px;font:var(--fw-display,600) 24px/1.25 var(--font-display);overflow-wrap:anywhere}
+.h2-zone .h2-title{color:var(--neutral-100);font-size:26px}
+
+.btn.focal{background:var(--action-focal-bg);color:var(--action-focal-text)}
+.h2-page .h2-eb{margin:10px 0 4px;font:600 14px/1.4 var(--font-sans);color:var(--text-eucalyptus)}
+.h2-page .h2-title{color:var(--spruce-900);font-size:22px}
+.h2-page .h2-small{margin:0;font:400 14px/1.4 var(--font-sans);color:var(--ink-soft)}
+.h2-page .btn{margin-top:14px}
+.h2-hr{height:1px;background:var(--paper-line);margin:16px 0 12px}
+
+.h2-link{margin-top:10px;border:0;background:none;padding:6px 0;color:var(--text-eucalyptus);font:600 14px/1.2 var(--font-sans);text-decoration:underline;text-underline-offset:2px}
+.h2-note{margin:0;font:400 16px/1.5 var(--font-sans);color:var(--spruce-900)}
+
+.screen.kb .h2body{padding-bottom:calc(var(--kb-h) + 16px)!important}
+
+/* ===== Sub screens: Settings, Kept notes, Reflection, Credits ===== */
+.view.sub{background:var(--neutral-100)}
+.sb-bar{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 20px 0 12px;flex:none}
+.sb-back{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:var(--text-eucalyptus);font:600 16px/1 var(--font-sans);padding:8px 8px 8px 0}
+.sb-back svg{width:22px;height:22px}
+.sb-note{font:400 14px/1 var(--font-sans);color:var(--ink-soft)}
+.sb-body{flex:1;min-height:0;overflow-y:auto;padding:6px 24px 40px;scrollbar-width:none}
+.sb-h{margin:8px 0 6px;font:var(--fw-display,600) 30px/1.2 var(--font-display);color:var(--spruce-900);overflow-wrap:anywhere}
+.sb-lead{margin:0 0 20px;font:400 16px/1.5 var(--font-sans);color:var(--ink-soft)}
+.sb-priv{margin:0;font:400 14px/1.5 var(--font-sans);color:var(--ink-soft)}.sb-priv b{color:var(--spruce-900);font-weight:600}
+/* Shared text link with a 44px tap area. Add .on-spruce on dark paper. Each user adds only its own size and spacing. */
+.tlink{min-height:44px;border:0;background:none;color:var(--eucalyptus-900);font:600 15px/1.2 var(--font-sans);text-decoration:underline;text-underline-offset:2px}
+.tlink.on-spruce{color:var(--neutral-100);font-weight:500;text-underline-offset:3px}
+.sb-priv .lnk,.lnk{border:0;background:none;padding:0;color:var(--text-eucalyptus);font:inherit;text-decoration:underline;text-underline-offset:2px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;border-top:1px solid var(--paper-line);background:none;padding:16px 0;text-align:left;color:var(--spruce-900);font:500 17px/1.3 var(--font-sans)}
+.set-row small{display:block;margin-top:2px;font:400 14px/1.3 var(--font-sans);color:var(--ink-soft)}
+.set-row svg{width:20px;height:20px;color:var(--ink-soft);flex:none;transform:rotate(180deg)}
+.set-list{border-bottom:1px solid var(--paper-line)}
+.cr-grp{border-top:1px solid var(--paper-line);padding:16px 0}
+.cr-grp h2{margin:0 0 8px;font:600 13px/1.2 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-eucalyptus)}
+.cr-grp p{margin:0 0 6px;font:400 16px/1.5 var(--font-sans);color:var(--spruce-900)}
+.cr-grp a{color:var(--text-eucalyptus);text-decoration:underline;text-underline-offset:2px}
+.cr-grp .small{font-size:14px;color:var(--ink-soft)}
+.cr-sprig{height:46px;margin:10px 0 2px;opacity:.65;background:url(../assets/img/i-3e578b10d7.webp) left center/auto 100% no-repeat}   /* a thin olive-branch rule under the Credits intro */
+/* empty state: sage wash behind the fern sprig, rotated 14deg */
+.k-empty{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:100%;padding-top:40px}
+.k-art{position:relative;width:130px;height:150px;margin:0 auto 34px}
+.k-wash,.k-fern{position:absolute;left:50%;top:50%}
+.k-wash{width:260px;height:300px;transform:translate(-50%,-50%);background:url(../assets/img/i-6bf299c45a.webp) center/contain no-repeat}
+.k-fern{width:92px;height:150px;transform:translate(-50%,-50%) rotate(14deg);background:url(../assets/img/i-635d6b9720.webp) center/contain no-repeat}
+.k-empty h2{margin:0 0 8px;font:var(--fw-display,600) 22px/1.25 var(--font-display);color:var(--spruce-900)}
+.k-empty p{margin:0 auto;max-width:30ch;font:400 16px/1.5 var(--font-sans);color:var(--spruce-900)}
+.k-empty .sb-priv{margin-top:auto;padding-top:40px;text-align:center}
+.k-list{display:grid;gap:12px;margin-top:8px}
+.k-row{position:relative;display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#FFFCF3;box-shadow:0 1px 6px rgba(14,34,41,.08);flex-wrap:wrap}
+.k-th{width:44px;height:52px;flex:none;border-radius:3px;background:linear-gradient(90deg,transparent 33%,rgba(14,34,41,.12) 33% 34%,transparent 34% 66%,rgba(14,34,41,.12) 66% 67%,transparent 67%),#FFFCF3 url(../assets/img/i-c41882b780.webp) center/cover;box-shadow:0 2px 4px rgba(14,34,41,.18)}
+.k-t{flex:1;min-width:0}
+.k-t b{display:block;font:600 16px/1.3 var(--font-sans);color:var(--spruce-900)}
+.k-t span{display:block;margin-top:2px;font:400 15px/1.35 var(--font-sans);color:var(--ink-soft);overflow-wrap:anywhere}
+.k-more{border:0;background:none;width:40px;height:40px;border-radius:50%;color:var(--ink-soft);font:700 20px/1 var(--font-sans);flex:none}
+.k-del{flex-basis:100%;display:none;gap:8px;padding-top:4px}.k-row.open .k-del{display:flex}
+.k-del .btn{height:40px;font-size:15px}
+/* reflection sheet */
+.rf-sheet{position:relative;margin:8px 24px 0;padding:22px 22px 16px;background:#FFFCF3 url(../assets/img/i-c41882b780.webp) center/cover;box-shadow:0 10px 22px rgba(14,34,41,.16)}
+.rf-meta{display:flex;justify-content:space-between;font:400 13px/1 var(--font-sans);color:#4A4F52}
+.rf-sheet h1{margin:8px 0 12px;font:var(--fw-display,600) 22px/1.25 var(--font-display);color:var(--spruce-900);overflow-wrap:anywhere}
+.rf-q{display:block;margin:10px 0 2px;font:600 12px/1.2 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--eucalyptus-900)}
+.rf-sheet textarea{display:block;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;min-height:56px;padding:0;background:repeating-linear-gradient(transparent 0 27px,#E3DAC4 27px 28px);color:var(--spruce-900);font:400 16px/28px var(--font-sans)}
+.sb-body .btn.rf-go{margin:20px 24px 0;width:calc(100% - 48px)}
+.rf-priv{margin:12px 24px 0;text-align:center}
+/* fold and keep (ported from visuals/envelope-test, fs- prefix) */
+.fs{position:absolute;inset:0;z-index:5;display:none;background:var(--neutral-100)}
+.fs.on{display:block}
+.fs-stage{position:absolute;left:50%;top:-12px;width:390px;height:780px;margin-left:-195px}
+.fs-sheet{position:absolute;z-index:2;left:45px;top:70px;width:300px;height:360px;perspective:1400px;transform-origin:150px 180px}
+.fs-panel{position:absolute;left:0;width:300px;height:120px;transform-style:preserve-3d}
+.fs-face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:#FFFCF3 url(../assets/img/i-c41882b780.webp) center/cover}
+.fs-face.back{transform:rotateX(180deg);background:#F1EBDC url(../assets/img/i-c41882b780.webp) center/cover;filter:brightness(.97)}
+.fs-c{position:absolute;left:0;width:300px;height:360px;padding:26px 22px;color:var(--spruce-900)}
+.fs-c .meta{display:flex;justify-content:space-between;font-size:12px;color:#4A4F52}
+.fs-c h2{font:600 21px/1.2 var(--font-display);margin:8px 0 14px;color:var(--spruce-900);overflow:hidden;max-height:76px}
+.fs-c .eye{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--eucalyptus-900);font-weight:600}
+.fs-c .line{margin:4px 0 12px;line-height:28px;min-height:56px;max-height:56px;overflow:hidden;font-size:15px;background-image:repeating-linear-gradient(transparent 0 27px,#E3DAC4 27px 28px)}
+.fs-pT{top:0;transform-origin:50% 100%;z-index:3}.fs-pM{top:120px;z-index:1}.fs-pB{top:240px;transform-origin:50% 0;z-index:2}
+.fs-ssh{position:absolute;left:0;top:0;width:300px;height:360px;box-shadow:0 10px 22px rgba(14,34,41,.16);pointer-events:none}
+.fs-eb,.fs-ef{position:absolute;left:83px;top:450px;width:224px;height:166px;opacity:0}
+.fs-eb{z-index:1}.fs-ef{z-index:3;filter:drop-shadow(0 -2px 2.5px rgba(55,35,12,.38))}
+.fs-eb .back{position:absolute;left:6px;top:30px;width:218px;height:128px;border-radius:6px;background:#A9824D;box-shadow:0 7px 12px rgba(14,34,41,.22),0 1px 2px rgba(14,34,41,.3)}
+.fs-eb .gr{position:absolute;left:6px;top:30px;width:218px;height:128px;border-radius:6px;background:url(../assets/img/i-9b501150c2.webp) center/cover;mix-blend-mode:multiply}
+.fs-ef .front,.fs-ef .gr,.fs-ef .lip{position:absolute;left:6px;top:30px;width:218px;height:128px;clip-path:polygon(0 6px,109px 78px,218px 6px,218px 122px,212px 128px,6px 128px,0 122px)}
+.fs-ef .front{background:#B8935E}.fs-ef .lip{top:28.5px;background:#D9BC8C;opacity:.9}
+.fs-ef .gr{background:url(../assets/img/i-9b501150c2.webp) center/cover;mix-blend-mode:multiply}
+.fs-flapbox{position:absolute;left:89px;top:480px;width:218px;height:90px;z-index:1;opacity:0}
+.fs-flap{position:absolute;left:0;top:0;width:218px;height:112px;transform-origin:50% 0;background:#9A7545;transform:rotateX(180deg);clip-path:polygon(0 0,218px 0,109px 90px);filter:drop-shadow(0 2px 2px rgba(55,35,12,.35))}
+.fs-seal{position:absolute;left:183px;top:540px;width:30px;height:30px;border-radius:50%;background:var(--eucalyptus-900);z-index:5;opacity:0;display:grid;place-items:center;box-shadow:0 2px 3px rgba(14,34,41,.4),inset 0 1px 1px rgba(255,255,255,.25)}
+.fs-seal i{display:block;width:12px;height:10px;background:#E7EFEC;border-radius:0 80% 0 80%;transform:rotate(-8deg)}
+.fs-kept{position:absolute;left:0;right:0;top:585px;text-align:center;opacity:0}
+.fs-kept h1{font:600 30px/1.2 var(--font-display);margin:0 0 8px;color:var(--spruce-900)}
+.fs-kept p{margin:0 28px;font:400 15px/1.5 var(--font-sans);color:var(--spruce-900)}
+.fs-kept .sb-priv{margin:10px 28px 0;font-size:13px}
+.fs-btns{margin:8px 30px 0;display:grid;gap:4px;justify-items:center}.fs-btns .btn.block{width:100%}
+.h2-zone .composer{margin:0;background:var(--neutral-100);border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.h2-zone .composer textarea::placeholder{color:var(--ink-soft);opacity:1}
+.h2-zone .composer .send{background:#E3E1DB;color:var(--ink-soft)}
+.h2-zone .composer .send.ready{background:var(--spruce-900);color:var(--neutral-100)}
+
+/* ===== Starting point check (assessment), paper direction =====
+   Welcome and result: Spruce zone over edge-spruce.webp. Questions: Eucalyptus zone over edge-eucalyptus.webp, the statement in Literata Display Regular 27px, one question per screen, five labeled rows. The edge images are transparent at the bottom, so the Alabaster page shows through; the zone colors match each edge's top row. Answers map Never to Always onto 30, 45, 60, 75, 90. Estimate, not a validated test. */
+#v-assess{padding-top:0}
+.az-zone{position:relative;overflow:hidden;color:var(--neutral-100);padding:var(--safe-top) 24px 4px;isolation:isolate}
+.az-zone.sp{background:var(--zone-spruce)}
+.az-zone.eu{background:#395E56}
+.az-edge{display:block;width:100%;aspect-ratio:1200/137;margin-top:-1px;background:center/100% 100% no-repeat}
+.az-edge.sp{background-image:url(../assets/img/i-91523d8f62.webp)}
+.az-edge.eu{background-image:url(../assets/img/i-56178d85d8.webp)}
+.az-top{display:flex;align-items:center;justify-content:space-between;height:48px;margin:0 -12px 8px -12px;padding-right:12px}
+.az-back{display:inline-flex;align-items:center;border:0;background:none;color:var(--neutral-100);font:600 16px/1 var(--font-sans);padding:8px 8px 8px 0}
+.az-back svg{width:22px;height:22px}
+.az-n{font:400 14px/1 var(--font-sans);color:var(--neutral-100)}
+.az-prog{display:flex;gap:6px;margin:0 0 22px}
+.az-prog i{flex:1;height:4px;border-radius:2px;background:#9FBAB2;transition:flex-grow var(--dur-base) var(--ease-out),background-color var(--dur-base) var(--ease-out)}
+.az-prog i.on{background:var(--neutral-100)}
+.az-prog i.cur{flex-grow:2.4}
+.az-stmt{margin:0 0 6px;font:400 27px/1.32 var(--font-display);color:var(--neutral-100);min-height:94px;overflow-wrap:anywhere}
+.az-q{margin:6px 24px 14px;font:400 16px/1.4 var(--font-sans);color:var(--ink-soft)}
+.az-opts{display:grid;gap:12px;margin:0 24px}
+
+.az-opt[aria-checked=true]{background:#E3EAE7;border-color:var(--eucalyptus-900)}
+.az-opt{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--paper-line);background:var(--paper-cream);color:var(--spruce-900);text-align:left;font:400 17px/1.3 var(--font-sans);transition:background-color var(--dur-fast),border-color var(--dur-fast)}
+.az-opt i{width:22px;height:22px;border-radius:50%;border:2px solid var(--eucalyptus-900);flex:none;display:grid;place-items:center;transition:background-color var(--dur-fast)}
+.az-opt i svg{width:12px;height:12px;fill:none;stroke:var(--neutral-100);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:12;stroke-dashoffset:12}
+.az-opt[aria-checked=true] i{background:var(--eucalyptus-900)}
+.az-opt[aria-checked=true] i svg{stroke-dashoffset:0;transition:stroke-dashoffset var(--dur-base) var(--ease-out) 80ms}
+.az-hint{margin:14px 24px 0;font:400 14px/1.4 var(--font-sans);color:var(--ink-soft)}
+.az-h{margin:34px 0 10px;font:var(--fw-display,500) 38px/1.18 var(--font-display);color:var(--neutral-100)}
+.az-p{margin:0 0 22px;font:400 18px/1.5 var(--font-sans);color:var(--neutral-100)}
+.az-zone .btn{margin:0 0 26px}
+.az-welcome-zone{min-height:520px;display:flex;flex-direction:column}
+.az-pg{padding:8px 24px 40px;background:var(--neutral-100)}
+.az-pg p{margin:0 0 14px;font:400 16px/1.5 var(--font-sans);color:var(--spruce-900)}
+.az-eb{margin:0 0 4px;font:600 12px/1.2 var(--font-sans);letter-spacing:.1em;text-transform:uppercase}
+.az-big{display:flex;align-items:center;gap:12px;margin:2px 0 8px}
+.az-num{font:var(--fw-display,500) 76px/1 var(--font-display)}
+.az-est{border:1px solid var(--neutral-100);border-radius:999px;padding:4px 12px;font:500 14px/1.2 var(--font-sans)}
+.az-res{padding:14px 0;border-bottom:1px solid var(--paper-line)}
+.az-res .az-eb{color:var(--text-eucalyptus)}
+.az-res b{display:block;font:var(--fw-display,600) 22px/1.3 var(--font-display);color:var(--spruce-900)}
+.az-res span{display:block;margin-top:2px;font:400 15px/1.4 var(--font-sans);color:var(--ink-soft)}
+.az-fade{animation:azf .2s linear both}
+@keyframes azf{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+.az-fade{animation:azd var(--dur-slow) var(--ease-out) both}
+.az-out{animation:azo 320ms cubic-bezier(.4,0,.8,.4) forwards}
+.az-opts .az-opt{animation:azr 360ms var(--ease-out) both}
+.az-opts .az-opt:nth-child(2){animation-delay:40ms}.az-opts .az-opt:nth-child(3){animation-delay:80ms}.az-opts .az-opt:nth-child(4){animation-delay:120ms}.az-opts .az-opt:nth-child(5){animation-delay:160ms}
+.az-oout{animation:azo 320ms cubic-bezier(.4,0,.8,.4) 60ms forwards}}   /* an answered statement slides away to the left; the next one comes in from the right */
+@keyframes azd{from{opacity:0;transform:translateX(44px)}}
+@keyframes azr{from{opacity:0;transform:translateY(12px)}}
+@keyframes azo{to{opacity:0;transform:translateX(-56px)}}
+.az-eb2{margin-top:20px;color:var(--text-eucalyptus)}
+.az-bar{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:7px 0;font:400 15px/1.3 var(--font-sans);color:var(--spruce-900)}
+.az-bar b{font-weight:600}
+.az-trk{grid-column:1/-1;height:6px;border-radius:3px;background:var(--surface-sage-tint);overflow:hidden}
+.az-trk i{display:block;height:100%;border-radius:3px;background:var(--eucalyptus-900);transform-origin:left;animation:azb var(--dur-slower) var(--ease-out) calc(var(--i)*var(--stagger)) both}
+@keyframes azb{from{transform:scaleX(0)}}
+
+.az-zone .bar .vmark{color:var(--neutral-100)}
+
+/* Paper texture on wash cards: the crumple photo, multiply, 220% so each card shows a different crop (position and mirroring come from the title hash, see paperVars in art.js). Above the wash and grain, under any text. */
+.art-paper::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(../assets/img/i-9b501150c2.webp) var(--px,50%) var(--py,50%)/220% auto;mix-blend-mode:multiply;opacity:.55;transform:scale(var(--pmx,1),var(--pmy,1))}
+
+/* Audit fixes 2026-12-04: Alabaster focus ring on Spruce zones (about 14:1), and a filter button that sits alone */
+.h2-zone :focus-visible,.az-zone :focus-visible{outline:2px solid var(--neutral-100);outline-offset:2px}
+.h2-zone .composer:focus-within{border-color:var(--neutral-100);box-shadow:0 0 0 2px var(--spruce-900),0 0 0 4px var(--neutral-100)}
+.sb-priv .lnk{padding:14px 6px;margin:-14px -6px}   /* 44px tap area, same look */
+
+/* Discover search (2026-12-04): a paper field with a visible edge (3:1 on Alabaster), a two-ring focus state, results in place of the shelves */
+#disc-body .dsearch{background:var(--paper-cream);border-color:#6B7C80;box-shadow:0 1px 0 rgba(14,34,41,.07),0 6px 12px -8px rgba(14,34,41,.3);color:#3F5256}
+#disc-body .dsearch:focus-within{border-color:var(--spruce-900);box-shadow:0 0 0 2px var(--paper-cream),0 0 0 4px var(--spruce-900)}
+#disc-body .dsearch input{font-size:var(--field-fs-default);color:var(--spruce-900)}
+#disc-body .dsearch input::placeholder{color:var(--ink-soft);opacity:1}
+#disc-body .dsearch .hm-x{color:#3F5256}
+#disc-body.dsearching>:not(.m-display):not(.searchrow):not(#d-res){display:none}
+#disc-body.dsearching .fbtn{display:none}
+.d-count{margin:var(--space-1) 0;font:600 14px/1.4 var(--font-sans);color:#3F5256}
+.d-none{padding:var(--space-4) var(--space-1);text-align:center}
+.d-none h2{margin:0 0 6px;font:var(--fw-display,600) 21px/1.25 var(--font-display);color:var(--spruce-900)}
+.d-none p{margin:0 0 var(--space-2);font:400 15px/1.45 var(--font-sans);color:var(--ink-soft)}
+.d-none .btn{margin:0 4px 8px}
+.tr-link{border:0;background:none;font:inherit;font-weight:var(--fw-sans-semibold,var(--fw-semibold));color:var(--text-heading);text-decoration:underline;text-underline-offset:2px;padding:14px 6px;margin:-14px -6px}   /* 44px tap area, same look */
+
+
+/* Paper and nature screens (2026-12-02): Pathway, Insights, Rehearse, Kitt chat, Walkthrough. Mockups: docs/mockups/paper-direction and paper-direction-2.
+   Spruce zone with a torn edge only on one-priority screens (Home, Pathway, Insights, the starting point check). Everything else stays light. */
+:root{--road-ahead:#7D8B88;--nav-line:#CFD3D0;--strip-edge:url(../assets/img/i-01ced4fe5e.webp);--ink-soft:#4B5F63;--on-zone-muted:#C9D3D0;--on-zone-soft:#E4EBE9;--paper-line:#DCDAD4;--zone-spruce:#0F2129;--paper-cream:#FFFCF5;--paper-rule:#F0E8D4;--paper-shadow:0 1px 0 rgba(14,34,41,.07),0 8px 16px -10px rgba(14,34,41,.35);--paper-grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+/* small uppercase eyebrow: one definition; each user adds only its color and spacing */
+.pz-eb,.why-h,.db-h,.r-note h2,.wk-paper label,.fw-eb,.hk-peek-eb,.hk-sug-eb,.k-ctx-eb{font:600 12px/1.4 var(--font-sans);letter-spacing:.09em;text-transform:uppercase}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.h2-inline{display:inline;margin:0;padding:0;font:inherit;font-weight:600}
+.pz-eb{margin:14px 0 0;color:var(--on-zone-muted)}
+.pz-sub{margin:4px 0 0;font:400 15px/1.45 var(--font-sans);color:var(--on-zone-muted)}
+

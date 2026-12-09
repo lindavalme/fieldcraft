@@ -1,0 +1,24 @@
+/* Fieldcraft mobile typeface   v1.0.0
+   Extends tokens.css and tokens-mobile.css. Load after tokens-mobile.css and css/fonts.css.
+
+   Sans: Instrument Sans. Serif text: Literata (18pt optical size). Headings 21px and up: Literata Display (36pt optical size).
+   Static weights 400, 500, 600, 700 only, so every weight resolves by name to a file, as it will in React Native.
+   Sizes, line heights and letter-spacing are the tuning from the earlier typeface test: x-height matched to the old
+   17 / 15 / 13 steps, 24 / 20 / 18 line heights, a little extra spacing on small text.
+   The old tuning set --font-stretch 96% through the width axis. The static files have no width axis, so it is 100%. */
+
+:root{
+  --font-sans:"Instrument Sans",system-ui,sans-serif;
+  --font-serif:"Literata",Georgia,"Times New Roman",serif;
+  --font-display:"Literata Display","Literata",Georgia,"Times New Roman",serif;
+}
+
+[data-platform="mobile"]{
+  --fs-read-sans:17px; --lh-read-sans:28px; --ls-read-sans:.02em;
+  --font-stretch:100%;
+  --fs-xs:12.5px; --lh-xs:18px;
+  --fs-sm:14.5px; --lh-sm:20px;
+  --fs-md:16px;   --lh-md:24px;
+  --control-fs-default:15.5px; --control-fs-compact:14.5px;
+  --ls-base:.015em; --ls-xs:.02em;
+}

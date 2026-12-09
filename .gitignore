@@ -1,0 +1,36 @@
+# private or pre-rename material: never commit
+_work/
+_archive/
+_to_delete/
+docs/_xfer/
+docs/case-study/_archive/
+docs/case-study/00-notes-to-check.md
+docs/CASE-STUDY-LOG.md
+ds-casestudy/
+src/reference/
+BRIEF.md
+PLAN.md
+scan.out.txt
+# scratch
+_*.css
+_*.json
+*.tgz
+*.log
+*.bak
+.DS_Store
+node_modules/
+.vercel
+.claude/
+.env*
+dist/
+!ds-fieldcraft/dist/
+/_dev.md5
+/*.png
+/*.cjs
+/cmp2/
+/check/
+# screenshots: not text-scannable, kept on the Mac until reviewed
+docs/**/*.png
+docs/case-study/template-mockup.html
+docs/case-study/template-mockup-v[2-9].html
+*.webm
