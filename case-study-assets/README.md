@@ -25,3 +25,7 @@ Retaken images for the case study, named by decision block, from the React build
 - 07-design-system-button-page: design-system Button page
 
 Older folders: screens-2026-12-07/ and hero/ are earlier shots. Some still show old button arrows (see the notes above), so prefer blocks/ for anything published.
+
+## mockup-comps/ (2026-12-09)
+
+Images from the approved case-study mockup, named by section, with a README mapping each file to its slot. Retaken ones come from the build after PR 3 and PR 4 (no arrows, primary on the left in pairs). Headless Chromium only.
