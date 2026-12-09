@@ -10,3 +10,18 @@ Many were taken before the arrows were removed from primary buttons on 2026-12-0
 Update 2026-12-08: retaken from the React build at 390x844 (hero screens at 3x) with no arrow on primary buttons: screens-2026-12-07/ intro-first, intro-focus, home-first, home-checkin, home-ai-off-first, home-ai-off-checkin, pathway, offer, rehearse-setup, debrief, home-sidestep, note-ai-off, home-note-saved; hero/screen-home@3x and screen-pathway@3x. Still showing the old arrow: hero/screen-privacy@2x, both covers (fieldcraft-cover-bezel-3x2, fieldcraft-cover-3x2, hero-cover), and the "before" images (those show the earlier design on purpose). The covers are composites and need re-composing from the new screens. Headless Chromium only.
 
 2026-12-08 (later): hero-v2/ holds new three-phone covers rebuilt from the React build (upright phones, no arrows, rim light on dark): hero-universal.png (dark panel with rounded corners on a transparent margin, works on light and dark pages), hero-dark.png and hero-light.png (full-bleed fallbacks), all 2400x1600. hero/screen-privacy@3x.png replaces the @2x with the arrow. Original covers left untouched.
+
+## blocks/ (2026-12-09)
+
+Retaken images for the case study, named by decision block, from the React build with no arrows on primary buttons. Headless Chromium only. The three 00-hero files are copies of hero-v2/.
+
+- 00-hero-*: cover (dark, light, universal with transparent margin)
+- 01-next-step-home-*: Home check-in, first day, check-in at 390
+- 02-where-kitt-lives-*: chat sheet, Ask Kitt strip, AI off Home
+- 03-help-in-the-moment-*: Rehearse offer, offer in chat, side step on Home, Private to you sheet
+- 04-scores-insights-*: Insights, results
+- 05-practice-card-*: before, after, Set the scene
+- 06-mascot-*: Kitt expressions and full body
+- 07-design-system-button-page: design-system Button page
+
+Older folders: screens-2026-12-07/ and hero/ are earlier shots. Some still show old button arrows (see the notes above), so prefer blocks/ for anything published.
