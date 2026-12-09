@@ -89,7 +89,7 @@ function Shell() {
       <div className="hk-sug-eb">Kitt suggests · Rehearse</div><h3>Practice the talk with Dana</h3><p>15 min · Kitt plays Dana</p>
       <button type="button" className="ss-x" aria-label="No thanks" onClick={() => { thread.add('me', 'No thanks'); setOfferCard(null); dispatch({ type: 'sideNo' }); wrap('Okay. I will not offer that one again.'); }}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
       <div className="ss-btns">
-        <button type="button" className="ss-primary" onClick={() => { thread.add('me', 'Start practice'); setOfferCard(null); setSheet(false); toBand(); dispatch({ type: 'rcfg', patch: { scene: 'Give tough feedback', persona: 'A former peer', level: 'Guarded', custom: '', side: true } }); dispatch({ type: 'sheet', sheet: 'setup' }); }}>Start practice</button>
+        <button type="button" className="ss-primary" onClick={() => { thread.add('me', 'Start practice'); setOfferCard(null); setSheet(false); toBand(); dispatch({ type: 'rcfg', patch: { scene: 'Give tough feedback', persona: 'A former peer', level: 'Guarded', custom: '', side: true, key: app.rcfg.key + 1 } }); dispatch({ type: 'scene', scene: 'role' }); }}>Start practice</button>
         <button type="button" className="hk-tonal" onClick={() => { thread.add('me', 'Save for later'); setOfferCard(null); dispatch({ type: 'sideAdd', item: { id: 'dana', t: 'Practice the talk with Dana', min: 15, when: SIDE_WHEN } }); wrap('Saved. It waits under Next up, and your pathway stays as it is.'); }}>Save for later</button>
       </div>
     </div>
@@ -117,7 +117,7 @@ function Shell() {
   const wrap = (line: string) => thread.say(line, () => thread.offer([{ label: 'Back to Home', onPick: () => { setSheet(false); toBand(); } }]));
   const showCard = (card: CardKey) => {
     const wantsSide = kind === 'checkin' && !app.side.declined && app.side.items.length < 2;
-    if (card === 'side' && !wantsSide) thread.offer([{ label: 'Practice it', onPick: () => { setSheet(false); toBand(); dispatch({ type: 'sheet', sheet: 'setup' }); } }, { label: 'Not now', onPick: () => wrap(WRAP) }]);
+    if (card === 'side' && !wantsSide) thread.offer([{ label: 'Practice it', onPick: () => { setSheet(false); toBand(); dispatch({ type: 'rcfg', patch: { scene: 'Give tough feedback', persona: 'A former peer', level: 'Guarded', custom: '', side: true, key: app.rcfg.key + 1 } }); dispatch({ type: 'scene', scene: 'role' }); } }, { label: 'Not now', onPick: () => wrap(WRAP) }]);
     else setOfferCard(card);
   };
   const play = (key: string) => {
@@ -229,7 +229,7 @@ function Shell() {
               <div className="wrap">
                 <Home org={app.org === 'after' && !app.orgSeen && orgIdxOf(app.org, app.prefs) >= 0 && orgIdxOf(app.org, app.prefs) !== app.prefs.primary ? ROLES[app.prefs.role].paths[orgIdxOf(app.org, app.prefs)].name : null} onOrg={() => { dispatch({ type: 'orgSeen' }); dispatch({ type: 'sheet', sheet: 'switch' }); }} home={home} kind={kind} ai={ai} side={app.side.items} thread={thread} threadHere={!sheet} card={cardNode}
                   onPill={answer} onSkip={skip} onUndo={undo} onResume={() => setHome(HOME_START)} onCollapse={toBand} onFreeText={freeText} onOpen={openChat} onKept={() => dispatch({ type: 'sub', sub: 'kept', from: 'Home' })} onWalk={() => dispatch({ type: 'sub', sub: 'walk', from: 'Home' })} onPrivacy={() => dispatch({ type: 'sheet', sheet: 'privacy' })} onRead={t => dispatch({ type: 'scene', scene: 'article', art: { id: 'meetings', step: t } })}
-                  onPractice={() => dispatch({ type: 'sheet', sheet: 'setup' })} onSettings={() => dispatch({ type: 'sub', sub: 'settings', from: 'Home' })} onWrite={() => setHome(h => ({ ...h, s: 'note' }))} onSave={t => saveNote(t)} onSideStart={() => { dispatch({ type: 'rcfg', patch: { scene: 'Give tough feedback', persona: 'A former peer', level: 'Guarded', custom: '', side: true } }); dispatch({ type: 'sheet', sheet: 'setup' }); }} />
+                  onPractice={() => dispatch({ type: 'sheet', sheet: 'setup' })} onSettings={() => dispatch({ type: 'sub', sub: 'settings', from: 'Home' })} onWrite={() => setHome(h => ({ ...h, s: 'note' }))} onSave={t => saveNote(t)} onSideStart={() => { dispatch({ type: 'rcfg', patch: { scene: 'Give tough feedback', persona: 'A former peer', level: 'Guarded', custom: '', side: true, key: app.rcfg.key + 1 } }); dispatch({ type: 'scene', scene: 'role' }); }} />
               </div>
             </section>
             <section id="v-grow" aria-label="Pathway" className={`view tabbed pz${tab === 'pathway' && !app.scene ? ' on' : ''}`} {...inert}><div className="page h2body" id="grow-body"><Pathway /></div></section>

@@ -488,3 +488,5 @@ Kitt's Rehearse card buttons (2026-12-07, Valmé: one outline button plus two li
 
 ## Score rules in code (2026-12-09)
 The score rules are written as pure functions in `react/src/score.ts` with tests in `react/src/__tests__/score.test.ts`: answers 1 to 5 map to 30, 45, 60, 75, 90; no single award above +1; at most +2 per area in any 7 days; activity never lowers a score; a reassessment blends 60% new and 40% old. The prototype screens still show sample scores and do not call these functions yet, so the live score change on Insights is a scripted example, not computed.
+
+- Rehearse from the Dana check-in (2026-12-09, Valmé): skips the Set the scene sheet; the scene note shows one line "Your first feedback talk with Dana, a former peer" with a Change link. Cold starts keep the sheet.
