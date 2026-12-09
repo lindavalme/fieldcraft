@@ -64,7 +64,7 @@
 .hk-side .hk-sug-eb,.hk-side h3{padding-right:36px}
 .hk-side .ss-btns{display:flex;flex-direction:column;gap:8px}
 .hk-side .ss-btns button{white-space:nowrap}
-@media (min-width:360px){.hk-side .ss-btns{flex-direction:row-reverse}.hk-side .ss-btns button{flex:1}}
+@media (min-width:360px){.hk-side .ss-btns{flex-direction:row}.hk-side .ss-btns button{flex:1}}
 .hk-side p{margin-bottom:12px}
 .ss-primary{min-height:44px;padding:0 18px;border:1px solid var(--spruce-900);border-radius:99px;background:var(--spruce-900);color:var(--paper-cream);font:600 15px/1.2 var(--font-sans)}
 .ss-x{position:absolute;top:2px;right:2px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:99px;background:none;color:var(--ink-soft)}

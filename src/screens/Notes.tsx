@@ -60,7 +60,7 @@ export function Note() {
           <div className="kn-del">
             <div hidden={sure}><Button variant="secondary" block onClick={() => setSure(true)}>Delete this note</Button></div>
             <div className="kn-sure" hidden={!sure}><p>Delete this note for good? This cannot be undone.</p>
-              <div className="kn-btns"><Button variant="secondary" onClick={() => setSure(false)}>Cancel</Button><Button onClick={() => { d({ type: 'kept', notes: s.kept.filter((_, j) => j !== s.noteIx) }); d({ type: 'sub', sub: 'kept' }); toast('Deleted'); }}>Delete for good</Button></div></div>
+              <div className="kn-btns"><Button onClick={() => { d({ type: 'kept', notes: s.kept.filter((_, j) => j !== s.noteIx) }); d({ type: 'sub', sub: 'kept' }); toast('Deleted'); }}>Delete for good</Button><Button variant="secondary" onClick={() => setSure(false)}>Cancel</Button></div></div>
           </div>
         </div>
       </>}

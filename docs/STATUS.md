@@ -40,7 +40,7 @@ Last updated 2026-12-08 (build thread added the React sync note below).
 - Specified, not built: side step re-plan, employer-assigned side steps, AI-off add from Discover, keep a Kitt message as a note, privacy storage and policy page, dark mode, offline and failure states.
 
 ## 2026-12-08, buttons thread: placement rule
-- Stack by default, primary first; side by side only for two short labels, secondary left and primary right. Applied to the Rehearse offer card and Kept notes delete pair in both builds; rule added to CLAUDE.md, PRODUCT-SPEC and the design-system Button page (dist edited directly; build.py updated too, but it cannot be rebuilt from the repo because assets/logo is not committed).
+- Stack by default, primary first; side by side only for two short labels, primary left and secondary right. Applied to the Rehearse offer card and Kept notes delete pair in both builds; rule added to CLAUDE.md, PRODUCT-SPEC and the design-system Button page (dist edited directly; build.py updated too, but it cannot be rebuilt from the repo because assets/logo is not committed).
 
 ## 2026-12-08, repo thread: the app link is public (Valmé asked)
 - https://fieldcraft-app-henna.vercel.app (use ?embed=1 in Framer). Pushing to main now publishes straight to this public link, so scan before pushing. Previews and the design-system site stay behind sign-in.
