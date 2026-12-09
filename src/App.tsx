@@ -96,7 +96,7 @@ function Shell() {
   );
   const reflectCard = (
     <div className="hk-sug"><div className="hk-sug-eb">Kitt suggests · Reflection</div><h3>Capture what happened</h3><p>5 min · Kitt asks, you answer</p>
-      <button type="button" className="hk-tonal" onClick={() => { setOfferCard(null); setSheet(false); toBand(); dispatch({ type: 'sub', sub: 'reflect', from: 'Home' }); }}>Start reflection</button></div>
+      <button type="button" className="ss-primary" onClick={() => { setOfferCard(null); setSheet(false); toBand(); dispatch({ type: 'sub', sub: 'reflect', from: 'Home' }); }}>Start reflection</button></div>
   );
   /* New learner: one suggested next step as a card, then two other short options and a way into Discover. */
   const openRead = (id: string, step: string | null) => { setSheet(false); toBand(); dispatch({ type: 'scene', scene: 'article', art: { id, step } }); };
@@ -107,7 +107,7 @@ function Shell() {
   } as const;
   const firstNode = (k: 'talk' | 'feedback' | 'stretched') => { const f = FIRST[k]; return (<>
     <div className="hk-sug"><div className="hk-sug-eb">{f.eb}</div><h3>{f.t}</h3><p>{f.m}</p>
-      <div className="ss-btns"><button type="button" className="hk-tonal" onClick={f.go}>{f.v}</button>
+      <div className="ss-btns"><button type="button" className="ss-primary" onClick={f.go}>{f.v}</button>
         <button type="button" className="ss-lnk" onClick={() => { setOfferCard(null); thread.add('me', 'Not now'); wrap(WRAP); }}>Not now</button></div></div>
     <button type="button" className="tlink on-spruce hk-more-link" onClick={() => { setSheet(false); toBand(); setTab('discover'); }}>Browse more in Discover</button>
   </>); };
