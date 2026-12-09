@@ -4,10 +4,12 @@ import { Composer } from './Composer';
 import { TrustLine } from './PrivacyTag';
 import { KittFace } from './KittFace';
 
+import { scrollToEnd } from '../scrollToEnd';
+
 /* The conversation with Kitt: messages, offers, composer and the trust line. */
 export function Thread({ thread, placeholder = 'Reply to Kitt', card }: { thread: KittThread; placeholder?: string; card?: React.ReactNode }) {
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => { end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' }); }, [thread.messages.length, thread.typing, thread.offers.length, !!card]);
+  useEffect(() => { scrollToEnd(end.current, false); }, [thread.messages.length, thread.typing, thread.offers.length, !!card]);
   return (
     <div className="kchat">
       <span className="sr-only">Current chat</span>

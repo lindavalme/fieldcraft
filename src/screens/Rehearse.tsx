@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { scrollToEnd } from '../scrollToEnd';
 import { Sheet } from '../components/Sheet';
 import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
@@ -34,7 +35,7 @@ function Role() {
     return () => ts.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => { end.current?.scrollIntoView({ block: 'end', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); }, [msgs.length, typing]);
+  useEffect(() => { scrollToEnd(end.current, prefersReducedMotion()); }, [msgs.length, typing]);
   const send = (text: string) => {
     push('me', text); setTyping(true);
     later(() => {
