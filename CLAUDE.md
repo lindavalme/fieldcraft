@@ -24,7 +24,7 @@ Read `docs/STATUS.md` first and update it at the end of a round; several threads
 ## Hard rules
 - All content, copy and code in this repo is original to Fieldcraft. Don't import text, titles or topics from outside sources, and don't add third-party material without a logged license. Don't name or hint at any past employer or project.
 - No em dashes. Plain, readable, warm and grounded language everywhere (app, docs, case study). Personality only in deliberate places (greeting, Kitt's replies, short empty states). Avoid AI-sounding tells: rhetorical question lists, slogan headings, neat aphorisms. Docs use US spelling.
-- No Font Awesome, no Google Fonts links, no network requests. Icons are Lucide (`src/icons.ts`, `design/icons-lucide.js`); fonts are local files.
+- No Google Fonts links, no network requests. Icons are Lucide (`src/icons.ts`, `design/icons-lucide.js`); fonts are local files.
 - Do not reintroduce: a palette switcher, a Kitt tab, arrows on primary buttons, a second privacy sheet, daily computed scores on Home, an AI on/off choice for the learner.
 
 ## Design rules
