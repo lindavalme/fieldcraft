@@ -61,7 +61,7 @@ function Role() {
       <div className="rthread" id="r-thread" role="log" aria-live="polite" aria-label="Practice conversation">
         <div className="r-note"><span className="r-tape" aria-hidden="true" /><h2>The scene</h2>
           {c.scene === 'Something else' && <p className="r-custom">{sceneName}</p>}
-          <p>{brief}</p><p className="r-sub">{roleLabel(c.persona)} · {c.level}</p></div>
+          <p>{c.side ? `Your first feedback talk with ${n}, a ${r}.` : brief}{c.side && <> <button type="button" className="tlink r-change" onClick={() => d({ type: 'sheet', sheet: 'setup' })}>Change</button></>}</p><p className="r-sub">{roleLabel(c.persona)} · {c.level}</p></div>
         {msgs.map(m => m.kind === 'me' ? <div key={m.id} className="m-me">{m.text}</div>
           : m.kind === 'char' ? <div key={m.id} className="m-char"><span className="who">{name} (played by Kitt)</span>{m.text}</div>
           : <div key={m.id} className="m-whisper"><KittFace avatar /><span className="sr-only">Kitt: </span>{m.text}</div>)}
