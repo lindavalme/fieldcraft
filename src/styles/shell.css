@@ -310,3 +310,12 @@ body{
 .screen.kb #noai-body{padding-bottom:calc(var(--kb-h) + var(--space-3))}
 
 .screen.kb .rdock{padding-bottom:calc(var(--kb-h) + var(--space-1))}
+
+/* Embedded or phone-sized: the page itself never scrolls or chains scroll to a parent page; only the screen content scrolls, under a pinned tab bar */
+html:has(.rx.framed),html:has(.rx.framed) body{overscroll-behavior:none}
+.main,.art-scroll,.kmain,.ksb,.sheet,.rx-scroll{overscroll-behavior:contain}
+@media (max-width:520px){
+  html,body{overflow:hidden;overscroll-behavior:none}
+  .dev-wrap{position:fixed;inset:0;width:100%;height:100dvh}
+  .tabs{padding-bottom:calc(max(var(--safe-bottom),env(safe-area-inset-bottom,0px)) + 4px)}
+}

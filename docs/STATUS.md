@@ -40,6 +40,7 @@ Last updated 2026-12-08 (build thread added the React sync note below).
 - Specified, not built: side step re-plan, employer-assigned side steps, AI-off add from Discover, keep a Kitt message as a note, privacy storage and policy page, dark mode, offline and failure states.
 
 ## 2026-12-08, buttons thread: placement rule
+- Embed and phone scroll (2026-12-09): the tab bar stays pinned and only screen content scrolls; chat auto-scroll no longer uses scrollIntoView, so an embedding page does not scroll with the composer or Kitt sheet. Headless Chromium only.
 - Stack by default, primary first; side by side only for two short labels, primary left and secondary right. Applied to the Rehearse offer card and Kept notes delete pair in both builds; rule added to CLAUDE.md, PRODUCT-SPEC and the design-system Button page (dist edited directly; build.py updated too, but it cannot be rebuilt from the repo because assets/logo is not committed).
 
 ## 2026-12-08, repo thread: the app link is public (Valmé asked)
