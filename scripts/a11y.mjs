@@ -15,7 +15,7 @@ const server = createServer(async (req, res) => {
   try { const f = await readFile(join(root, path === '/' ? 'index.html' : path)); res.writeHead(200, { 'content-type': types[extname(path)] ?? (path === '/' ? 'text/html' : 'application/octet-stream') }); res.end(f); }
   catch { res.writeHead(404); res.end(); }
 }).listen(0);
-const url = `http://localhost:${server.address().port}/?embed=1`;
+const url = `http://localhost:${server.address().port}/?embed=1&cover=0`;
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });

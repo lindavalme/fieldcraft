@@ -28,7 +28,7 @@ export interface AppState {
   scene: null | 'role' | 'article'; art: { id: string; step: string | null }; kept: KeptNote[]; wnotes: string[]; focus: number[]; drawer: boolean; sess: Sess[]; chatLive: boolean; rcfg: RCfg; kittReq: null | 'debrief'; org: 'none' | 'before' | 'after'; orgSeen: boolean; flow: null | 'intro' | 'introresults' | 'check' | 'results';
 }
 const SAVED_SEED = ['skill:Check your first read of a person', 'coc:calm', 'act:Write the opening for a difficult talk'];
-export const INITIAL: AppState = { prefs: PREFS, tab: 'home', sheet: null, sub: null, subFrom: 'Home', toast: '', toastKey: 0, side: { items: [], declined: false }, kind: 'checkin', saved: SAVED_SEED, filters: NO_FILTERS, fview: 'radar', area: 'Giving feedback', partOpen: {}, noteIx: 0, scene: null, art: { id: 'meetings', step: null }, kept: KEPT_SEED, wnotes: [], focus: [], drawer: false, sess: SESS_SEED, chatLive: true, rcfg: RCFG0, kittReq: null, org: 'none', orgSeen: false, flow: null };
+export const INITIAL: AppState = { prefs: PREFS, tab: 'home', sheet: null, sub: null, subFrom: 'Home', toast: '', toastKey: 0, side: { items: [], declined: false }, kind: 'checkin', saved: SAVED_SEED, filters: NO_FILTERS, fview: 'radar', area: 'Giving feedback', partOpen: {}, noteIx: 0, scene: null, art: { id: 'meetings', step: null }, kept: KEPT_SEED, wnotes: [], focus: [], drawer: false, sess: SESS_SEED, chatLive: true, rcfg: RCFG0, kittReq: null, org: 'none', orgSeen: false, flow: new URLSearchParams(location.search).get('cover') === '0' ? null : 'intro' };
 
 export type Action =
   | { type: 'tab'; tab: Tab } | { type: 'sheet'; sheet: SheetName; area?: string } | { type: 'sub'; sub: SubName; from?: string; ix?: number }
