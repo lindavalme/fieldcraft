@@ -29,6 +29,8 @@ const BACK: Record<Tab, string> = { home: 'Home', pathway: 'Pathway', insights: 
 
 const GATE = new URLSearchParams(location.search).get('gate') === '1';
 const EMBED = new URLSearchParams(location.search).get('embed') === '1';
+/* The hosted prototype opens behind a cover with one button, then starts at the first intro page. ?cover=0 skips both (tests, a11y, deep links). */
+export const COVER = new URLSearchParams(location.search).get('cover') !== '0';
 const FRAMED = EMBED || (() => { try { return window.self !== window.top; } catch { return true; } })();
 export function App() { return <AppProvider><Shell /></AppProvider>; }
 
@@ -39,6 +41,9 @@ function Shell() {
   const setTab = (t: Tab) => dispatch({ type: 'tab', tab: t });
   const [home, setHome] = useState<HomeModel>(HOME_START);
   const [sheet, setSheet] = useState(false);
+  const [covered, setCovered] = useState(COVER);
+  const coverBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (covered) coverBtn.current?.focus({ preventScroll: true }); }, [covered]);
   const flow = app.flow, results = flow;
   const thread = useKittThread();
   const timer = useRef(0);
@@ -190,7 +195,7 @@ function Shell() {
   };
 
   const reset = (mode: 'home' | 'pathway' | 'results' | 'ai' | 'after' | 'moved' | 'intro' | 'rehearse' | 'new' | 'orgafter' | 'orgbefore') => {
-    clearTimeout(timer.current); thread.reset(); setSheet(false); setHome(HOME_START); setOfferCard(null); mood.current = null;
+    setCovered(false); clearTimeout(timer.current); thread.reset(); setSheet(false); setHome(HOME_START); setOfferCard(null); mood.current = null;
     dispatch({ type: 'org', org: mode === 'orgafter' ? 'after' : mode === 'orgbefore' ? 'before' : 'none' });
     if (mode === 'orgafter') { dispatch({ type: 'kind', kind: 'checkin' }); dispatch({ type: 'prefs', patch: { primary: 0 } }); setTab('home'); return; }
     if (mode === 'orgbefore') { dispatch({ type: 'kind', kind: 'checkin' }); dispatch({ type: 'flow', flow: 'intro' }); return; }
@@ -222,7 +227,7 @@ function Shell() {
       <div className="dev-wrap" data-embed={EMBED ? '1' : undefined}>
         <div className="device">
           <div className="defs-host" dangerouslySetInnerHTML={{ __html: DEFS_SVG }} />
-          <div className={`screen${stripOn ? ' kstrip' : ''}${sheet ? ' kopen' : ''}${flow ? ' home-dark' : ''}${kb ? ' kb' : ''}`} id="screen" data-platform="mobile" data-nav="navy" data-bg="glow" data-read="serif" data-titles="all" data-hero="wide" data-mood="morning">
+          <div className={`screen${stripOn ? ' kstrip' : ''}${sheet ? ' kopen' : ''}${flow ? ' home-dark' : ''}${kb ? ' kb' : ''}`} id="screen" {...(covered ? { inert: '' as unknown as undefined } : {})} data-platform="mobile" data-nav="navy" data-bg="glow" data-read="serif" data-titles="all" data-hero="wide" data-mood="morning">
             <div className="bg" /><div className="island" />
             <div className="status"><span>9:41</span><span /></div>
             <section id="v-today" aria-label="Home" className={`view tabbed${tab === 'home' && !app.scene ? ' on' : ''}`} {...inert}>
@@ -238,7 +243,7 @@ function Shell() {
             <Settings />
             <Kept /><Note /><Credits /><Reflect /><Walkthrough />
             <RehearseView /><Article />
-            {flow && <Flow key={flow} mode={flow === 'intro' || flow === 'introresults' ? 'intro' : 'results'} atResults={flow === 'introresults'} />}
+            {flow && !covered && <Flow key={flow} mode={flow === 'intro' || flow === 'introresults' ? 'intro' : 'results'} atResults={flow === 'introresults'} />}
             <nav className={`tabs${app.scene || flow || app.sub ? ' hide' : ''}`} aria-label="Main" {...inert}>
               {TABS.map(t => (
                 <button key={t.id} type="button" className={`tab${tab === t.id && !results ? ' on' : ''}`} onClick={() => setTab(t.id)}>
@@ -251,6 +256,16 @@ function Shell() {
             <Scrim /><PrivacySheet /><TypeSheet /><WhySheet /><AreaSheet /><SwitchSheet /><PartDoneSheet /><FilterSheet /><SetupSheet /><DebriefSheet /><Drawer title={chatTitle} onNew={newChat} onResume={resume} onSess={openSess} /><Toast />
             <AskKitt available={stripOn} open={sheet} back={app.scene === 'role' ? 'Rehearse' : BACK[tab]} thread={thread} card={cardNode} onOpen={openSheet} onClose={backOrClose} onHistory={() => dispatch({ type: 'drawer', on: true })} onNew={newChat} />
           </div>
+          {covered && (
+            <div className="cover" role="dialog" aria-modal="true" aria-labelledby="cover-t">
+              <div className="cover-in">
+                <p className="cover-mark">Fieldcraft</p>
+                <h2 id="cover-t" className="cover-t">A prototype for first-time team leads</h2>
+                <p className="cover-p">Step through one week with Sam, from the first questions to a hard conversation.</p>
+                <button ref={coverBtn} type="button" className="btn focal block" onClick={() => setCovered(false)}>Load prototype</button>
+              </div>
+            </div>
+          )}
         </div>
         {EMBED && gate && <button type="button" className="egate" onClick={() => setGate(false)}><span>Tap to try the prototype</span></button>}
       </div>

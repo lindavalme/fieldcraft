@@ -2,6 +2,9 @@
 
 Last updated 2026-12-08 (build thread added the React sync note below).
 
+## Cover (2026-12-11, Valmé)
+- The prototype opens behind a cover with one "Load prototype" button and defaults to the intro; the intro mounts on click. `?cover=0` skips both. Picking a scenario also removes the cover. Headless Chromium only.
+
 ## Case study
 - Working draft is the mockup: docs/case-study/template-mockup-v10.html, private link https://claude.ai/artifact/7W7pDbs1BzGrCAzaYxgiQJ
 - The Framer draft and a new case-study template were built on Dec 8; the Framer thread owns them.
