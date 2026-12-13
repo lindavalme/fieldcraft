@@ -793,16 +793,15 @@ _sw = [('#0E2229', 'Spruce', 'Ink, hero'), ('#FAF9F6', 'Alabaster', 'Page'), ('#
        (HUE['terracotta'], 'Terracotta', 'Wash'), (HUE['slate'], 'Slate', 'Wash'), (HUE['blush'], 'Blush', 'Wash')]
 home_board = ('<div class="board" role="img" aria-label="Fieldcraft specimen board: colors, type, Kitt and components" inert>'
     '<p class="bh">Color</p><div class="bsw">%s</div>'
-    '<p class="bh">Type</p><div class="btype">'
+    '<div class="brow"><div class="bt"><p class="bh">Type</p><div class="btype">'
     '<div><b class="serif">Aa</b><span>Literata<br>Display 500, 36/40</span></div>'
-    '<div><b>Aa</b><span>Instrument Sans<br>Body 400, 16/24</span></div></div>'
-    '<p class="bh">Companion</p><div class="bkitt"><img src="%s" alt=""><span>Kitt<br>Avatar, 24 min</span></div>'
-    '<p class="bh">Components</p><div class="bmid">%s<div class="bctl">%s%s</div></div>%s'
-    '<p class="bf">Tokens from design/tokens.json. Sizes in px.</p></div>') % (
+    '<div><b>Aa</b><span>Instrument Sans<br>Body 400, 16/24</span></div></div></div>'
+    '<div><p class="bh">Companion</p><div class="bkitt"><img src="%s" alt=""><span>Kitt<br>Avatar, 24 min</span></div></div></div>'
+    '<p class="bh">Components</p>%s<div class="bmid">%s<div class="bctl">%s%s</div></div></div>') % (
     ''.join('<div><i style="background:%s"></i><b>%s</b><span>%s</span><span>%s</span></div>' % (c, n, c, u) for c, n, u in _sw),
     _b64(app('design/assets/kitt/kitt-avatar-96.webp'), 'image/webp'),
-    card('Course', 'Say no without losing the room', 'small'),
-    btn('Continue', 'primary', 'sm'), btn('Save for later', 'secondary', 'sm'), tabs('home', True))
+    tabs('home', True), card('Course', 'Say no without losing the room', 'small'),
+    btn('Continue', 'primary', 'sm'), btn('Save for later', 'secondary', 'sm'))
 def tile_art(bg, inner): return '<div class="art" style="background:%s">%s</div>' % (bg, inner)
 tiles = [
     ('colour', 'Foundations', 'Color, type, space, elevation, motion, the wash recipe, paper textures, torn edges, leaf art and statement type and Kitt.', tile_art('#0E2229', '<span style="width:40px;height:40px;border-radius:12px;background:#F59E0B"></span><span style="width:40px;height:40px;border-radius:12px;background:#3A5F56"></span><span style="width:40px;height:40px;border-radius:12px;background:#E6EFEA"></span><span style="width:40px;height:40px;border-radius:12px;background:#FAF9F6"></span>')),
