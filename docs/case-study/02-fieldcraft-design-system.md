@@ -33,9 +33,11 @@ Most of my work on this project was done with Claude, and an AI agent follows ru
 - **Rules in plain text.** `docs/DESIGN-RULES.md` and `CLAUDE.md` hold the rules, and `llms.txt` is the front door that says what to read first.
 - **A check that runs.** `npm run ds:check` fails when a screen uses a token that doesn't exist, adds a new hard-coded color or font value, ships a component that isn't in the spec, uses an em dash, or fails one of 22 contrast pairs. It runs in CI on every pull request.
 
-I tried the check by breaking things on purpose. A new hard-coded hex, an undefined variable and an em dash each failed it with a message naming the file. The lint, tests and accessibility run also pass.
+I tried the check by breaking things on purpose. A new hard-coded hex, an undefined variable, an em dash and a button variant the spec doesn't describe each failed it with a message naming the file. Lint, tests, the build and the accessibility run also pass.
 
-What it doesn't do yet: about 115 hard-coded hex values and 257 direct color references from before this work are counted and can only go down, they aren't fixed. The component check confirms a spec's props appear in the code, but not that the variants match. Two accessibility findings on the progress bars are known and listed with a reason. It is a set of files and a check, not a tool server an agent can query.
+Buttons come from three components: `Button` for actions, `TextLink` for quiet text actions and `IconButton` for icon-only buttons, which requires a label. A new raw `<button>` fails the check. I moved the real actions over without changing how any screen looks, and compared the class names, labels, text and sizes of every button on the four tabs before and after.
+
+What's still open: about 115 hard-coded hex values and 257 direct color references from before this work are counted and can only go down, they aren't fixed. 83 raw buttons remain, mostly chips, tabs, rows and keyboard keys that have their own styles and no shared component yet. It is a set of files and a check, not a tool server an agent can query.
 
 ## How it's put together
 
@@ -142,7 +144,7 @@ The same habits as case study 1: a log with reasons, one spec kept in step with 
 
 ## What I'd do next
 
-1. **Move it into production.** Ask a developer to build one new screen from the docs alone, and watch where they get stuck. Then pay down the baselined hard-coded values.
+1. **Move it into production.** Ask a developer to build one new screen from the docs alone, and watch where they get stuck. Then pay down the baselined hard-coded values and give chips and rows their own components.
 2. **Package the tokens** so an app can import them instead of copying them.
 3. **Build dark mode,** including the washes.
 4. **Build the error and offline states** that are only specified today.

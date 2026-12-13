@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { TextLink } from '../components/TextLink';
 import { CHECKINS, NEW_STEP, NOTE_ASK, NEXT_UP, SKIP_LINE, type HomeKind, type Pill as PillT } from '../data';
 import { Button } from '../components/Button';
 import { PrivLine } from '../components/PrivLine';
@@ -59,7 +60,7 @@ export function Home(p: Props) {
   /* with AI off a check-in has no chat: the pills answer it and a note box is the way to say more */
   const label = ai ? <div className="h2-kit"><KittFace /><span>Kitt</span></div> : <div className="h2-kit">{LEAF}<span>Check-in</span></div>;
   const tall = ai && (s === 'rest' || s === 'band');
-  const skipBtn = <button type="button" className="tlink on-spruce hk-skip" onClick={p.onSkip}>Skip for now</button>;
+  const skipBtn = <TextLink onSpruce className="hk-skip" onClick={p.onSkip}>Skip for now</TextLink>;
   let body: ReactNode;
   const first = kind === 'new' && s === 'rest';
   const quick = (ph: string) => <div className="composer hk-quick"><div className="field"><textarea rows={1} enterKeyHint="enter" placeholder={ph} aria-label={ph.replace('Or w', 'W')} onFocus={p.onWrite} /></div></div>;
@@ -104,9 +105,9 @@ export function Home(p: Props) {
       </div>
     );
     body = home.undo ? (
-      <>{ai && label}<div className="hk-undo">{ai && <p>{SKIP_LINE}</p>}<button type="button" className="tlink on-spruce hk-lnk" onClick={p.onUndo}>Undo</button></div>{nu}</>
+      <>{ai && label}<div className="hk-undo">{ai && <p>{SKIP_LINE}</p>}<TextLink onSpruce className="hk-lnk" onClick={p.onUndo}>Undo</TextLink></div>{nu}</>
     ) : home.skipped ? (
-      <><p className="hk-done hk-resume"><button type="button" className="tlink on-spruce hk-lnk" onClick={p.onResume}>Resume check-in</button></p>{nu}</>
+      <><p className="hk-done hk-resume"><TextLink onSpruce className="hk-lnk" onClick={p.onResume}>Resume check-in</TextLink></p>{nu}</>
     ) : (
       <><p className="hk-done"><svg className="hk-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m8 12.5 3 3 5-6" /></svg><span>{ai ? 'Thanks for checking in.' : 'Thanks. That is everything for today.'}</span></p>{nu}</>
     );

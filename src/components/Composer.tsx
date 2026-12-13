@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { IconButton } from './IconButton';
 import { Icon } from './Icon';
 
 /* The one composer: a pill at rest that grows into a soft rectangle as Sam types. */
@@ -13,7 +14,7 @@ export function Composer({ placeholder, label, onSend, onOpen }: { placeholder: 
   };
   return (
     <div className="composer">
-      <button type="button" className="ib" aria-label="Speak"><Icon name="mic" /></button>
+      <IconButton label="Speak"><Icon name="mic" /></IconButton>
       <div className="field">
         <textarea
           ref={ref}

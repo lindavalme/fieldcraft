@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { TextLink } from '../components/TextLink';
 import { useCountWhen } from '../lib';
 import { typeWhy } from './Results';
 import { Radar, type Score } from '../components/Radar';
@@ -41,7 +42,7 @@ export function Insights() {
             <span className="ins-tt"><small>Today you are</small><b>{t.name}</b></span>
             <Icon className="icf" name="arrow" /><span className="sr-only">See what this means for you</span>
           </button>
-          <button type="button" className="tlink on-spruce ins-whyt" aria-haspopup="dialog" onClick={() => d({ type: 'sheet', sheet: 'type' })}>Why this type?</button>
+          <TextLink onSpruce className="ins-whyt" aria-haspopup="dialog" onClick={() => d({ type: 'sheet', sheet: 'type' })}>Why this type?</TextLink>
         </div>
       </div>
       <div className="h2-edge" aria-hidden="true" />

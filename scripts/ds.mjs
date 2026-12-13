@@ -117,8 +117,16 @@ for (const tsx of walk('src', ['.tsx'])) {
   const hx = (t.match(/#[0-9a-fA-F]{6}\b/g) || []).length;
   if (hx) counts[tsx] = { hex: hx, primitiveVars: 0, fontFamily: 0, fontSizePx: 0 };
 }
+/* Raw <button> elements outside the shared button components, per file. Ratchet: new ones fail, so a new action uses Button, TextLink or IconButton. */
+const SHARED_BUTTONS = ['src/components/Button.tsx', 'src/components/TextLink.tsx', 'src/components/IconButton.tsx'];
+const rawButtons = {};
+for (const tsx of walk('src', ['.tsx'])) {
+  if (SHARED_BUTTONS.includes(tsx)) continue;
+  const n = (rd(tsx).match(/<button\b/g) || []).length;
+  if (n) rawButtons[tsx] = n;
+}
 if (cmd === 'baseline') {
-  fs.writeFileSync(path.join(root, 'scripts/ds-baseline.json'), JSON.stringify({ $comment: 'Existing hard-coded values. The check fails if any count goes up. Lower it with: node scripts/ds.mjs baseline', counts }, null, 1) + '\n');
+  fs.writeFileSync(path.join(root, 'scripts/ds-baseline.json'), JSON.stringify({ $comment: 'Existing hard-coded values and raw buttons. The check fails if any count goes up. Lower it with: node scripts/ds.mjs baseline', counts, rawButtons }, null, 1) + '\n');
   console.log('baseline written');
   process.exit(0);
 }
@@ -131,6 +139,13 @@ for (const [f, c] of Object.entries(counts)) {
     if (c[k] > allowed) fail('hard-coded', `${f}: ${c[k]} ${k} (baseline ${allowed}). Use a semantic token from design/tokens.json instead.`);
   }
 }
+let rawTotal = 0;
+for (const [f, n] of Object.entries(rawButtons)) {
+  rawTotal += n;
+  const allowed = (baseline.rawButtons || {})[f] ?? 0;
+  if (n > allowed) fail('buttons', `${f}: ${n} raw <button> (baseline ${allowed}). Use Button, TextLink or IconButton from src/components/.`);
+}
+notes.push(`raw <button> elements outside Button, TextLink and IconButton: ${rawTotal} (chips, tabs, rows, keys and other selection controls)`);
 notes.push(`existing hard-coded values still to migrate: ${total.hex} hex, ${total.primitiveVars} primitive refs, ${total.fontFamily} font-family, ${total.fontSizePx} px font sizes`);
 
 /* 5. copy rules: no em dashes in source, no banned names */
@@ -152,14 +167,24 @@ for (const [name, c] of Object.entries(spec.components)) {
   for (const t of c.tokens || []) if (!(t in vals)) fail('components', `${name}: token ${t} is not defined`);
   if (fs.existsSync(path.join(root, c.file))) {
     const src = rd(c.file);
-    if (!new RegExp(`export (default )?function ${name}\\b`).test(src)) fail('components', `${name}: no exported function ${name} in ${c.file}`);
+    if (!new RegExp(`export (default )?(function|const) ${name}\\b`).test(src)) fail('components', `${name}: no exported function ${name} in ${c.file}`);
     for (const p of Object.keys(c.props || {})) if (!new RegExp(`\\b${p}\\b`).test(src)) fail('components', `${name}: prop ${p} not found in ${c.file}`);
+    /* a prop that lists its values in the spec must list exactly the values the code accepts */
+    const unions = [...src.matchAll(/type\s+\w+\s*=\s*((?:'[^']+'\s*\|?\s*)+);/g)].map(m => new Set([...m[1].matchAll(/'([^']+)'/g)].map(x => x[1])));
+    for (const [p, def] of Object.entries(c.props || {})) {
+      if (!def.values) continue;
+      const want = new Set(Object.keys(def.values));
+      const found = unions.find(u => [...want].some(v => u.has(v)));
+      if (!found) { fail('components', `${name}: prop ${p} lists values but no matching type union in ${c.file}`); continue; }
+      for (const v of want) if (!found.has(v)) fail('components', `${name}: spec lists ${p} value "${v}" that ${c.file} does not accept`);
+      for (const v of found) if (!want.has(v)) fail('components', `${name}: ${c.file} accepts ${p} value "${v}" that design/components.json does not describe`);
+    }
   }
 }
 for (const f of walk('src/components', ['.tsx'])) {
   const n = path.basename(f, '.tsx');
   const src = rd(f);
-  for (const m of src.matchAll(/export function ([A-Z]\w+)/g)) if (!spec.components[m[1]] && !(spec.internal || []).includes(m[1])) fail('components', `${m[1]} (${f}) is not in design/components.json`);
+  for (const m of src.matchAll(/export (?:function|const) ([A-Z]\w+)/g)) if (!spec.components[m[1]] && !(spec.internal || []).includes(m[1])) fail('components', `${m[1]} (${f}) is not in design/components.json`);
 }
 
 /* 7. contrast of declared pairs */

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { IconButton } from '../components/IconButton';
 import { Icon } from '../components/Icon';
 import { Button } from '../components/Button';
 import { ItemRow } from '../components/Items';
@@ -52,7 +53,7 @@ export function Article() {
   const title = step ?? a.t, stepMin = step ? pathModel(s.prefs).steps.find(x => x.t === step)?.min ?? 5 : 0;
   return (
     <section id="v-article" className={`view${on ? ' on' : ''}`} aria-hidden={!on}>
-      <div className="art-bar"><button type="button" className="ib" aria-label="Back" onClick={back}><Icon name="back" /></button><span className="art-kind">Short Read</span><span /></div>
+      <div className="art-bar"><IconButton label="Back" onClick={back}><Icon name="back" /></IconButton><span className="art-kind">Short Read</span><span /></div>
       <div className="art-prog" id="art-prog"><i style={{ width: `${prog}%` }} /></div>
       <div className="art-scroll" id="art-scroll" ref={scroller} onScroll={e => { const t = e.currentTarget, max = t.scrollHeight - t.clientHeight; setProg(max > 0 ? Math.min(100, (t.scrollTop / max) * 100) : 0); }}>
         <article>
