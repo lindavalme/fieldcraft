@@ -37,6 +37,7 @@ Written for anyone building a screen, including an AI model that has only this r
 ## Layout and components
 - Four tabs: Home, Pathway, Insights, Discover. The top bar (mark left, avatar right) is the same on every tab. Switching tabs does not slide or cross-fade.
 - Buttons stack, full width, primary on top. Side by side only for two short labels on one card or row, primary left and secondary right (Rehearse offer card, Delete for good and Cancel). Below 360 wide the offer card stacks.
+- Pick the component by the kind of action: `Button` for filled or outlined actions, `TextLink` for a quiet underlined action, `IconButton` for an icon only (it requires a `label`). A new raw `<button>` fails `ds:check`. Chips, tabs, rows and keyboard keys are selection controls with their own classes and stay raw.
 - One primary button per surface. A text link never sits beside a button, except Save to Kept notes with Skip. No arrows on primary buttons.
 - Home is one stable Home. One Kitt check-in topic at a time, offered with a skip and Undo. Next up sits on the page surface, not a card. Side steps are quiet, never counted in progress, at most two open.
 - Scores live on Insights, not Home. The overall Resilience number is an estimate and never called a validated test. Score rules are in `src/score.ts` and tested: no single award above +1, at most +2 per area per week, drops only at reassessment.

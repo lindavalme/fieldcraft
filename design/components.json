@@ -4,9 +4,9 @@
   "components": {
     "Button": {
       "file": "src/components/Button.tsx",
-      "purpose": "Every action that is not a text link or an icon button.",
+      "purpose": "Every filled or outlined action. Text links use TextLink and icon-only buttons use IconButton.",
       "props": {
-        "variant": { "type": "'primary' | 'focal' | 'tonal' | 'secondary'", "default": "primary", "values": { "primary": "Spruce fill, Alabaster text. The one primary action on a light screen.", "focal": "Amber fill, Spruce text. The one primary action on a Spruce zone.", "tonal": "Quiet filled secondary, for example Finish on Rehearse.", "secondary": "Outline. Pairs with a primary." } },
+        "variant": { "type": "'primary' | 'focal' | 'tonal' | 'secondary' | 'card' | 'cardTonal'", "default": "primary", "values": { "primary": "Spruce fill, Alabaster text. The one primary action on a light screen.", "focal": "Amber fill, Spruce text. The one primary action on a Spruce zone.", "tonal": "Quiet filled secondary, for example Finish on Rehearse.", "secondary": "Outline. Pairs with a primary.", "card": "Compact Spruce action inside a Kitt offer card, such as Start practice. Not for page-level actions.", "cardTonal": "Compact quiet action beside a card primary, such as Save for later." } },
         "block": { "type": "boolean", "default": false, "note": "Full width. Use for stacked buttons." },
         "density": { "type": "'compact'", "default": "regular", "note": "40px tall instead of 48px. Never below the 44px hit target on its own; add padding or use on a row that is 44px." }
       },
@@ -14,6 +14,24 @@
       "tokens": ["--action-primary-bg", "--action-primary-text", "--action-focal-bg", "--action-focal-text", "--action-danger-bg", "--action-danger-text", "--action-disabled-bg", "--action-disabled-text", "--focus-ring", "--press-scale", "--control-h", "--radius-pill"],
       "use": ["One primary or focal button per surface.", "Stack by default, primary on top, full width."],
       "avoid": ["Arrows or icons after a primary label.", "Amber as the default primary on a light screen.", "A text link beside a button, except Save to Kept notes with Skip.", "Two short labels side by side outside the allowed pairs (Rehearse offer card, Delete for good and Cancel)."]
+    },
+    "TextLink": {
+      "file": "src/components/TextLink.tsx",
+      "purpose": "A quiet underlined text action such as Skip, Undo or What does this mean?",
+      "props": { "onSpruce": { "type": "boolean", "default": false, "note": "Light text for a Spruce zone." } },
+      "states": ["rest", "hover", "focus-visible"],
+      "tokens": ["--text-eucalyptus", "--focus-ring"],
+      "use": ["Secondary or tertiary actions that should not compete with a button.", "Use onSpruce on Spruce zones."],
+      "avoid": ["Placing it beside a button, except Save to Kept notes with Skip.", "Using it for the main action on a screen."]
+    },
+    "IconButton": {
+      "file": "src/components/IconButton.tsx",
+      "purpose": "A round icon-only button: back, close, chat history, new chat, delete.",
+      "props": { "label": { "type": "string", "required": true, "note": "Becomes the aria-label. Required." } },
+      "states": ["rest", "hover", "focus-visible"],
+      "tokens": ["--text-heading", "--focus-ring"],
+      "use": ["Put an Icon inside. Keep the hit area 40px or more, 44px in drawers."],
+      "avoid": ["An icon-only button without a label.", "Text inside an IconButton."]
     },
     "Pill": {
       "file": "src/components/Pill.tsx",

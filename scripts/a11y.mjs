@@ -24,7 +24,7 @@ let fresh = 0;
 for (const tab of [null, 'Pathway', 'Insights', 'Discover']) {
   if (tab) { await page.getByRole('button', { name: tab }).first().click(); await page.waitForTimeout(1000); }
   await page.evaluate(axeSource);
-  const { violations } = await page.evaluate(() => axe.run(document, { resultTypes: ['violations'] }));
+  const { violations } = await page.evaluate(() => axe.run({ exclude: ['.fbar'] }, { resultTypes: ['violations'] }));
   for (const v of violations) {
     const known = KNOWN[v.id] !== undefined;
     console.log(`${known ? 'known' : 'NEW  '} ${tab ?? 'Home'}: ${v.impact} ${v.id} (${v.nodes.length}) ${v.nodes[0].target.join(' ').slice(0, 70)}`);

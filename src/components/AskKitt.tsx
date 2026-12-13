@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { IconButton } from './IconButton';
 import type { KittThread } from '../kitt';
 import { Thread } from './Thread';
 import { KittFace } from './KittFace';
@@ -90,8 +91,8 @@ export function AskKitt({ available, open, back, thread, card, onOpen, onClose, 
                 <span>Back to {back}</span>
               </button>
               <span className="sp" />
-              <button type="button" className="ib" aria-label="Chat history" onClick={onHistory}><Icon name="history" /></button>
-              <button type="button" className="ib" aria-label="New chat" onClick={onNew}><Icon name="compose" /></button>
+              <IconButton label="Chat history" onClick={onHistory}><Icon name="history" /></IconButton>
+              <IconButton label="New chat" onClick={onNew}><Icon name="compose" /></IconButton>
             </div>
             <div className="ksb-slot">{open && <Thread thread={thread} card={card} />}</div>
           </div>

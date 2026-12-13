@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { TextLink } from '../components/TextLink';
+import { IconButton } from '../components/IconButton';
 import { scrollToEnd } from '../scrollToEnd';
 import { Sheet } from '../components/Sheet';
 import { Button } from '../components/Button';
@@ -61,7 +63,7 @@ function Role() {
       <div className="rthread" id="r-thread" role="log" aria-live="polite" aria-label="Practice conversation">
         <div className="r-note"><span className="r-tape" aria-hidden="true" /><h2>The scene</h2>
           {c.scene === 'Something else' && <p className="r-custom">{sceneName}</p>}
-          <p>{c.side ? `Your first feedback talk with ${n}, a ${r}.` : brief}{c.side && <> <button type="button" className="tlink r-change" onClick={() => d({ type: 'sheet', sheet: 'setup' })}>Change</button></>}</p><p className="r-sub">{roleLabel(c.persona)} · {c.level}</p></div>
+          <p>{c.side ? `Your first feedback talk with ${n}, a ${r}.` : brief}{c.side && <> <TextLink className="r-change" onClick={() => d({ type: 'sheet', sheet: 'setup' })}>Change</TextLink></>}</p><p className="r-sub">{roleLabel(c.persona)} · {c.level}</p></div>
         {msgs.map(m => m.kind === 'me' ? <div key={m.id} className="m-me">{m.text}</div>
           : m.kind === 'char' ? <div key={m.id} className="m-char"><span className="who">{name} (played by Kitt)</span>{m.text}</div>
           : <div key={m.id} className="m-whisper"><KittFace avatar /><span className="sr-only">Kitt: </span>{m.text}</div>)}
@@ -117,11 +119,11 @@ export function DebriefSheet() {
         <h3 className="db-h">What worked</h3><p>You opened with the impact instead of a verdict.</p>
         <h3 className="db-h">Try next time</h3><p>Ask what they saw before you explain your view.</p>
         <h3 className="db-h">Take into the real one</h3><p>Open with one specific moment, then ask how it looked to them.</p>
-        <p className="db-moved">This moved Giving feedback +1. <button type="button" className="tlink db-link" onClick={() => { d({ type: 'scene', scene: null }); d({ type: 'tab', tab: 'insights' }); }}>See it on Insights</button></p>
+        <p className="db-moved">This moved Giving feedback +1. <TextLink className="db-link" onClick={() => { d({ type: 'scene', scene: null }); d({ type: 'tab', tab: 'insights' }); }}>See it on Insights</TextLink></p>
       </div>
       <Button block onClick={toPath}>Back to your pathway</Button>
       <Button variant="secondary" block onClick={() => { d({ type: 'scene', scene: null }); d({ type: 'sub', sub: 'reflect', from: 'Discover' }); }}>Write a short reflection</Button>
-      <button type="button" className="tlink db-again" onClick={() => { d({ type: 'sheet', sheet: null }); d({ type: 'rcfg', patch: { key: s.rcfg.key + 1 } }); }}>Run it again</button>
+      <TextLink className="db-again" onClick={() => { d({ type: 'sheet', sheet: null }); d({ type: 'rcfg', patch: { key: s.rcfg.key + 1 } }); }}>Run it again</TextLink>
       <div className="db-strip"><div className="ksb-edge" aria-hidden="true" /><div className="db-strip-z"><button type="button" className="ksb-ask" onClick={() => d({ type: 'kittReq', req: 'debrief' })}><KittFace avatar />Ask Kitt</button></div></div>
     </Sheet>
   );
@@ -154,8 +156,8 @@ export function Walkthrough() {
           <div className="r-note"><span className="r-tape" aria-hidden="true" /><h2>The scene · Step 2 of 2</h2><p>{own ? 'You wrote your own line.' : 'You said ' + said}</p></div>
           <div className="m-char"><span className="who">Dana might say</span>I didn’t realize. Is that a big deal?</div>
           <div className="wk-listen"><Icon name="bulb" /><p><b>Listen for</b> whether she’s curious or defending herself. Your next line can invite her view.</p></div>
-          <div className="wk-paper"><label htmlFor="wk-note">Your notes</label><textarea id="wk-note" rows={3} placeholder="What would you say next?" value={note} onChange={e => setNote(e.target.value)} /><button type="button" className="tlink wk-save" onClick={() => { if (save()) toast('Note saved'); }}>Save note</button></div>
-          {s.wnotes.length > 0 && <ul className="wk-notes" aria-label="Saved notes">{s.wnotes.map((n, i) => <li key={i}><span>{n}</span><button type="button" className="ib" aria-label="Delete note" onClick={() => { d({ type: 'wnotes', notes: s.wnotes.filter((_, j) => j !== i) }); toast('Note deleted'); }}><Icon name="trash" /></button></li>)}</ul>}
+          <div className="wk-paper"><label htmlFor="wk-note">Your notes</label><textarea id="wk-note" rows={3} placeholder="What would you say next?" value={note} onChange={e => setNote(e.target.value)} /><TextLink className="wk-save" onClick={() => { if (save()) toast('Note saved'); }}>Save note</TextLink></div>
+          {s.wnotes.length > 0 && <ul className="wk-notes" aria-label="Saved notes">{s.wnotes.map((n, i) => <li key={i}><span>{n}</span><IconButton label="Delete note" onClick={() => { d({ type: 'wnotes', notes: s.wnotes.filter((_, j) => j !== i) }); toast('Note deleted'); }}><Icon name="trash" /></IconButton></li>)}</ul>}
           {priv}
           <Button block className="wk-go" onClick={() => { save(); advance(); }}>Finish walkthrough</Button>
         </>

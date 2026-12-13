@@ -1,4 +1,6 @@
 import { flushSync } from 'react-dom';
+import { TextLink } from './components/TextLink';
+import { Button } from './components/Button';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Home, HOME_START, type HomeModel } from './screens/Home';
 import { Pathway, SwitchSheet, PartDoneSheet } from './screens/Pathway';
@@ -94,14 +96,14 @@ function Shell() {
       <div className="hk-sug-eb">Kitt suggests · Rehearse</div><h3>Practice the talk with Dana</h3><p>15 min · Kitt plays Dana</p>
       <button type="button" className="ss-x" aria-label="No thanks" onClick={() => { thread.add('me', 'No thanks'); setOfferCard(null); dispatch({ type: 'sideNo' }); wrap('Okay. I will not offer that one again.'); }}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
       <div className="ss-btns">
-        <button type="button" className="ss-primary" onClick={() => { thread.add('me', 'Start practice'); setOfferCard(null); setSheet(false); toBand(); dispatch({ type: 'rcfg', patch: { scene: 'Give tough feedback', persona: 'A former peer', level: 'Guarded', custom: '', side: true, key: app.rcfg.key + 1 } }); dispatch({ type: 'scene', scene: 'role' }); }}>Start practice</button>
-        <button type="button" className="hk-tonal" onClick={() => { thread.add('me', 'Save for later'); setOfferCard(null); dispatch({ type: 'sideAdd', item: { id: 'dana', t: 'Practice the talk with Dana', min: 15, when: SIDE_WHEN } }); wrap('Saved. It waits under Next up, and your pathway stays as it is.'); }}>Save for later</button>
+        <Button variant="card" onClick={() => { thread.add('me', 'Start practice'); setOfferCard(null); setSheet(false); toBand(); dispatch({ type: 'rcfg', patch: { scene: 'Give tough feedback', persona: 'A former peer', level: 'Guarded', custom: '', side: true, key: app.rcfg.key + 1 } }); dispatch({ type: 'scene', scene: 'role' }); }}>Start practice</Button>
+        <Button variant="cardTonal" onClick={() => { thread.add('me', 'Save for later'); setOfferCard(null); dispatch({ type: 'sideAdd', item: { id: 'dana', t: 'Practice the talk with Dana', min: 15, when: SIDE_WHEN } }); wrap('Saved. It waits under Next up, and your pathway stays as it is.'); }}>Save for later</Button>
       </div>
     </div>
   );
   const reflectCard = (
     <div className="hk-sug"><div className="hk-sug-eb">Kitt suggests · Reflection</div><h3>Capture what happened</h3><p>5 min · Kitt asks, you answer</p>
-      <button type="button" className="ss-primary" onClick={() => { setOfferCard(null); setSheet(false); toBand(); dispatch({ type: 'sub', sub: 'reflect', from: 'Home' }); }}>Start reflection</button></div>
+      <Button variant="card" onClick={() => { setOfferCard(null); setSheet(false); toBand(); dispatch({ type: 'sub', sub: 'reflect', from: 'Home' }); }}>Start reflection</Button></div>
   );
   /* New learner: one suggested next step as a card, then two other short options and a way into Discover. */
   const openRead = (id: string, step: string | null) => { setSheet(false); toBand(); dispatch({ type: 'scene', scene: 'article', art: { id, step } }); };
@@ -112,9 +114,9 @@ function Shell() {
   } as const;
   const firstNode = (k: 'talk' | 'feedback' | 'stretched') => { const f = FIRST[k]; return (<>
     <div className="hk-sug"><div className="hk-sug-eb">{f.eb}</div><h3>{f.t}</h3><p>{f.m}</p>
-      <div className="ss-btns"><button type="button" className="ss-primary" onClick={f.go}>{f.v}</button>
+      <div className="ss-btns"><Button variant="card" onClick={f.go}>{f.v}</Button>
         <button type="button" className="ss-lnk" onClick={() => { setOfferCard(null); thread.add('me', 'Not now'); wrap(WRAP); }}>Not now</button></div></div>
-    <button type="button" className="tlink on-spruce hk-more-link" onClick={() => { setSheet(false); toBand(); setTab('discover'); }}>Browse more in Discover</button>
+    <TextLink onSpruce className="hk-more-link" onClick={() => { setSheet(false); toBand(); setTab('discover'); }}>Browse more in Discover</TextLink>
   </>); };
   const cardNode = offerCard === 'side' ? sideCard : offerCard === 'reflect' ? reflectCard : offerCard ? firstNode(offerCard) : null;
   /* Kitt's reply to a check-in answer (or typed text): reflect, ask one open question when there is one, then offer one thing. */
@@ -262,7 +264,7 @@ function Shell() {
                 <p className="cover-mark">Fieldcraft</p>
                 <h2 id="cover-t" className="cover-t">A prototype for first-time team leads</h2>
                 <p className="cover-p">Step through one week with Sam, from the first questions to a hard conversation.</p>
-                <button ref={coverBtn} type="button" className="btn focal block" onClick={() => setCovered(false)}>Load prototype</button>
+                <Button variant="focal" block ref={coverBtn} onClick={() => setCovered(false)}>Load prototype</Button>
               </div>
             </div>
           )}

@@ -1,4 +1,5 @@
 import { typeWhy } from './Results';
+import { TextLink } from '../components/TextLink';
 import { SubView } from '../components/SubView';
 import { Sheet } from '../components/Sheet';
 import { Icon } from '../components/Icon';
@@ -48,7 +49,7 @@ export function PrivacySheet() {
         <div className="db plain"><i aria-hidden="true" /><div><span>You can delete your conversations and notes at any time, in Settings under Kept notes.</span></div></div>
       </div>
       <Button block onClick={() => d({ type: 'sheet', sheet: null })}>Got it</Button>
-      <p className="priv-pol"><button type="button" className="tlink" onClick={() => d({ type: 'toast', text: 'The privacy policy is not part of this prototype' })}>Privacy policy</button></p>
+      <p className="priv-pol"><TextLink onClick={() => d({ type: 'toast', text: 'The privacy policy is not part of this prototype' })}>Privacy policy</TextLink></p>
     </Sheet>
   );
 }
