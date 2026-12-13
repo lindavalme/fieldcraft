@@ -578,14 +578,15 @@ p{margin:0}
 .bsw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
 .bsw div{display:flex;flex-direction:column;gap:1px;min-width:0}.bsw i{display:block;height:34px;border-radius:2px;border:1px solid var(--line2);margin-bottom:3px}
 .bsw b{font:600 11.5px/14px var(--font-sans);color:var(--ink)}.bsw span{font:400 10.5px/13px var(--font-sans);color:var(--ink2)}
-.btype{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.btype>div{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-width:0}
+.btype{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.btype>div{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-width:0}
 .btype b{font:600 38px/40px var(--font-sans);color:var(--ink)}.btype b.serif{font:500 38px/40px var(--font-display)}
-.btype img{width:40px;height:40px;border-radius:50%;background:#0E2229}
-.btype span{font:400 10.5px/13px var(--font-sans);color:var(--ink2)}
-.bcomp{align-items:start;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bcomp figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
-.bo{width:100%;height:auto;overflow:visible}.bo *{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}.bo rect:first-child{stroke-dasharray:none}
-.bol{font:400 10.5px/13px var(--font-sans);color:var(--ink2)}
+.btype span,.bkitt span{font:400 10.5px/13px var(--font-sans);color:var(--ink2)}
+.bkitt{display:flex;align-items:center;gap:10px}.bkitt img{width:40px;height:40px;border-radius:50%;background:#0E2229}
+.bmid{display:flex;gap:10px;align-items:stretch}.bmid .fc-card.small{width:auto;flex:1.5;min-width:0}.bmid .fc-card .tt{font-size:17px;line-height:22px}.bmid .fc-card .bd{padding:10px 14px 12px;gap:6px}
+.bctl{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;justify-content:center}.bctl .fc-btn{width:100%;justify-content:center;padding:0 8px}
+.board .fc-tabs{width:100%;height:auto;border:1px solid var(--line);border-radius:18px;padding:8px 4px}
 .bf{margin:4px 0 0;font:400 10.5px/14px var(--font-sans);color:var(--ink2)}
+@media (max-width:370px){.bmid{flex-direction:column}}
 @media (max-width:370px){.bsw{grid-template-columns:repeat(2,1fr)}}
 /* small phones */
 @media (max-width:370px){h1{font-size:36px;overflow-wrap:anywhere}.vv{padding:18px 14px}.vv li{padding:10px 12px;min-width:0;overflow-wrap:break-word}}
