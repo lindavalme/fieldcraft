@@ -24,6 +24,19 @@ Fieldcraft has a handful of rules that matter more than any one screen. Amber st
 
 If a rule only lives in my head, it gets broken the first time I'm tired or someone new joins. So I wrote the rules down and built them into the tokens and components.
 
+## Making it AI-ready
+
+Most of my work on this project was done with Claude, and an AI agent follows rules only if it can find them and gets told when it breaks one. A style guide written for people doesn't do that. So I added a layer made for agents, and I made the rules something a command can check.
+
+- **Tokens as data.** `design/tokens.json` lists all 445 CSS variables with their values and whether each is a raw color or a role. It is generated from the stylesheet, so it can't drift from it.
+- **Component specs.** `design/components.json` describes each component: props, variants, which tokens it uses, when to use it and when not to.
+- **Rules in plain text.** `docs/DESIGN-RULES.md` and `CLAUDE.md` hold the rules, and `llms.txt` is the front door that says what to read first.
+- **A check that runs.** `npm run ds:check` fails when a screen uses a token that doesn't exist, adds a new hard-coded color or font value, ships a component that isn't in the spec, uses an em dash, or fails one of 22 contrast pairs. It runs in CI on every pull request.
+
+I tried the check by breaking things on purpose. A new hard-coded hex, an undefined variable and an em dash each failed it with a message naming the file. The lint, tests and accessibility run also pass.
+
+What it doesn't do yet: about 115 hard-coded hex values and 257 direct color references from before this work are counted and can only go down, they aren't fixed. The component check confirms a spec's props appear in the code, but not that the variants match. Two accessibility findings on the progress bars are known and listed with a reason. It is a set of files and a check, not a tool server an agent can query.
+
 ## How it's put together
 
 ### Three layers of tokens
@@ -129,7 +142,7 @@ The same habits as case study 1: a log with reasons, one spec kept in step with 
 
 ## What I'd do next
 
-1. **Move it into production.** Ask a developer to build one new screen from the docs alone, and watch where they get stuck.
+1. **Move it into production.** Ask a developer to build one new screen from the docs alone, and watch where they get stuck. Then pay down the baselined hard-coded values.
 2. **Package the tokens** so an app can import them instead of copying them.
 3. **Build dark mode,** including the washes.
 4. **Build the error and offline states** that are only specified today.

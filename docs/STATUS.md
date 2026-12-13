@@ -4,7 +4,8 @@ Last updated 2026-12-08 (build thread added the React sync note below).
 
 ## AI-ready design system (2026-12-13)
 - Added `llms.txt`, `docs/DESIGN-RULES.md`, `design/tokens.json` (generated, `npm run ds:tokens`), `design/components.json` (props, states, tokens, use and avoid, contrast pairs) and `npm run ds:check` (in CI). Existing hard-coded values are counted in `scripts/ds-baseline.json` and can only go down; three undefined variables are listed in `scripts/ds-known.json`.
-- Tested with a fresh agent given only the repo: it built a new screen with real components and tokens and passed the checks. Not opened in a browser; a11y not run there.
+- Tested with a fresh agent given only the repo: it built a new screen with real components and tokens and passed the checks. Not opened in a browser by that agent.
+- Independent check 2026-12-13: ds:check, lint, tests, build:web and a11y pass; a new hex, undefined variable and em dash each fail ds:check. Gaps: baselined hard-coded values, component check compares prop names only, 72 raw `<button>` against 30 `<Button>`. Case study sections added in `docs/case-study/`.
 - Open: `design/tokens.css` and `src/styles/base.css` carry duplicate token declarations; `Priv` in `Notes.tsx` is a second privacy line.
 
 ## Design-system site, publish pass (2026-12-12)
