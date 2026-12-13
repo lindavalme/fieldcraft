@@ -2,6 +2,11 @@
 
 Last updated 2026-12-08 (build thread added the React sync note below).
 
+## AI-ready design system (2026-12-13)
+- Added `llms.txt`, `docs/DESIGN-RULES.md`, `design/tokens.json` (generated, `npm run ds:tokens`), `design/components.json` (props, states, tokens, use and avoid, contrast pairs) and `npm run ds:check` (in CI). Existing hard-coded values are counted in `scripts/ds-baseline.json` and can only go down; three undefined variables are listed in `scripts/ds-known.json`.
+- Tested with a fresh agent given only the repo: it built a new screen with real components and tokens and passed the checks. Not opened in a browser; a11y not run there.
+- Open: `design/tokens.css` and `src/styles/base.css` carry duplicate token declarations; `Priv` in `Notes.tsx` is a second privacy line.
+
 ## Design-system site, publish pass (2026-12-12)
 - Screens retaken from the live app. "How it is built" now describes the one React build. Rehearse shows the direct start from Kitt's offer. Slogan-style headings rewritten in plain words. Small-phone overflow and two unlabeled demo buttons fixed.
 - Checked in headless Chromium only: no former-employer terms, broken links or images; all 61 pages fit at 320, 360, 390 and 430.
