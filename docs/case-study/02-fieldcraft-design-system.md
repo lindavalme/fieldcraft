@@ -1,155 +1,95 @@
 # The Fieldcraft design system
 
-*Case study 2 of 2: the design system. A portfolio prototype. Details are changed and proprietary elements are removed.*
+*Case study 2 of 2. Fieldcraft is a portfolio prototype. People, scores and content are invented.*
 
-**My role:** Designer, working solo with Claude Chat and Claude Code
-**What I made:** A code-first design system and a documentation site for the Fieldcraft app (case study 1)
-**Try it:** The documentation site is a single page that works offline (link to add once it's live)
+**Role:** Designer, working solo with Claude
+**Scope:** A code-first design system and documentation site for the Fieldcraft app (case study 1)
 
 ---
 
-## The short version
+## Overview
 
-When an app changes every day, small differences pile up. Buttons end up in slightly different shapes, colors get picked by eye, and the same component gets styled twice. I built the Fieldcraft design system, in code first, so the product has one set of rules to follow as it moves from concept toward production.
+Fieldcraft is a coaching app for the hard parts of work: giving feedback, setting a boundary, getting through a tense conversation. It has a learning pathway, short reads, a place to rehearse difficult talks, and an optional AI companion called Kitt.
 
-It has foundations, 23 components, 12 patterns and a short section on voice and tone.
+An app like this changes every week. Left alone, buttons end up in slightly different shapes, colors get picked by eye, and the same component gets styled twice. I built the design system alongside the app, in code first, so there is one set of rules and one place to change them. It has foundations, 23 components, a set of patterns and a short section on voice and tone.
 
 ![The design system home page](../images/ds/home-light-1440.png)
 
----
+## What it protects
 
-## The rules behind it
+A few rules matter more than any single screen. Amber is scarce: one dominant Amber element per screen, and no more than 5 percent of any artwork. Text is readable on every color. The two chat boxes look and behave the same. Everything works with AI off, and the copy stays plain.
 
-Fieldcraft has a handful of rules that matter more than any one screen. Amber stays scarce. Text stays readable on every color. The two chat boxes never look different. Every line of copy sounds like a colleague talking, in everyday words.
+Two things about the people using the app shaped those rules. Kitt is optional, so every flow has to stand on its own. And people open the app when they are tired or stressed, so it has to stay quiet and easy to read.
 
-If a rule only lives in my head, it gets broken the first time I'm tired or someone new joins. So I wrote the rules down and built them into the tokens and components.
+## Tokens
 
-## Making it AI-ready
-
-Most of my work on this project was done with Claude, and an AI agent follows rules only if it can find them and gets told when it breaks one. A style guide written for people doesn't do that. So I added a layer made for agents, and I made the rules something a command can check.
-
-- **Tokens as data.** `design/tokens.json` lists all 445 CSS variables with their values and whether each is a raw color or a role. It is generated from the stylesheet, so it can't drift from it.
-- **Component specs.** `design/components.json` describes each component: props, variants, which tokens it uses, when to use it and when not to.
-- **Rules in plain text.** `docs/DESIGN-RULES.md` and `CLAUDE.md` hold the rules, and `llms.txt` is the front door that says what to read first.
-- **A check that runs.** `npm run ds:check` fails when a screen uses a token that doesn't exist, adds a new hard-coded color or font value, ships a component that isn't in the spec, uses an em dash, or fails one of 22 contrast pairs. It runs in CI on every pull request.
-
-I tried the check by breaking things on purpose. A new hard-coded hex, an undefined variable, an em dash and a button variant the spec doesn't describe each failed it with a message naming the file. Lint, tests, the build and the accessibility run also pass.
-
-Buttons come from three components: `Button` for actions, `TextLink` for quiet text actions and `IconButton` for icon-only buttons, which requires a label. A new raw `<button>` fails the check. I moved the real actions over without changing how any screen looks, and compared the class names, labels, text and sizes of every button on the four tabs before and after.
-
-What's still open: about 115 hard-coded hex values and 257 direct color references from before this work are counted and can only go down, they aren't fixed. 83 raw buttons remain, mostly chips, tabs, rows and keyboard keys that have their own styles and no shared component yet. It is a set of files and a check, not a tool server an agent can query.
-
-## How it's put together
-
-### Three layers of tokens
-
-A token is just a named value, like a color. I split them into three layers:
+A token is a named value, like a color. I organized them in three layers.
 
 1. **Raw values.** The color ramps: Spruce, Amber, Eucalyptus, Ember and Lagoon.
-2. **Roles.** Names like "heading text", "primary action" and "progress". This is the layer a dark mode would swap.
-3. **Components.** A button asks for "primary action". It never asks for a specific color.
+2. **Roles.** Names such as "heading text", "primary action" and "progress". This is the layer a dark mode would remap.
+3. **Components.** A button asks for "primary action" and never for a specific color.
 
-When I changed a button color or the card art, I changed one role in one place and everything followed.
-
-*Picture:* `docs/images/stage6/v-tokens.png`. **Note: this image still shows the old ramp names and needs a redraw before it's used (see the notes file).**
-
-### Contrast ratios in the docs
-
-Every color pair in the docs shows its contrast ratio, worked out in the page from the real values. For example, the washes behind card headers are only used where no text sits on them, and dark ink on the paler part holds at least 9.8 to 1.
-
-*Pictures:* `docs/images/stage6/v-contrast.png`, `docs/images/ds/color-light-390.png`
-
-### Type and icons
-
-Instrument Sans for the interface and Literata for reading text and large headings, both stored with the project. Icons are Lucide, in one consistent line style. There are no external fonts or network requests, so both the app and the docs work offline.
-
-### Washes and grain
-
-Three muted washes (terracotta, slate and blush) fade into the page color, with a fine paper grain on top. They tell you what format an item is. They never mark an action. The docs state this as a rule, with the numbers next to it.
+When I changed a button color or the card art, I changed one role in one place and the rest followed. The same structure means dark mode is a remapping of roles, so the components would not need to change. Dark mode is specified but not built.
 
 ## Components and patterns
 
-**23 components,** from Button, Chip and tag, Washed card and Hero card, through Composer, Bottom nav, Pathway step, Bottom sheet and Chat bubbles, to Toast, Loading, Empty state and Banner.
-
-Each page has four parts: when to use it, the specification, do and don't, and its states. I included the don'ts and the states so the page answers the questions that come up when a component is used in a spot it wasn't designed for.
+The 23 components run from Button, Chip and Washed card through Composer, Bottom nav, Pathway step and Bottom sheet to Toast, Empty state and Banner. Each page covers when to use it, the specification, do and don't, and its states. I included the don'ts and the states because those answer the questions that come up when a component is used somewhere it wasn't designed for.
 
 ![Components overview](../images/ds/components-light-1440.png)
 
-**12 patterns** show how components work together in the places that are easy to get wrong: Pathway, Rehearse, Kitt chat, AI on and off, First run, Set the scene, Search and filter, Hints and nudges, Progress and completion, Privacy and consent, Empty and no results, and Beyond the happy path.
+Patterns show how components work together in the places that are easy to get wrong, such as the pathway, Rehearse, Kitt chat, first run, search and filter, and the states a screen goes through. The AI on and off pattern matters most. It says what changes when AI is off (Kitt's entry points go away) and what must not change (every screen and every piece of content).
 
-The AI on and off pattern is the most important one. It spells out what changes when AI is off (the Kitt tab goes and the bar becomes four tabs) and what mustn't change (every screen and every piece of content).
+## Color, type and texture
 
-![A pattern page showing states](../images/ds/p-states-light-1440.png)
+Every color pair in the documentation shows its contrast ratio, calculated in the page from the real values. Alabaster text on Spruce is 15.6 to 1. Eucalyptus on white is 7.1 to 1. Amber on Alabaster is only 2.0 to 1, so the rule against Amber as text is written down with a failing example next to it.
 
-## Voice and tone
+Card washes (terracotta, slate and blush) fade into the page color with a fine paper grain on top. They tell you what format an item is and never mark an action. Text sits on the paler part of a wash and is held to 10 to 1 or better.
 
-Copy is part of the system, so it has three short pages: voice, tone by moment, and writing in the UI.
-
-The rule is plain, readable words everywhere. Personality shows up in a few chosen places, like the greeting, Kitt's replies and nudges, and short empty-state lines. It stays grounded, the way a colleague would talk. Hard moments, like a failed save or a tough practice conversation, get a calmer and more direct tone than good ones.
+Type is Instrument Sans for the interface and Literata for reading text and large headings. Icons are Lucide. Fonts and icons are stored with the project, so neither the app nor the documentation makes a network request.
 
 ![Voice and tone](../images/ds/v-tone-light-1440.png)
 
-## Decisions worth noting
+## Voice and tone
 
-- **Dark mode.** Raw colors sit at the bottom, roles like "heading text" and "primary action" in the middle, and components only read roles. I wrote the dark mode rules as role values, so building it later means remapping roles and leaving the components alone. Moving links and positive changes from teal to Eucalyptus started as a change to two role tokens.
-- **Washes.** The wash tokens used behind text are a 30 percent tint, which keeps dark ink at 11 to 1 or better. Card header images use the full color, and only where no text sits on top.
-- **Amber.** One dominant amber element per screen, and at most 5 percent of any artwork. Because it is a number, I could check it on every screen, and that caught the places where it had crept in.
-- **Selected state in sheets.** Every selected chip used the shared Spruce token, so a sheet showed three or four Spruce pills next to its one Spruce button. I gave sheets their own selected style, a light Eucalyptus tint with a Eucalyptus border, so the button is the only filled Spruce shape.
-- **Composer.** The Kitt chat box and the Rehearse reply box had drifted apart in shadow and shape. They are now a single component with a fixed corner radius, so there is no switch from pill to rectangle as the text grows.
-- **Class names.** A class called `ms` was used for milestone nodes and also for course rows, which pushed the numbers and checks 3 to 4px off center. I fixed the override, and components now get specific names.
-- **Content.** Titles, formats and lengths live in one content file, and the components only read from it. A new item needs no new art and no new component code.
-- **Ramp names.** I renamed them to spruce, amber, eucalyptus, ember and lagoon so the code reads like the design. Before and after screenshots of every tab matched apart from animation frames.
-- **Mood colors.** An early idea tied the background to the mode you were in. I removed it. The app works out the mode from what you type, and a color shift would suggest it knew more than it does.
-- **Unfinished work.** Error states, offline states and dark mode are in the docs and marked "specified, not built".
+Copy is part of the system, with three short pages: voice, tone by moment, and writing in the interface. The voice is a colleague who has done this before, calm and practical. Personality shows up in a few chosen places, such as the greeting, Kitt's replies and short empty-state lines. Where someone has to act or decide, the words are literal: a button says what it will do, and privacy text says who can and can't see what you share. Hard moments, like a failed save or a tough practice conversation, get a calmer and more direct tone than good ones.
 
-## Where I had to step in
+## Decisions along the way
 
-Most of this system came from working with Claude. These are the places where the first version was wrong for the project, or for me, and I changed it.
+**Selected state in sheets.** Every selected chip used the shared Spruce token, so a sheet showed three or four Spruce pills beside its one Spruce button. Sheets now have their own selected style, a light Eucalyptus tint with a Eucalyptus border, so the button is the only filled Spruce shape.
 
-| What came first | What I did |
-| --- | --- |
-| One shared "selected" color, which put three or four Spruce chips next to the Spruce Start button in sheets. | Asked whether that was intended. It wasn't, it was inherited. Sheets now have their own selected style, so the button is the only filled Spruce shape. |
-| Two composers that had drifted apart, with a switch from pill to rectangle as the text grew. | Said they should always match and that the switch felt clunky. It is now one component with a fixed radius and a field that grows with the text. |
-| Kitt as a raised round button in the middle of the nav. | Said it looked out of place, then that the filled circle drew more attention than the active tab. Kitt is now an ordinary tab in the center. With AI off it disappears and the other four stay equal. |
-| Hero cards with artwork get an Alabaster button, because the artwork already carries the Amber. | Chose an Amber button for the Rehearse hero anyway. The Amber came out of the artwork, so the button is the card's one Amber element and the one-per-screen rule still holds. |
-| Card washes as a flat, pale tint. | Found them flat and shared a swatch of a watercolor bleed. The washes now start close to full color at one edge and fade into the page color. |
-| New names for the color ramps. | Approved them and had them renamed in the app too, so the design and the code use the same words. |
-| A second palette, pine with lilac. | Compared both on a phone and chose the other. Lilac on green went cold gray in the middle, and a purple glow is what every AI assistant looks like. |
-| An intro that explained how the rules were made. | Said it read like process notes, not an intro. It is now a plain description of the product. |
-| 9 components. | Said that felt thin and asked what else belonged. The set grew to 23, grouped by job. |
-| Empty states described in words. | Asked to see them. Each now shows an icon, a short line and one next step. |
-| A completed state on the page about things going wrong. | Had it removed. |
-| Copy in a clever, figurative style. | Set the plain-language rule for the app and the docs, and limited personality to a few chosen places. |
-| Error and offline states suggested. | Said yes. They are marked "specified, not built" because the app doesn't have them yet. |
+**One composer.** The Kitt chat box and the Rehearse reply box had drifted apart in shadow and shape. They are now one component with a fixed corner radius and a field that grows with the text, so there is no switch from pill to rectangle.
 
-![Kitt in the bottom bar, before and after](../images/ds/stepin-scout-nav.png)
+**Amber on the Rehearse hero.** I first gave hero cards an Alabaster button because the artwork already carried the Amber. Using an Amber button instead meant moving that color out of the artwork, so the button is the card's one Amber element and the one-per-screen rule still holds.
 
-![The Rehearse hero button, before and after](../images/ds/stepin-hero-amber.png)
+**Washes that start from color.** The first washes were a flat, pale tint. They now start close to full color at one edge and fade into the page color, which reads more like paper.
 
-![The Kitt chat and Rehearse reply boxes, before and after](../images/ds/stepin-composers.png)
+**Palette.** I compared a second palette, pine with lilac, on a phone. Lilac on green went cold and gray in the middle, so I kept Spruce, Alabaster, Amber and Eucalyptus.
 
-![Selected chips in a sheet, before and after](../images/ds/stepin-sheet-chips.png)
+**Components.** The first set had 9 components. Working through real screens showed what was missing, and the set grew to 23, grouped by job.
 
-![The two palettes I compared, on the same screen](../images/ds/stepin-palette.png)
+**Empty and error states.** Each empty state has an icon, a short line that says what is true, and one next step. Error and offline states are in the documentation and marked "specified, not built".
 
-## How I worked
+## Built for AI agents as well as people
 
-The same habits as case study 1: a log with reasons, one spec kept in step with the code, a copy before every edit, and notes on what was checked and where. The documentation site is generated from the app's real token and icon files, so the docs and the app can't quietly disagree.
+Much of this project was built with Claude. An AI agent follows rules only if it can find them and gets told when it breaks one, and a style guide written for people does neither. So I added a layer made for agents and made the rules something a command can check.
+
+- **Tokens as data.** `design/tokens.json` lists all 445 CSS variables with their values and whether each is a raw color or a role. It is generated from the stylesheet, so it can't drift from it.
+- **Component specs.** `design/components.json` describes each component: props, variants, the tokens it uses, and when to use it and when not to.
+- **Written rules.** `docs/DESIGN-RULES.md` and `CLAUDE.md` hold the rules in plain text, and `llms.txt` says what to read first.
+- **A check that runs.** `npm run ds:check` fails when a screen uses a token that doesn't exist, adds a new hard-coded color or font value, ships a component that isn't in the spec, uses a button variant the spec doesn't describe, or fails one of 22 contrast pairs. It runs in CI on every pull request.
+
+I tested the check by breaking things on purpose. A new hard-coded hex, an undefined variable, an em dash and an undocumented button variant each failed it with a message naming the file. Lint, tests, the build and the accessibility run pass.
+
+Actions come from three components: `Button`, `TextLink` and `IconButton`, which requires a label. A new raw `<button>` fails the check. I moved the real actions over without changing how any screen looks, and compared the class names, labels, text and sizes of every button on the four tabs before and after.
+
+Some of this is still open. About 115 hard-coded hex values and 257 direct color references from before this work are counted and can only go down, but they aren't fixed. 83 raw buttons remain, mostly chips, tabs, rows and keyboard keys that have their own styles and no shared component yet. It is a set of files and a check, not a tool server an agent can query.
+
+## Accessibility
+
+Beyond contrast, the system sets tap targets of at least 44, text of at least 16, a visible focus ring and a reduced-motion setting. An automated check (axe) runs on four tabs in CI. These checks ran in a headless browser. They are not a full accessibility audit, and I haven't tested on a real phone or with a screen reader yet.
 
 ## Where it stands
 
-**What exists:** A documentation site with foundations, 23 components, 12 patterns and voice and tone. Contrast ratios worked out in the page. A single-file build that works offline.
+**Built:** A documentation site with foundations, 23 components, patterns, and voice and tone. Contrast ratios calculated in the page. A single-file build that works offline. Agent-readable tokens, component specs and rules, with a check in CI.
 
-**Still to come:** A package you could install. Dark mode, which is specified but not built, along with dark versions of the washes. Error and offline states, also specified and not built. Everything was checked in a headless browser, not on devices.
-
-## What I'd do next
-
-1. **Move it into production.** Ask a developer to build one new screen from the docs alone, and watch where they get stuck. Then pay down the baselined hard-coded values and give chips and rows their own components.
-2. **Package the tokens** so an app can import them instead of copying them.
-3. **Build dark mode,** including the washes.
-4. **Build the error and offline states** that are only specified today.
-5. **Add a change history to the site,** so someone joining later can see why a rule exists.
-
----
-
-*Fieldcraft and Kitt are working names for this portfolio piece. People, scores and content are invented. Details are changed, and proprietary elements are removed.*
+**Still to come:** Dark mode, including dark versions of the washes. The error and offline states that are only specified. Chips, tabs and rows as shared components. A package an app can import instead of copying the tokens. Testing on devices and with a screen reader, then fixing what turns up. A change history on the site, so someone joining later can see why a rule exists. The next real test is to have a developer build one new screen from the documentation alone and watch where they get stuck.
