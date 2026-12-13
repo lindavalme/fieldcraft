@@ -92,13 +92,13 @@ def rules3(rs): return '<h2>Rules</h2><div class="grid g3">%s</div>' % ''.join('
 
 PAGES.append(page('p-settings', 'Pattern', 'Settings and Kept notes', 'The top bar button opens Settings. It holds Kept notes, how privacy works, a replay of the intro, and Credits.',
     shots(shotimg('settings', 'Settings'), shotimg('kept', 'Kept notes with three notes'), shotimg('kept-empty', 'Empty state with the fern'), shotimg('credits', 'Credits')) +
-    rules3([('One door', 'Settings opens from the button in the top bar, the same on every tab. Back returns to where you were.'), ('Delete is deliberate', 'A note\'s menu reveals Delete for good as a separate, labeled button. Nothing deletes on a swipe.'), ('Credit what you use', 'Credits lists the Unsplash photographers, Lucide, Instrument Sans, and Literata under SIL OFL.')]),
+    rules3([('Opens from the top bar', 'Settings opens from the button in the top bar, the same on every tab. Back returns to where you were.'), ('Delete is deliberate', 'A note\'s menu reveals Delete for good as a separate, labeled button. Nothing deletes on a swipe.'), ('Full credits', 'Credits lists the Unsplash photographers, Lucide, Instrument Sans, and Literata under SIL OFL.')]),
     prev=('p-assess', 'Starting point check'), nxt=('p-fold', 'Reflection and fold and keep')))
 
 PAGES.append(page('p-fold', 'Pattern', 'Reflection and fold and keep', 'A short reflection ends by folding the note and sealing it in an envelope. It shows that the note goes somewhere private, and it can be skipped.',
     shots(shotimg('reflect', 'Three prompts, one button'), shotimg('fold-1', 'The sheet folds in thirds'), shotimg('fold-2', 'It slides into the envelope'), shotimg('fold-3', 'The flap seals and the note is kept')) +
     '<h2>Timing</h2>' + spec([('First time', 'About 2.4 seconds.'), ('After that', 'About 1.2 seconds.'), ('Skip', 'Tap anywhere to jump to the sealed state. The note is saved the moment you tap Fold and keep.'), ('Reduced motion', 'No fold. The sealed envelope crossfades in over 200 ms.')]) +
-    rules3([('Saved first, shown second', 'The note is stored right away. The animation is only a confirmation.'), ('Say it plainly', 'After sealing: Your note is folded and stored in kept notes. Then Back to Home, or Open kept notes.'), ('Match the privacy line to the truth', 'The line beside the envelope is only accurate if notes are stored on the device. The prototype does not verify that.')]),
+    rules3([('Saved before it animates', 'The note is stored right away. The animation is only a confirmation.'), ('Say it plainly', 'After sealing: Your note is folded and stored in kept notes. Then Back to Home, or Open kept notes.'), ('Match the privacy line to the truth', 'The line beside the envelope is only accurate if notes are stored on the device. The prototype does not verify that.')]),
     prev=('p-settings', 'Settings and Kept notes'), nxt=('p-micro', 'Microinteractions')))
 
 MICRO_DEMO = ('<div class="stage" style="gap:20px;align-items:stretch">'

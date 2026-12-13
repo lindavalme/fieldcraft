@@ -2,6 +2,12 @@
 
 Last updated 2026-12-08 (build thread added the React sync note below).
 
+## Design-system site, publish pass (2026-12-12)
+- Screens retaken from the live app. "How it is built" now describes the one React build. Rehearse shows the direct start from Kitt's offer. Slogan-style headings rewritten in plain words. Small-phone overflow and two unlabeled demo buttons fixed.
+- Checked in headless Chromium only: no former-employer terms, broken links or images; all 61 pages fit at 320, 360, 390 and 430.
+- Open (nice to have): a few color swatch labels and demo tiles are under 4.5:1 contrast; heading order and landmark notes from axe.
+- Open (Valmé's call): the site is still behind Vercel sign-in. The repo is public.
+
 ## Cover (2026-12-11, Valmé)
 - The prototype opens behind a cover with one "Load prototype" button and defaults to the intro; the intro mounts on click. `?cover=0` skips both. Picking a scenario also removes the cover. Headless Chromium only.
 
