@@ -69,3 +69,7 @@ Last updated 2026-12-08 (build thread added the React sync note below).
 - React build: lint, tests and build run in CI (`.github/workflows/build.yml`); styles are in `react/src/styles`; `npm run build:web` is what Vercel runs.
 - The app link is public. Earlier lines here that say it needs sign-in are out of date.
 - 2026-12-09, layout: the `react/` folder was flattened into the repo root (standard layout: `src/`, `package.json`, `vite.config.ts` at the top). Vercel's app project must use the repo root as its Root Directory (was `react`). `react/README.md` is now `docs/REACT-PORT.md`.
+
+## 2026-12-13, design-system case study images
+- New set in `case-study-assets/ds/` (13 images in section order: 10 retaken screenshots of the design-system site at 1440 and 390, 3 diagrams). Headless Chromium only. Width checks at 320, 360, 390 and 430 passed first.
+- The design-system site's Rehearse button and the Voice and tone nav item used an icon name that does not exist ("chats"), so they showed no icon. Both now use "message"; `ds-fieldcraft/dist` rebuilt.

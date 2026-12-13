@@ -95,7 +95,7 @@ BUBBLES = ('<svg class="art" viewBox="0 0 130 228" preserveAspectRatio="xMaxYMid
            '<ellipse cx="73" cy="107" rx="22" ry="12" fill="#3A5F56" opacity=".55"/></svg>')
 def hero_rehearse():
     return ('<div class="fc-hero rehearse"><span class="ptag">%s Rehearse with Kitt</span><h4>Practice a hard conversation</h4><p>Then get feedback.</p>%s%s</div>'
-            % (ic('chats'), btn('Start', 'focal'), BUBBLES))
+            % (ic('message'), btn('Start', 'focal'), BUBBLES))
 def hero_next():
     return ('<div class="fc-hero next"><span class="over">Next up</span><h4 style="max-width:none">Set a boundary with a colleague</h4>'
             '<div class="meta">%s Step 4 of 7 · 12 min</div><div class="fc-prog"><i style="width:57%%"></i></div>%s</div>'
@@ -154,7 +154,7 @@ def nb(pid):
 
 # Button
 PAGES.append(comp_page('c-button', 'Button', 'Spruce is the default button. Amber is used once per screen, for the main action.',
-    '<div class="row" style="gap:16px">%s%s%s%s</div>' % (btn('Continue', 'primary'), btn('Save for later', 'secondary', icon='bookmark'), btn('Rehearse', 'primary', icon='chats'), btn('Not now', 'secondary')) +
+    '<div class="row" style="gap:16px">%s%s%s%s</div>' % (btn('Continue', 'primary'), btn('Save for later', 'secondary', icon='bookmark'), btn('Rehearse', 'primary', icon='message'), btn('Not now', 'secondary')) +
     '<div class="stage dark" style="padding:24px;border-radius:20px;flex:none"><div class="row" style="gap:16px">%s%s</div></div>' % (btn('Start', 'focal'), btn('Skip', 'inverse')),
     ('<div style="background:#fff;border-radius:24px;padding:20px;width:290px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--elev-2);color:#0E2229"><b style="font:600 17px var(--font-display)">Set a boundary</b>%s%s</div>' % (btn('Continue', 'primary', 'block'), btn('Not now', 'secondary', 'block')),
      'One primary per surface. Spruce on light surfaces, Amber with Spruce ink on dark ones.',
@@ -311,7 +311,7 @@ PAGES.append(comp_page('c-search', 'Search field', 'One rounded field that searc
 def seg(opts, on=0, cls=''):
     return '<div class="fc-seg %s">%s</div>' % (cls, ''.join('<button class="%s">%s</button>' % ('on' if i == on else '', o) for i, o in enumerate(opts)))
 def vtoggle(on=0):
-    return '<div class="fc-vt">%s</div>' % ''.join('<button class="%s" aria-label="%s">%s</button>' % ('on' if i == on else '', l, ic(ico)) for i, (ico, l) in enumerate([('chats', 'Talk'), ('read', 'Type')]))
+    return '<div class="fc-vt">%s</div>' % ''.join('<button class="%s" aria-label="%s">%s</button>' % ('on' if i == on else '', l, ic(ico)) for i, (ico, l) in enumerate([('message', 'Talk'), ('read', 'Type')]))
 PAGES.append(comp_page('c-segmented', 'Segmented control', 'Two to four short options, one always on. Used for Discover\'s views and for choosing how to answer.',
     '%s%s%s' % (cell(seg(['Browse', 'Saved']), 'Two options'), cell(seg(['Today', 'Week', 'Month'], 1), 'Three options'), cell(vtoggle(), 'Icon only')),
     (seg(['Browse', 'Saved', 'Recent']), 'Short labels that fit on one line, one selected.',
@@ -818,9 +818,9 @@ NAV = [
     ('Foundations', [('colour', 'Color', 'palette'), ('type', 'Type', 'read'), ('space', 'Space and radius', 'sliders'), ('elevation', 'Elevation', 'panel'), ('motion', 'Motion', 'play'), ('wash', 'Wash and grain', 'sprout'), ('paper', 'Paper and texture', 'sprout'), ('edges', 'Torn edges', 'sprout'), ('sprig', 'Sprigs', 'sprout'), ('kitt', 'Kitt', 'spark'), ('handwriting', 'Statement type', 'read')]),
     ('Components', [('components', 'All components', 'grid')]),
 
-    ('Patterns', [('p-pathway', 'Pathway', 'route'), ('p-sidesteps', 'Side steps', 'route'), ('p-rehearse', 'Rehearse', 'chats'), ('p-scout', 'Kitt chat', 'spark'), ('p-askkit', 'Ask Kitt strip and sheet', 'chats'), ('p-ai', 'AI on and off', 'compass'), ('p-onboarding', 'First run', 'home'), ('p-scene', 'Set the scene', 'sliders'), ('p-search', 'Search and filter', 'search'), ('p-hints', 'Hints and nudges', 'bulb'), ('p-progress', 'Progress and completion', 'trend'), ('p-privacy', 'Privacy and consent', 'lock'), ('p-empty', 'Empty and no results', 'grid'), ('p-states', 'Beyond the happy path', 'steps'), ('p-homestates', 'Home', 'home'), ('p-assess', 'Starting point check', 'sliders'), ('p-settings', 'Settings and Kept notes', 'list'), ('p-fold', 'Reflection and fold and keep', 'doc'), ('p-micro', 'Microinteractions', 'play')]),
+    ('Patterns', [('p-pathway', 'Pathway', 'route'), ('p-sidesteps', 'Side steps', 'route'), ('p-rehearse', 'Rehearse', 'message'), ('p-scout', 'Kitt chat', 'spark'), ('p-askkit', 'Ask Kitt strip and sheet', 'message'), ('p-ai', 'AI on and off', 'compass'), ('p-onboarding', 'First run', 'home'), ('p-scene', 'Set the scene', 'sliders'), ('p-search', 'Search and filter', 'search'), ('p-hints', 'Hints and nudges', 'bulb'), ('p-progress', 'Progress and completion', 'trend'), ('p-privacy', 'Privacy and consent', 'lock'), ('p-empty', 'Empty and no results', 'grid'), ('p-states', 'Beyond the happy path', 'steps'), ('p-homestates', 'Home', 'home'), ('p-assess', 'Starting point check', 'sliders'), ('p-settings', 'Settings and Kept notes', 'list'), ('p-fold', 'Reflection and fold and keep', 'doc'), ('p-micro', 'Microinteractions', 'play')]),
     ('Principles', [('principles', 'Five principles', 'bulb')]),
-    ('Voice and tone', [('v-voice', 'Voice', 'chats'), ('v-tone', 'Tone by moment', 'sliders'), ('v-writing', 'Writing in the UI', 'doc')]),
+    ('Voice and tone', [('v-voice', 'Voice', 'message'), ('v-tone', 'Tone by moment', 'sliders'), ('v-writing', 'Writing in the UI', 'doc')]),
 ]
 def navhtml():
     out = '<a href="#home" data-grp="Overview">%s Overview</a>' % ic('home')

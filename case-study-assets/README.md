@@ -29,3 +29,7 @@ Older folders: screens-2026-12-07/ and hero/ are earlier shots. Some still show 
 ## mockup-comps/ (2026-12-09)
 
 Images from the approved case-study mockup, named by section, with a README mapping each file to its slot. Retaken ones come from the build after PR 3 and PR 4 (no arrows, primary on the left in pairs). Headless Chromium only.
+
+## ds/ (2026-12-13)
+
+Images for the design-system case study, numbered in section order. Retaken from the current design-system site (ds-fieldcraft/dist, built from main) in headless Chromium only: 1440x900 desktop at 1x, 390x844 mobile at 2x. The 320, 360, 390 and 430 width check ran first with no horizontal overflow on nine pages. Diagrams (03, 09, 10) are 1600 wide at 2x, built from design/tokens.json, design/components.json and scripts/ds-baseline.json; diagrams-gen.py makes them and shoot.js takes the screenshots. The baseline counts in 10 are as of 2026-12-13.
