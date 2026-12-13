@@ -787,7 +787,18 @@ exec(open(os.path.join(HERE, 'paper_pages.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, 'current_pages.py'), encoding='utf-8').read())
 
 # ---------- home ----------
-home_phone = shotimg('home-checkin', 'Home, the day before a talk', 300)
+# a specimen board made from the system's own parts, so the cover shows the system and not one screen
+_sw = ['#0E2229', '#3A5F56', '#F59E0B', '#E6EFEA', '#FAF9F6', HUE['terracotta'], HUE['slate'], HUE['blush']]
+home_board = ('<div class="board" role="img" aria-label="Fieldcraft colors, type and components" inert>'
+    '<div class="bsw">%s</div>'
+    '<div class="btype"><div><b class="serif">Aa</b><span>Literata</span></div><div><b>Aa</b><span>Instrument<br>Sans</span></div>'
+    '<div class="bkitt"><img src="%s" alt=""><span>Kitt</span></div></div>'
+    '<div class="bmid">%s<div class="bctl">%s%s%s%s</div></div>%s%s</div>') % (
+    ''.join('<i style="background:%s"></i>' % c for c in _sw),
+    _b64(app('design/assets/kitt/kitt-avatar-96.webp'), 'image/webp'),
+    card('Course', 'Say no without losing the room', 'small'),
+    btn('Continue', 'primary', 'sm'), btn('Save for later', 'secondary', 'sm'), chip('Ready'), chip('Nervous'),
+    composer(send=False), tabs('home', True))
 def tile_art(bg, inner): return '<div class="art" style="background:%s">%s</div>' % (bg, inner)
 tiles = [
     ('colour', 'Foundations', 'Color, type, space, elevation, motion, the wash recipe, paper textures, torn edges, leaf art and statement type and Kitt.', tile_art('#0E2229', '<span style="width:40px;height:40px;border-radius:12px;background:#F59E0B"></span><span style="width:40px;height:40px;border-radius:12px;background:#3A5F56"></span><span style="width:40px;height:40px;border-radius:12px;background:#E6EFEA"></span><span style="width:40px;height:40px;border-radius:12px;background:#FAF9F6"></span>')),
@@ -797,7 +808,7 @@ tiles = [
 ]
 tilehtml = '<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Explore the system</h2>' + ''.join('<a class="tile" href="#%s">%s<h3>%s</h3><p>%s</p></a>' % (a, d, b, c) for a, b, c, d in tiles)
 PAGES.insert(0, '<section class="page" id="p-home"><div class="hero-home"><div><p class="eyebrow">Design system · v0.1</p><h1>Fieldcraft</h1><p class="lede">The foundations, components, patterns and voice of Fieldcraft, a mobile coaching app with an adaptive pathway and an AI companion called Kitt. Everything works with AI off. The app is built in React and TypeScript.</p>'
-             '<div class="stats" style="margin-top:32px"><div><b>23</b>Components</div><div><b>19</b>Patterns</div><div><b>5</b>Principles</div><div><b>0</b>Remote fonts</div></div></div>%s</div><div class="tiles">%s</div></section>' % (home_phone, tilehtml))
+             '<div class="stats" style="margin-top:32px"><div><b>23</b>Components</div><div><b>19</b>Patterns</div><div><b>5</b>Principles</div><div><b>0</b>Remote fonts</div></div></div>%s</div><div class="tiles">%s</div></section>' % (home_board, tilehtml))
 
 # ---------- shell ----------
 NAV = [
