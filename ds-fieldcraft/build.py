@@ -789,16 +789,24 @@ exec(open(os.path.join(HERE, 'current_pages.py'), encoding='utf-8').read())
 # ---------- home ----------
 # a specimen board made from the system's own parts, so the cover shows the system and not one screen
 _sw = ['#0E2229', '#3A5F56', '#F59E0B', '#E6EFEA', '#FAF9F6', HUE['terracotta'], HUE['slate'], HUE['blush']]
-home_board = ('<div class="board" role="img" aria-label="Fieldcraft colors, type and components" inert>'
-    '<div class="bsw">%s</div>'
-    '<div class="btype"><div><b class="serif">Aa</b><span>Literata</span></div><div><b>Aa</b><span>Instrument<br>Sans</span></div>'
-    '<div class="bkitt"><img src="%s" alt=""><span>Kitt</span></div></div>'
-    '<div class="bmid">%s<div class="bctl">%s%s%s%s</div></div>%s%s</div>') % (
-    ''.join('<i style="background:%s"></i>' % c for c in _sw),
+_sw = [('#0E2229', 'Spruce', 'Ink, hero'), ('#FAF9F6', 'Alabaster', 'Page'), ('#F59E0B', 'Amber', 'Focal, 5% max'), ('#3A5F56', 'Eucalyptus', 'Links, tags'), ('#E6EFEA', 'Sage Mist', 'Tag ground'),
+       (HUE['terracotta'], 'Terracotta', 'Wash'), (HUE['slate'], 'Slate', 'Wash'), (HUE['blush'], 'Blush', 'Wash')]
+def _spec_outline(w, h, r, label, dims):
+    return ('<svg class="bo" viewBox="0 0 %d %d" aria-hidden="true"><rect x="1" y="1" width="%d" height="%d" rx="%d"/>%s</svg><span class="bol">%s</span>' % (w + 2, h + 2, w, h, r, dims, label))
+home_board = ('<div class="board" role="img" aria-label="Fieldcraft specimen board: colors, type, Kitt and component outlines" inert>'
+    '<p class="bh">Color</p><div class="bsw">%s</div>'
+    '<p class="bh">Type</p><div class="btype">'
+    '<div><b class="serif">Aa</b><span>Literata<br>Display 500, 36/40</span></div>'
+    '<div><b>Aa</b><span>Instrument Sans<br>Body 400, 16/24</span></div>'
+    '<div><img src="%s" alt=""><span>Kitt<br>Avatar, 24 min</span></div></div>'
+    '<p class="bh">Components</p><div class="bcomp">'
+    '<figure>%s</figure><figure>%s</figure><figure>%s</figure></div>'
+    '<p class="bf">Tokens from design/tokens.json. Sizes in px.</p></div>') % (
+    ''.join('<div><i style="background:%s"></i><b>%s</b><span>%s</span><span>%s</span></div>' % (c, n, c, u) for c, n, u in _sw),
     _b64(app('design/assets/kitt/kitt-avatar-96.webp'), 'image/webp'),
-    card('Course', 'Say no without losing the room', 'small'),
-    btn('Continue', 'primary', 'sm'), btn('Save for later', 'secondary', 'sm'), chip('Ready'), chip('Nervous'),
-    composer(send=False), tabs('home', True))
+    _spec_outline(120, 48, 24, 'Button<br>48 high, pill', ''),
+    _spec_outline(120, 72, 24, 'Card<br>24 radius, 16 cover', '<rect x="9" y="9" width="104" height="30" rx="16"/>'),
+    _spec_outline(120, 44, 22, 'Tab bar<br>4 tabs, 44 tap', '<path d="M31 1v44M61 1v44M91 1v44"/>'))
 def tile_art(bg, inner): return '<div class="art" style="background:%s">%s</div>' % (bg, inner)
 tiles = [
     ('colour', 'Foundations', 'Color, type, space, elevation, motion, the wash recipe, paper textures, torn edges, leaf art and statement type and Kitt.', tile_art('#0E2229', '<span style="width:40px;height:40px;border-radius:12px;background:#F59E0B"></span><span style="width:40px;height:40px;border-radius:12px;background:#3A5F56"></span><span style="width:40px;height:40px;border-radius:12px;background:#E6EFEA"></span><span style="width:40px;height:40px;border-radius:12px;background:#FAF9F6"></span>')),
