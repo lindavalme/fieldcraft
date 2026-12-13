@@ -16,6 +16,8 @@ Most workplace learning apps are a shelf of courses. You open one, you're not su
 
 The app has an adaptive pathway, a Home screen that shows one next step, and a companion called Kitt for talking things through. One principle ran through every decision: Kitt is one way into the app, not the whole app. Turn the AI off and every screen still works.
 
+I also set the design system up so an AI agent can build with it: tokens and component specs as data, the rules in plain text, and one command, `npm run ds:check`, that fails when a change breaks them. That work is in [case study 2](02-fieldcraft-design-system.md).
+
 ![Home on a first visit](../images/stage8-2026-12-07b/home-first.png)
 *Home on a first visit: the first step and one Start button sit in the green zone, and one quieter row waits below the torn edge. With AI off, only Kitt's part of the screen changes.*
 
