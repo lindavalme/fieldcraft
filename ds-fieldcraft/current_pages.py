@@ -2,6 +2,8 @@
 # Screenshots in shots/ come from the React build (dist) at 390 x 844, headless Chromium.
 PAPER_CSS += """
 .vis td:nth-child(2){white-space:nowrap}
+.faces figure{max-width:100%%;min-width:0}.faces img{max-width:100%%;object-fit:contain}
+@media (max-width:370px){.mdemo{flex-basis:200px;padding:20px 14px}}
 .orb{background:url(%s) center/cover no-repeat}
 .faces{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;background:#0F2129;border-radius:var(--r-xl);padding:28px}
 .faces figure{margin:0;text-align:center;color:#FAF9F6;font:400 13px/20px var(--font-sans)}.faces img{display:block;margin:0 auto 8px;height:96px;width:auto}.faces .full img{height:180px}
@@ -17,12 +19,13 @@ def now(pid, title, lede, body, prev, nxt, eyebrow='Pattern'):
     PAGES.append(page(pid, eyebrow, title, lede, body, prev=prev, nxt=nxt))
 
 # ---------- start ----------
-now('builds', 'The two builds', 'The React and TypeScript build is the main one. The plain HTML, CSS and JavaScript build is the earlier version it was ported from.',
-    ktable(['Build', 'What it is', 'Where'], [
-        ('React and TypeScript (main)', 'Typed content and state, shared components, the scenario panel and the employer-assigned pathway states.', 'react/'),
-        ('Plain build (earlier)', 'One HTML file made by a small Python script. The React build reuses its styles, and the two share class names.', 'src/')]) +
-    grid3('How it was checked', [('Side by side', 'At 390 wide the two builds matched to within about 1% of pixels on the screens compared, at the time of the port.'), ('On a phone', 'The Ask Kitt sheet drag, keyboard and safe areas were tried on a real phone.'), ('Everything else', 'Checked in headless Chromium only.')]) +
-    '<h2>In the plain build only</h2>' + ktable(['Item', 'Note'], [('Retake the check from Settings', 'Not ported to React.'), ('Side step swaps into Next up on Home', 'Not ported to React.')]),
+now('builds', 'How it is built', 'The app is React 18 and TypeScript, built with Vite. This site is made from the same tokens, icons, fonts and art.',
+    ktable(['Part', 'What it holds', 'Where'], [
+        ('App', 'Screens, components, one typed store and all copy as data.', 'src/'),
+        ('Design sources', 'Color and type tokens, the icon set, fonts, Kitt art, paper textures and leaf drawings. The app and this site share them.', 'design/'),
+        ('This site', 'Built by a small Python script into one HTML file.', 'ds-fieldcraft/')]) +
+    grid3('How it is checked', [('On every change', 'Lint, tests for the score and pathway rules, a type check and an accessibility scan of the four tabs.'), ('Screens', 'Checked in headless Chromium.'), ('On a phone', 'The Ask Kitt sheet drag, keyboard and safe areas were tried on a real phone. Later changes have not been.')]) +
+    '<p class="note" style="margin-top:28px">An earlier plain HTML, CSS and JavaScript version came first. The React app was ported from it and it has since been removed.</p>',
     ('use', 'Using the system'), ('colour', 'Color'), eyebrow='Start')
 
 # ---------- foundations ----------
@@ -59,8 +62,8 @@ now('p-sidesteps', 'Side steps', 'A side step is a short practice for something 
     ('p-pathway', 'Pathway'), ('p-rehearse', 'Rehearse'))
 
 now('p-rehearse', 'Rehearse', 'Practice a hard conversation with Kitt playing the other person, then see what worked and what to try.',
-    shots(shotimg('rehearse-card', '1 The offer in chat'), shotimg('rehearse-setup', '2 Set the scene, filled in and editable'), shotimg('rehearse-chat', '3 Practice'), shotimg('debrief', '4 Debrief')) +
-    '<h2>The offer card</h2>' + spec([('Primary', 'Start practice, filled Spruce.'), ('Secondary', 'Save for later, tonal: a Sage Mist fill with a thin border. It becomes a side step.'), ('Decline', 'A close button in the corner, 44px, labeled No thanks.'), ('Narrow screens', 'The two buttons stack under about 360 wide.')]) +
+    shots(shotimg('rehearse-card', '1 The offer in chat'), shotimg('rehearse-chat', '2 Practice opens with the scene line'), shotimg('debrief', '3 Debrief'), shotimg('rehearse-setup', 'Change, or a cold start, opens Set the scene')) +
+    '<h2>Starting</h2>' + spec([('From a Kitt offer', 'Opens straight into practice with one scene line, Your first feedback talk with Dana, a former peer, and a Change link.'), ('From Pathway, Discover or Home', 'Opens Set the scene first.')]) + '<h2>The offer card</h2>' + spec([('Primary', 'Start practice, filled Spruce.'), ('Secondary', 'Save for later, tonal: a Sage Mist fill with a thin border. It becomes a side step.'), ('Decline', 'A close button in the corner, 44px, labeled No thanks.'), ('Narrow screens', 'The two buttons stack under about 360 wide.')]) +
     '<p class="note">An earlier version had one outline button and two links, which gave no clear first choice.</p>' +
     uses(('c-composer', 'Composer'), ('c-button', 'Button'), ('p-scene', 'Set the scene'), ('p-sidesteps', 'Side steps')),
     ('p-sidesteps', 'Side steps'), ('p-scout', 'Kitt chat'))

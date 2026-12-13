@@ -103,7 +103,7 @@ def hero_next():
 
 def composer(text=None, long=False, focus=False, send=True):
     ta = '<div class="ta ph">Message Kitt</div>' if not text else '<div class="ta">%s<span class="caret"></span></div>' % text
-    return ('<div class="fc-comp%s">%s<button class="ib" aria-label="Dictate">%s</button><span class="send%s" aria-label="Send">%s</span></div>'
+    return ('<div class="fc-comp%s">%s<button class="ib" aria-label="Dictate">%s</button><span class="send%s" role="img" aria-label="Send">%s</span></div>'
             % (' is-focus' if focus else '', ta, ic('mic'), '' if send else ' off', ic('up')))
 
 TABS5 = [('home', 'Home'), ('route', 'Pathway'), ('trend', 'Insights'), ('compass', 'Discover')]   # four tabs, with AI on or off. Kitt is not a tab.
@@ -368,7 +368,7 @@ PAGES.append(comp_page('c-dots', 'Carousel rail', 'A row of cards with the next 
     prev=P('c-dots')[0], nxt=P('c-dots')[1]))
 
 def who(t): return '<span class="who">%s</span>' % t
-PAGES.append(comp_page('c-bubbles', 'Chat bubbles', 'Three speakers, three styles. Kitt is plain serif text, the user is a raised bubble, and a rehearsal character is a labelled bubble.',
+PAGES.append(comp_page('c-bubbles', 'Chat bubbles', 'Three speakers, three styles. Kitt is plain serif text, the user is a raised bubble, and a rehearsal character is a labeled bubble.',
     '<div style="width:358px;display:flex;flex-direction:column;gap:14px"><div class="sayrow"><span class="orb"></span><p class="scout-say">What would help most today?</p></div><div class="msg me">I need to tell my manager I am at capacity.</div><div class="msg sc">%s Of course. What is on your mind?</div></div>' % who('Alex, your manager'),
     ('<div style="width:300px;display:flex;flex-direction:column;gap:12px"><div class="sayrow"><span class="orb"></span><p class="scout-say" style="font-size:17px;line-height:26px">Let us start with what you need.</p></div><div class="msg me">I need fewer projects.</div></div>',
      'Kitt\'s text is never put in a bubble. Only the person and a character get bubbles.',
@@ -467,8 +467,8 @@ cidx = ''
 prevs = {'c-button': btn('Continue', 'primary'), 'c-chip': '<div class="row">%s%s</div>' % (chip('All', True), chip('Courses')), 'c-card': card('Short Read', 'Why the quiet ones know most', 'small', 'b'),
          'c-hero': hero_next(), 'c-composer': composer('How do I say no?'), 'c-nav': tabs('home', True), 'c-topbar': topbar(), 'c-metric': metric(), 'c-step': step('now', 'Practice', 'Set a boundary', '12 min')}
 descs = {'c-button': 'Spruce by default, Amber for the main action', 'c-chip': 'Choose, or label', 'c-card': 'Color wash shows the type', 'c-hero': 'The one dark card', 'c-composer': 'One pill, chat and Rehearse',
-         'c-nav': 'Four tabs, with AI on or off', 'c-topbar': 'The same on every tab', 'c-metric': 'Numbers, not alarms', 'c-step': 'Done, current, ahead'}
-prevs.update({'c-search': search_f(), 'c-segmented': seg(['Browse', 'Saved']), 'c-row': '<div style="width:340px">'+row('Course', 'Say no without losing the room', '18 min')+'</div>', 'c-sheet': '<div class="fc-sheet" style="position:static;width:300px;transform:none">'+'<span class="grab"></span><h4>Set the scene</h4></div>', 'c-dots': '<div style="zoom:1.8">'+dots()+'</div>', 'c-bubbles': '<div style="width:260px;display:flex;flex-direction:column;align-items:flex-end"><div class="msg me">I am at capacity.</div></div>', 'c-hint': '<div class="fc-nudge" style="width:300px"><span class="orb big"></span><div><p>Warm up for your meeting?</p></div></div>', 'c-persona': persona('Anchor', 'Holds steady', 'pt-anchor', True), 'c-progress': '<div style="width:240px"><div class="fc-track"><i style="width:57%"></i></div></div>', 'c-player': '<div class="fc-aud" style="width:300px"><button class="pl">'+ic('playfill')+'</button><div style="flex:1"><div class="fc-track"><i style="width:35%"></i></div></div></div>', 'c-toast': '<div class="fc-toast">Saved to your library</div>', 'c-banner': '<div style="width:300px">'+banner('warn','alert','Couldn’t load this.')+'</div>', 'c-loading': '<div class="fc-typing" style="zoom:1.6"><i></i><i></i><i></i></div>', 'c-empty': '<div class="fc-empty">Nothing saved yet.</div>'})
+         'c-nav': 'Four tabs, with AI on or off', 'c-topbar': 'The same on every tab', 'c-metric': 'One number and its label', 'c-step': 'Done, current, ahead'}
+prevs.update({'c-search': search_f(), 'c-segmented': seg(['Browse', 'Saved']), 'c-row': '<div style="width:340px">'+row('Course', 'Say no without losing the room', '18 min')+'</div>', 'c-sheet': '<div class="fc-sheet" style="position:static;width:300px;transform:none">'+'<span class="grab"></span><h4>Set the scene</h4></div>', 'c-dots': '<div style="zoom:1.8">'+dots()+'</div>', 'c-bubbles': '<div style="width:260px;display:flex;flex-direction:column;align-items:flex-end"><div class="msg me">I am at capacity.</div></div>', 'c-hint': '<div class="fc-nudge" style="width:300px"><span class="orb big"></span><div><p>Warm up for your meeting?</p></div></div>', 'c-persona': persona('Anchor', 'Holds steady', 'pt-anchor', True), 'c-progress': '<div style="width:240px"><div class="fc-track"><i style="width:57%"></i></div></div>', 'c-player': '<div class="fc-aud" style="width:300px"><button class="pl" aria-label="Play">'+ic('playfill')+'</button><div style="flex:1"><div class="fc-track"><i style="width:35%"></i></div></div></div>', 'c-toast': '<div class="fc-toast">Saved to your library</div>', 'c-banner': '<div style="width:300px">'+banner('warn','alert','Couldn’t load this.')+'</div>', 'c-loading': '<div class="fc-typing" style="zoom:1.6"><i></i><i></i><i></i></div>', 'c-empty': '<div class="fc-empty">Nothing saved yet.</div>'})
 descs.update({'c-search': 'One pill, with a filter beside it', 'c-segmented': 'Two to four short options', 'c-row': 'Compact content in a list', 'c-sheet': 'Choose without leaving the screen', 'c-dots': 'Swipe, with position dots', 'c-bubbles': 'Kitt, user, character', 'c-hint': 'A short nudge from Kitt', 'c-persona': 'Named working styles', 'c-progress': 'Bar, ring, reading line', 'c-player': 'Audio bar and video poster', 'c-toast': 'One line, leaves by itself', 'c-banner': 'Offline and failed loads', 'c-loading': 'Placeholder rows and typing dots', 'c-empty': 'One line, one next step'})
 for gname, items in COMP_GROUPS:
     cidx += '<h2 style="grid-column:1/-1;margin:24px 0 0">%s</h2>' % gname
@@ -499,7 +499,7 @@ sc1 = ('<div class="fc-sheetwrap" style="width:100%%;height:575px"><div class="b
     opt('Give tough feedback', True) + opt('Ask for a raise') + opt('Say no'), opt('Open') + opt('Guarded', True) + opt('Defensive'), btn('Start', 'primary', 'block'))
 sc2 = ('<div class="row" style="justify-content:space-between;width:100%%"><span class="eb" style="margin:0">Give tough feedback</span>%s</div><div class="msg sc" style="max-width:100%%">%s I’ll stay quiet unless you tap Get a hint. Start whenever you’re ready.</div><div style="flex:1"></div><div class="row" style="width:100%%">%s</div>%s') % (
     btn('Finish', 'secondary', 'sm'), who('A direct report'), chip('Get a hint', icon='bulb'), composer().replace('width:358px', ''))
-PAGES.append(pat('p-scene', 'Set the scene', 'Rehearse starts in a sheet, not a form. Three choices, one button, then the conversation.',
+PAGES.append(pat('p-scene', 'Set the scene', 'Started from Pathway, Discover or Home, Rehearse opens a sheet, not a form. Three choices, one button, then the conversation.',
     [('1 Choose the situation', phone(sc1, '', cls='')), ('2 Start rehearsing', phone(sc2, ''))],
     [('Few choices, plain words', 'Situation, who it is with and how they react. Each fits on one line and the selected one is Sage Mist.'), ('The button is the only fill', 'Start is Spruce. Selected options are tinted, never filled.'), ('Say what happens next', 'The sheet\'s line tells people: practice, then get feedback.')],
     [('c-sheet', 'Bottom sheet'), ('c-chip', 'Chip and tag'), ('c-hero', 'Hero card'), ('c-composer', 'Composer')], ('p-onboarding', 'First run'), ('p-search', 'Search and filter')))
@@ -510,7 +510,7 @@ sr1 = ('<span class="eb">Discover</span><h5>What do you want to work on?</h5>%s<
 sr2 = ('<span class="eb">Discover</span><h5>What do you want to work on?</h5>%s<div class="fc-empty" style="width:100%%;padding:48px 0"><span class="ei"><i data-ic="search"></i></span><b>Nothing close to feedbak yet.</b><span>Try a different word, or <a href="#p-search">browse Discover</a>.</span></div>') % search_f('feedbak', True).replace('width:358px', 'width:100%')
 PAGES.append(pat('p-search', 'Search and filter', 'Search swaps the page for results as you type. Filters live in a sheet and a miss tells you what to try.',
     [('1 Results as you type', phone(sr1.replace('class="fc-row"', 'class="fc-row" style="width:100%"'), tabs('compass', True))), ('2 When nothing matches', phone(sr2, tabs('compass', True)))],
-    [('Results replace the page', 'Clear the field and the page returns where it was. No separate results screen.'), ('Filters in a sheet', 'The filter button opens "Narrow what you see in Browse and Saved". Active filters show as a count.'), ('A miss gives a way out', 'Name the query, suggest a different word, and link back to Browse.')],
+    [('Results replace the page', 'Clear the field and the page returns where it was. No separate results screen.'), ('Filters in a sheet', 'The filter button opens "Narrow what you see in Browse and Saved". Active filters show as a count.'), ('No results still helps', 'Name the query, suggest a different word, and link back to Browse.')],
     [('c-search', 'Search field'), ('c-chip', 'Chip and tag'), ('c-row', 'List row'), ('c-sheet', 'Bottom sheet')], ('p-scene', 'Set the scene'), ('p-hints', 'Hints and nudges')))
 
 # Hints and nudges
@@ -540,7 +540,7 @@ em2 = ('<span class="eb">Discover</span><h5>Saved</h5>%s<div class="row" style="
     seg(['Browse', 'Saved'], 1), chip('Courses', True) + chip('Under 5 min', True), btn('Clear filters', 'secondary'))
 PAGES.append(pat('p-empty', 'Empty and no results', 'Two different situations with one rule: say what is true, then say what to do.',
     [('1 Nothing here yet', phone(em1, tabs('compass', True))), ('2 Filters match nothing', phone(em2, tabs('compass', True)))],
-    [('Empty is not an error', '"Nothing saved yet" names the state and the next move in two short lines.'), ('Name the cause of a miss', 'When filters or a query are the reason, say so and offer to clear them in one tap.'), ('One icon, no apology', 'A single Lucide icon on a Sage Mist tile marks the state. No illustration and no "oops"; the layout stays put.')],
+    [('Empty is not an error', '"Nothing saved yet" names the state and the next move in two short lines.'), ('Name the cause of a miss', 'When filters or a query are the reason, say so and offer to clear them in one tap.'), ('One icon and a plain line', 'A single Lucide icon on a Sage Mist tile marks the state. No illustration and no "oops"; the layout stays put.')],
     [('c-empty', 'Empty state'), ('c-segmented', 'Segmented control'), ('c-chip', 'Chip and tag'), ('c-loading', 'Loading')], ('p-privacy', 'Privacy and consent'), ('principles', 'Principles')))
 
 # ---------- voice and tone ----------
@@ -641,11 +641,11 @@ prin_pv = [
     '<div class="fc-step" style="width:300px"><span class="fc-node done">%s</span><div class="fc-scard"><h4 class="tt" style="font-size:15px">Hold the line kindly while still being clear about what you need</h4></div></div>' % ic('check'),
 ]
 prin_txt = [
-    ('One door, never the only one', 'Kitt is an entry point into the same content. Every flow works with AI off, and turning it off removes the Ask Kitt strip and Kitt\'s sheet, not a feature.'),
-    ('One loud thing per screen', 'One inverse card, one Amber button. Amber stays under 5% of any viewport, so the next step is never in doubt.'),
-    ('Wash, do not decorate', 'Cards say what they are with a soft wash by format. No lines, no scenes, nothing that has to be explained.'),
-    ('Progress is calm', 'Eucalyptus signals steady progress. Metrics are information, not alarms, and a dip is shown in words as well as color.'),
-    ('Built for the worst case first', 'Very long names, low light, one-handed use. Text is 16 at the least, targets are 44, and every pair is contrast-checked before it ships.'),
+    ('Kitt is optional', 'Kitt is an entry point into the same content. Every flow works with AI off, and turning it off removes the Ask Kitt strip and Kitt\'s sheet, not a feature.'),
+    ('One main action per screen', 'One inverse card, one Amber button. Amber stays under 5% of any viewport, so the next step is never in doubt.'),
+    ('Washes show the content type', 'Cards say what they are with a soft wash by format. No lines, no scenes, nothing that has to be explained.'),
+    ('Show progress plainly', 'Eucalyptus signals steady progress. Metrics are information, not alarms, and a dip is shown in words as well as color.'),
+    ('Test the hardest cases first', 'Very long names, low light, one-handed use. Text is 16 at the least, targets are 44, and every pair is contrast-checked before it ships.'),
 ]
 PAGES.append(page('principles', 'Principles', 'Five principles', 'Short rules for design decisions. Each one shows up in the components.',
     '<div class="prin" style="margin-top:40px">%s</div>' % ''.join('<div class="pr"><div class="pv">%s</div><div class="tx"><small>%d</small><h3>%s</h3><p>%s</p></div></div>' % (prin_pv[i], i + 1, prin_txt[i][0], prin_txt[i][1]) for i in range(5)),
@@ -673,7 +673,7 @@ _steps = [('Check what exists', 'Look through the components and patterns first.
 _steps_html = ''.join('<li><b>%d</b><div><h3>%s</h3><p>%s</p></div></li>' % (i + 1, a, b) for i, (a, b) in enumerate(_steps))
 PAGES.append(page('use', 'Start', 'Using the system', 'How to pick the right piece, which rules never bend, and what to do before adding something new.',
     '<h2>Find the right piece <small>What you need and what to use</small></h2><table class="pairs"><thead><tr><th>I need to</th><th>Use</th></tr></thead><tbody>%s</tbody></table>'
-    '<h2>Rules that never bend</h2><div class="grid g3">%s</div>'
+    '<h2>Rules that always apply</h2><div class="grid g3">%s</div>'
     '<h2>Before you add something new</h2><ol class="usesteps">%s</ol>' % (_find_html, _rules_html, _steps_html),
     nxt=('colour', 'Color')))
 
@@ -773,12 +773,12 @@ PAGES.append(page('wash', 'Foundations', 'Wash and grain', 'How a card header is
         ('<svg viewBox="0 0 200 140" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><defs><linearGradient id="r2" x1="0" y1=".15" x2="1" y2=".7"><stop offset="0" stop-color="#C47A5A"/><stop offset=".42" stop-color="#C47A5A" stop-opacity=".68"/><stop offset=".74" stop-color="#C47A5A" stop-opacity=".28"/><stop offset="1" stop-color="#C47A5A" stop-opacity="0"/></linearGradient></defs><rect width="200" height="140" fill="url(#r2)"/></svg>', 'Bleed one hue', 'Full hue at the edge, 68% at 42% across, 28% at 74%, gone at the far side.'),
         (wash('terracotta', 'a', 200, 140, False), 'Warp the edge', 'A smooth low-frequency noise bends the pigment and varies density by about 4%.'),
         (wash('terracotta', 'a', 200, 140, True), 'Add grain', 'Fine speckle plus a faint linen thread, about 1 to 2% ink. It must read as paper, not noise.')]) +
-    '<h2>Same recipe, three hues</h2><div class="washrow">%s</div>' % ''.join('<div class="wcard"><div style="height:150px;position:relative">%s</div><div class="info"><b style="color:var(--ink);font:600 15px var(--font-sans)">%s</b><span>%s</span></div></div>' % (wash(k, f, 340, 150), n, u) for k, f, n, u in [
+    '<h2>Three washes</h2><div class="washrow">%s</div>' % ''.join('<div class="wcard"><div style="height:150px;position:relative">%s</div><div class="info"><b style="color:var(--ink);font:600 15px var(--font-sans)">%s</b><span>%s</span></div></div>' % (wash(k, f, 340, 150), n, u) for k, f, n, u in [
         ('terracotta', 'a', 'Terracotta', 'Courses and skills'), ('slate', 'b', 'Slate', 'Reads and breathing'), ('blush', 'a', 'Blush', 'Meditation and activities')]) +
     '<h2>Guardrails</h2><div class="grid g3">%s</div>' % ''.join('<div><h3>%s</h3><p class="note">%s</p></div>' % x for x in [
-        ('No lines, ever', 'Wavy lines read as wood grain or contours, straight ones as scratches. Fold creases were tried and removed.'),
+        ('No lines', 'Wavy lines read as wood grain or contours, straight ones as scratches. Fold creases were tried and removed.'),
         ('Never text on the raw hue', 'Ink on the raw hues is only 4.9 to 7.8:1. Text sits on the pale part or the 30% start tone.'),
-        ('A wash is never an action', 'Buttons stay Spruce or Amber. Thumbnails under 48px use the wash without grain.')]) +
+        ('Washes are not buttons', 'Buttons stay Spruce or Amber. Thumbnails under 48px use the wash without grain.')]) +
     '<h2>Dark <small>Open item</small></h2><p class="note">Washes are not specified for dark mode yet. Until they are, wash cards keep their paper surface in dark.</p>',
     prev=('motion', 'Motion'), nxt=('paper', 'Paper and texture')))
 
@@ -796,7 +796,7 @@ tiles = [
     ('principles', 'Principles', 'Five short rules for design decisions.', tile_art('linear-gradient(160deg,#EAD3C7,#FAF9F6 75%)', '<span style="font:500 40px var(--font-display);color:#0E2229;line-height:1">5</span>')),
 ]
 tilehtml = '<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Explore the system</h2>' + ''.join('<a class="tile" href="#%s">%s<h3>%s</h3><p>%s</p></a>' % (a, d, b, c) for a, b, c, d in tiles)
-PAGES.insert(0, '<section class="page" id="p-home"><div class="hero-home"><div><p class="eyebrow">Design system · v0.1</p><h1>Fieldcraft</h1><p class="lede">The foundations, components, patterns and voice of Fieldcraft, a mobile coaching app with an adaptive pathway and an AI companion called Kitt. Everything works with AI off. The app is built in React and TypeScript; an earlier plain build is kept alongside it.</p>'
+PAGES.insert(0, '<section class="page" id="p-home"><div class="hero-home"><div><p class="eyebrow">Design system · v0.1</p><h1>Fieldcraft</h1><p class="lede">The foundations, components, patterns and voice of Fieldcraft, a mobile coaching app with an adaptive pathway and an AI companion called Kitt. Everything works with AI off. The app is built in React and TypeScript.</p>'
              '<div class="stats" style="margin-top:32px"><div><b>23</b>Components</div><div><b>19</b>Patterns</div><div><b>5</b>Principles</div><div><b>0</b>Remote fonts</div></div></div>%s</div><div class="tiles">%s</div></section>' % (home_phone, tilehtml))
 
 # ---------- shell ----------
@@ -811,7 +811,7 @@ NAV = [
 def navhtml():
     out = '<a href="#home" data-grp="Overview">%s Overview</a>' % ic('home')
     out += '<a href="#use" data-grp="Start">%s Using the system</a>' % ic('bulb')
-    out += '<a href="#builds" data-grp="Start">%s The two builds</a>' % ic('panel')
+    out += '<a href="#builds" data-grp="Start">%s How it is built</a>' % ic('panel')
     out = '<div><h6>Start</h6>' + out + '</div>'
     for grp, items in NAV:
         out += '<div><h6>%s</h6>' % grp
