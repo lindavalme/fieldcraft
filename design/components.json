@@ -1,0 +1,149 @@
+{
+  "$comment": "Machine-readable specs for src/components. scripts/ds.mjs check verifies that each file, exported function, prop and token named here exists. Rules in prose are in docs/DESIGN-RULES.md.",
+  "version": "1",
+  "components": {
+    "Button": {
+      "file": "src/components/Button.tsx",
+      "purpose": "Every action that is not a text link or an icon button.",
+      "props": {
+        "variant": { "type": "'primary' | 'focal' | 'tonal' | 'secondary'", "default": "primary", "values": { "primary": "Spruce fill, Alabaster text. The one primary action on a light screen.", "focal": "Amber fill, Spruce text. The one primary action on a Spruce zone.", "tonal": "Quiet filled secondary, for example Finish on Rehearse.", "secondary": "Outline. Pairs with a primary." } },
+        "block": { "type": "boolean", "default": false, "note": "Full width. Use for stacked buttons." },
+        "density": { "type": "'compact'", "default": "regular", "note": "40px tall instead of 48px. Never below the 44px hit target on its own; add padding or use on a row that is 44px." }
+      },
+      "states": ["rest", "hover", "pressed (scale .98 with ripple, off under reduced motion)", "focus-visible", "disabled"],
+      "tokens": ["--action-primary-bg", "--action-primary-text", "--action-focal-bg", "--action-focal-text", "--action-danger-bg", "--action-danger-text", "--action-disabled-bg", "--action-disabled-text", "--focus-ring", "--press-scale", "--control-h", "--radius-pill"],
+      "use": ["One primary or focal button per surface.", "Stack by default, primary on top, full width."],
+      "avoid": ["Arrows or icons after a primary label.", "Amber as the default primary on a light screen.", "A text link beside a button, except Save to Kept notes with Skip.", "Two short labels side by side outside the allowed pairs (Rehearse offer card, Delete for good and Cancel)."]
+    },
+    "Pill": {
+      "file": "src/components/Pill.tsx",
+      "purpose": "Contrasting reply choices in a Kitt check-in.",
+      "props": { "solid": { "type": "boolean", "default": false, "note": "Filled version for the preferred reply." } },
+      "states": ["rest", "hover", "pressed", "focus-visible"],
+      "tokens": ["--surface-glass", "--selected-bg", "--selected-text", "--border-default", "--radius-pill"],
+      "use": ["Short replies of one to four words, two or three at a time."],
+      "avoid": ["Using a pill for a navigation or primary action."]
+    },
+    "Toggle": {
+      "file": "src/components/Toggle.tsx",
+      "purpose": "Two-way view switch, such as Radar and Bars.",
+      "props": { "label": { "type": "string", "required": true, "note": "Accessible group name." }, "value": { "type": "T extends string", "required": true }, "options": { "type": "{ value, label, icon }[]", "required": true, "note": "Exactly two. Icon is a Lucide name from src/icons.ts." }, "onChange": { "type": "(v: T) => void", "required": true } },
+      "states": ["unselected", "selected (aria-pressed, Spruce fill)", "focus-visible"],
+      "tokens": ["--selected-bg", "--selected-text", "--surface-wash", "--radius-pill"],
+      "avoid": ["Three or more options. Use tabs or a list."]
+    },
+    "Icon": {
+      "file": "src/components/Icon.tsx",
+      "purpose": "Lucide icons only. Stroke 1.8, round caps, decorative (aria-hidden).",
+      "props": { "name": { "type": "string", "required": true, "note": "Key of ICONS_LUCIDE in src/icons.ts. Add new icons there from Lucide, never inline SVG." }, "className": { "type": "string" } },
+      "tokens": [],
+      "avoid": ["Icon-only controls without an aria-label on the button."]
+    },
+    "Sheet": {
+      "file": "src/components/Sheet.tsx",
+      "purpose": "Bottom sheet over the shared scrim. Escape, the grab bar and the scrim close it.",
+      "props": { "name": { "type": "SheetName", "required": true, "note": "Add the name to SheetName in src/store.tsx." }, "label": { "type": "string", "required": true, "note": "Accessible name." }, "paper": { "type": "boolean", "default": false, "note": "Folded-paper surface for reflection." }, "className": { "type": "string" } },
+      "states": ["closed", "open"],
+      "tokens": ["--surface-raised", "--background-scrim", "--radius-xl", "--elev-3", "--z-dialog"],
+      "use": ["The single privacy sheet 'Private to you' is the only privacy surface."],
+      "avoid": ["A second privacy sheet.", "Nesting a sheet in a sheet."]
+    },
+    "Composer": {
+      "file": "src/components/Composer.tsx",
+      "purpose": "The one text composer. Pill at rest, grows into a soft rectangle while typing.",
+      "props": { "placeholder": { "type": "string", "required": true }, "label": { "type": "string", "required": true, "note": "Accessible name." }, "onSend": { "type": "(text) => void", "required": true }, "onOpen": { "type": "() => void", "note": "Called on focus. Home uses it to open the Ask Kitt sheet." } },
+      "tokens": ["--surface-glass", "--border-field", "--radius-pill", "--control-h"],
+      "avoid": ["A second composer style.", "Typing animation for the check-in question."]
+    },
+    "PrivLine": {
+      "file": "src/components/PrivLine.tsx",
+      "purpose": "'Private to you. What does this mean?' under a main button. Opens the one privacy sheet.",
+      "props": { "onOpen": { "type": "() => void", "required": true }, "spruce": { "type": "boolean", "default": false, "note": "Use on a Spruce zone." } },
+      "tokens": ["--text-muted", "--text-link", "--text-inverse-muted"],
+      "avoid": ["Wording changes. Do not claim more than storage really does."]
+    },
+    "TrustLine": {
+      "file": "src/components/PrivacyTag.tsx",
+      "purpose": "Privacy and crisis line under the Kitt composer.",
+      "props": {},
+      "tokens": ["--text-muted", "--text-link"]
+    },
+    "KittFace": {
+      "file": "src/components/KittFace.tsx",
+      "purpose": "Kitt, the red panda. Image only, decorative.",
+      "props": { "mood": { "type": "'calm' | 'listening' | 'thinking' | 'encouraging'", "default": "calm" }, "avatar": { "type": "boolean", "default": false, "note": "Small head at 24 to 26px." }, "className": { "type": "string" } },
+      "avoid": ["Showing Kitt when AI is off.", "Kitt in Rehearse, Reflection or the starting point check."]
+    },
+    "Radar": {
+      "file": "src/components/Radar.tsx",
+      "purpose": "The six area scores on a 0 to 100 scale. Insights and results only.",
+      "props": { "scores": { "type": "{ n: AreaName; v: number }[]", "required": true }, "mark": { "type": "AreaName" }, "best": { "type": "AreaName" }, "ghost": { "type": "number[]", "note": "Earlier values." }, "onPick": { "type": "(n) => void" }, "className": { "type": "string" } },
+      "tokens": ["--viz-seq-1", "--text-muted"],
+      "avoid": ["Showing it on Home.", "Calling the overall number a validated test. It is an estimate."]
+    },
+    "SubView": {
+      "file": "src/components/SubView.tsx",
+      "purpose": "A screen pushed over the tabs with a Back row.",
+      "props": { "name": { "type": "SubName", "required": true }, "back": { "type": "string", "required": true, "note": "Back label, for example 'Back to your pathway'." }, "onBack": { "type": "() => void" } },
+      "tokens": ["--background-page-base"]
+    },
+    "AskKitt": {
+      "file": "src/components/AskKitt.tsx",
+      "purpose": "The strip above the tab bar that rises into the Kitt sheet.",
+      "props": { "available": { "type": "boolean", "required": true, "note": "False when AI is off or on Rehearse, Reflection and the check." }, "open": { "type": "boolean", "required": true }, "back": { "type": "string", "required": true }, "thread": { "type": "KittThread", "required": true }, "card": { "type": "ReactNode" }, "onOpen": { "type": "fn", "required": true }, "onClose": { "type": "fn", "required": true }, "onHistory": { "type": "fn", "required": true }, "onNew": { "type": "fn", "required": true } },
+      "tokens": ["--surface-inverse", "--text-inverse", "--focus-ring-inverse"]
+    },
+    "Thread": {
+      "file": "src/components/Thread.tsx",
+      "purpose": "The shared conversation with Kitt: messages, offers, composer, trust line.",
+      "props": { "thread": { "type": "KittThread", "required": true, "note": "From src/kitt.ts. One shared thread." }, "placeholder": { "type": "string", "default": "Reply to Kitt" }, "card": { "type": "ReactNode" } }
+    },
+    "Drawer": {
+      "file": "src/components/Drawer.tsx",
+      "purpose": "Past chats list with delete.",
+      "props": { "title": { "type": "string", "required": true }, "onNew": { "type": "fn", "required": true }, "onResume": { "type": "fn", "required": true }, "onSess": { "type": "(i) => void", "required": true } }
+    },
+    "Keyboard": { "file": "src/components/Keyboard.tsx", "purpose": "Prototype on-screen keyboard.", "props": { "onShow": { "type": "(on) => void", "required": true } } },
+    "Scenarios": { "file": "src/components/Scenarios.tsx", "purpose": "Try a scenario demo panel. Prototype control, not product UI.", "props": { "ai": { "type": "boolean", "required": true }, "onPick": { "type": "fn", "required": true }, "onAi": { "type": "fn", "required": true } } },
+    "ItemRow": {
+      "file": "src/components/Items.tsx",
+      "purpose": "A content item in a list, search result or Kept notes.",
+      "props": { "it": { "type": "SearchItem", "required": true, "note": "Read from content.data.json through src/content.ts. Never type item details in a screen." }, "type": { "type": "boolean", "default": false }, "eyebrow": { "type": "boolean", "default": true }, "save": { "type": "boolean", "default": true } },
+      "tokens": ["--surface-card", "--border-card", "--surface-sage-tint", "--text-eucalyptus"],
+      "avoid": ["Category tags in any color other than Sage Mist with Eucalyptus text."]
+    },
+    "SkillCard": {
+      "file": "src/components/Items.tsx",
+      "purpose": "A standard wash card for a skill or practice.",
+      "props": { "it": { "type": "Item", "required": true }, "quick": { "type": "boolean", "default": false } },
+      "tokens": ["--wash-terracotta", "--wash-slate", "--wash-blush", "--text-heading"],
+      "avoid": ["SVG illustrations or lines in the artwork.", "Text on a raw wash hue (use the -start tokens with Spruce text).", "Using a wash for an action."]
+    },
+    "SaveButton": { "file": "src/components/Items.tsx", "purpose": "Save to Kept notes toggle on an item.", "props": { "k": { "type": "string", "required": true, "note": "Item key." } } }
+  },
+  "internal": ["useCloseSheet", "Scrim", "Toast"],
+  "contrastPairs": [
+    { "fg": "--text-body", "bg": "--neutral-100", "min": 4.5, "use": "body text on the page" },
+    { "fg": "--text-heading", "bg": "--neutral-100", "min": 4.5, "use": "headings on the page" },
+    { "fg": "--text-muted", "bg": "--neutral-100", "min": 4.5, "use": "secondary text" },
+    { "fg": "--text-subtle", "bg": "--neutral-100", "min": 4.5, "use": "helper text" },
+    { "fg": "--text-link", "bg": "--neutral-100", "min": 4.5, "use": "links" },
+    { "fg": "--action-primary-text", "bg": "--action-primary-bg", "min": 4.5, "use": "primary button" },
+    { "fg": "--action-focal-text", "bg": "--action-focal-bg", "min": 4.5, "use": "focal button on Spruce" },
+    { "fg": "--action-danger-text", "bg": "--action-danger-bg", "min": 4.5, "use": "danger button" },
+    { "fg": "--action-disabled-text", "bg": "--action-disabled-bg", "min": 3, "use": "disabled button (exempt from 4.5, still legible)" },
+    { "fg": "--selected-text", "bg": "--selected-bg", "min": 4.5, "use": "selected chip and tab" },
+    { "fg": "--text-inverse", "bg": "--surface-inverse", "min": 4.5, "use": "text on Spruce" },
+    { "fg": "--text-inverse-muted", "bg": "--surface-inverse", "min": 4.5, "use": "secondary text on Spruce" },
+    { "fg": "--action-on-inverse", "bg": "--surface-inverse", "min": 4.5, "use": "action text on Spruce" },
+    { "fg": "--text-eucalyptus", "bg": "--surface-sage-tint", "min": 4.5, "use": "category tag" },
+    { "fg": "--count-ink", "bg": "--count-surface", "min": 4.5, "use": "count pill" },
+    { "fg": "--error-ink", "bg": "--error-surface", "min": 4.5, "use": "error banner" },
+    { "fg": "--warning-ink", "bg": "--warning-surface", "min": 4.5, "use": "warning banner" },
+    { "fg": "--info-ink", "bg": "--info-surface", "min": 4.5, "use": "info banner" },
+    { "fg": "--success-ink", "bg": "--success-surface", "min": 4.5, "use": "success banner" },
+    { "fg": "--text-heading", "bg": "--wash-terracotta-start", "min": 10, "use": "text on terracotta wash" },
+    { "fg": "--text-heading", "bg": "--wash-slate-start", "min": 10, "use": "text on slate wash" },
+    { "fg": "--text-heading", "bg": "--wash-blush-start", "min": 10, "use": "text on blush wash" }
+  ]
+}

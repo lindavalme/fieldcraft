@@ -1,0 +1,7 @@
+{
+  "undefinedVars": {
+    "--fc": "Used by .fring in pathway.css; nothing sets it. Likely dead CSS. Remove the rule or set the variable.",
+    "--x": "Used by .mt .dot in pathway.css; no .dot is rendered. Likely dead CSS.",
+    "--mc-bot": "Used in pathway.css .mcard; nothing sets it. Check whether the rule is still needed."
+  }
+}
