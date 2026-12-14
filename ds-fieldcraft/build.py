@@ -128,7 +128,7 @@ def phone(inner, dock='', stat=True, cls=''):
             % (cls, '<div class="stat"><span>9:41</span><span></span></div>' if stat else '', inner, ('<div class="dock">%s</div>' % dock) if dock else ''))
 
 # ---------- component pages ----------
-LIVE = {'c-button': [('Button', 'Spruce, Amber and the card variants. Try each prop.'), ('TextLink', 'The quiet text action.'), ('IconButton', 'Icon only, with a required label.'), ('Pill', 'The reply choice in a Kitt check-in.')]}
+LIVE = {'c-button': [('Button', 'Spruce, Amber and the card variants. Try each prop.'), ('TextLink', 'The quiet text action.'), ('IconButton', 'Icon only, with a required label.'), ('Pill', 'The reply choice in a Kitt check-in.'), ('Chip', 'Choose or filter.'), ('TabButton', 'A row of views on a screen.'), ('Row', 'A full-width row to choose.')]}
 def live_block(pid):
     if pid not in LIVE: return ''
     out = '<h2>Live components</h2><p class="hint-live">These are the real components from src/components, mounted with the app\'s CSS. The controls use the props listed in design/components.json.</p>'

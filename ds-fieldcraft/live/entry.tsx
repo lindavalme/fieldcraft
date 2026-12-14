@@ -8,6 +8,9 @@ import { Button } from '../../src/components/Button';
 import { TextLink } from '../../src/components/TextLink';
 import { IconButton } from '../../src/components/IconButton';
 import { Pill } from '../../src/components/Pill';
+import { Chip } from '../../src/components/Chip';
+import { TabButton } from '../../src/components/TabButton';
+import { Row } from '../../src/components/Row';
 import { Icon } from '../../src/components/Icon';
 import spec from '../../design/components.json';
 
@@ -42,6 +45,15 @@ function Demo({ name }: { name: string }) {
   } else if (name === 'IconButton') {
     out = <div className="lstage"><IconButton label="Close"><Icon name="x" /></IconButton></div>;
     controls = <span className="lc">label is required and becomes the aria-label</span>;
+  } else if (name === 'Chip') {
+    out = <div className="lstage" style={{ flexDirection: 'row' }}><Chip on={solid}>Courses</Chip><Chip>Skills</Chip></div>;
+    controls = check('on (first chip)', solid, setSolid);
+  } else if (name === 'TabButton') {
+    out = <div className="lstage" style={{ flexDirection: 'row' }}><TabButton kind="segment" on={solid}>For you</TabButton><TabButton kind="segment">Browse</TabButton></div>;
+    controls = check('on (first tab)', solid, setSolid);
+  } else if (name === 'Row') {
+    out = <div className="lstage" style={{ alignItems: 'stretch' }}><Row variant="goal" on={solid}><span><b>Leading your first team</b></span></Row><Row variant="goal"><span><b>Keeping your head under pressure</b></span></Row></div>;
+    controls = check('on (first row)', solid, setSolid);
   } else {
     out = <div className="lstage"><Pill solid={solid}>Yes, that fits</Pill></div>;
     controls = check('solid', solid, setSolid);

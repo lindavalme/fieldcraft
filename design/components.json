@@ -132,6 +132,43 @@
         "Putting a second button inside a row."
       ]
     },
+    "TabBar": {
+      "file": "src/components/TabBar.tsx",
+      "purpose": "The four bottom tabs: Home, Pathway, Insights, Discover. Built from TabButton.",
+      "props": {
+        "tab": {
+          "type": "Tab | null",
+          "note": "The current tab. Null while the intro or results flow is open."
+        },
+        "hidden": {
+          "type": "boolean",
+          "note": "Hides the bar in Rehearse, the intro and sub screens."
+        },
+        "orgCount": {
+          "type": "number",
+          "note": "Open employer-assigned steps, shown as a count on Pathway."
+        },
+        "onTab": {
+          "type": "(t: Tab) => void"
+        }
+      },
+      "states": [
+        "rest",
+        "on",
+        "hidden"
+      ],
+      "tokens": [
+        "--focus-ring"
+      ],
+      "use": [
+        "Same four tabs on every screen.",
+        "Switching tabs does not slide or cross-fade."
+      ],
+      "avoid": [
+        "A fifth tab.",
+        "A Kitt tab. Kitt opens in the Ask Kitt sheet."
+      ]
+    },
     "Pill": {
       "file": "src/components/Pill.tsx",
       "purpose": "Contrasting reply choices in a Kitt check-in.",
@@ -238,7 +275,7 @@
     },
     "SaveButton": { "file": "src/components/Items.tsx", "purpose": "Save to Kept notes toggle on an item.", "props": { "k": { "type": "string", "required": true, "note": "Item key." } } }
   },
-  "internal": ["useCloseSheet", "Scrim", "Toast"],
+  "internal": ["useCloseSheet", "Scrim", "Toast", "Cover", "FrameBar"],
   "contrastPairs": [
     { "fg": "--text-body", "bg": "--neutral-100", "min": 4.5, "use": "body text on the page" },
     { "fg": "--text-heading", "bg": "--neutral-100", "min": 4.5, "use": "headings on the page" },

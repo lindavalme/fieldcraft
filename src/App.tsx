@@ -17,24 +17,16 @@ import { Article } from './screens/Article';
 import { Flow } from './screens/Flow';
 import { Drawer } from './components/Drawer';
 import { AskKitt } from './components/AskKitt';
-import { Icon } from './components/Icon';
 import { useKittThread } from './kitt';
 import { Keyboard } from './components/Keyboard';
 import { Scenarios } from './components/Scenarios';
 import { NOTE_ASK, FLOW, GUESS, NOT_SURE, WRAP, type CardKey, CHECKINS, NEW_STEP, SIDE_WHEN, SKIP_LINE, type Pill } from './data';
-import { TabButton } from './components/TabButton';
+import { TabBar } from './components/TabBar';
+import { Cover } from './components/Cover';
+import { FrameBar } from './components/FrameBar';
+import { useFitToWindow } from './useFitToWindow';
+import { BACK, GATE, EMBED, COVER, FRAMED } from './mode';
 
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'home', label: 'Home', icon: 'home' }, { id: 'pathway', label: 'Pathway', icon: 'route' },
-  { id: 'insights', label: 'Insights', icon: 'trend' }, { id: 'discover', label: 'Discover', icon: 'compass' },
-];
-const BACK: Record<Tab, string> = { home: 'Home', pathway: 'Pathway', insights: 'Insights', discover: 'Discover' };
-
-const GATE = new URLSearchParams(location.search).get('gate') === '1';
-const EMBED = new URLSearchParams(location.search).get('embed') === '1';
-/* The hosted prototype opens behind a cover with one button, then starts at the first intro page. ?cover=0 skips both (tests, a11y, deep links). */
-export const COVER = new URLSearchParams(location.search).get('cover') !== '0';
-const FRAMED = EMBED || (() => { try { return window.self !== window.top; } catch { return true; } })();
 export function App() { return <AppProvider><Shell /></AppProvider>; }
 
 
@@ -212,20 +204,13 @@ function Shell() {
   };
   useEffect(() => () => clearTimeout(timer.current), []);
   const [gate, setGate] = useState(GATE);
-  useEffect(() => {   /* scale the phone to the window, as the main build does */
-    const fit = () => {
-      const m = matchMedia('(max-width:520px)').matches;
-      const sc = m ? 1 : Math.max(.3, Math.min(1, (innerHeight - (EMBED ? 24 : 32)) / 864, (innerWidth - 24) / 410));
-      document.querySelector<HTMLElement>('.dev-wrap')?.style.setProperty('--s', String(sc));
-    };
-    fit(); addEventListener('resize', fit); return () => removeEventListener('resize', fit);
-  }, []);
+  useFitToWindow(EMBED ? 24 : 32);
 
   const orgCount = pathModel(app.prefs).steps.filter(x => x.org && x.st !== 'done').length;
   const inert = sheet ? { inert: '' as unknown as undefined } : {};
   return (
     <div className={`rx${EMBED ? ' embed' : ''}${FRAMED ? ' framed' : ''}`}>
-      {FRAMED && <div className="fbar" aria-hidden="true"><span>9:41</span><span className="fbar-i"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".6" y=".6" width="23" height="11.8" rx="3.6" stroke="currentColor" strokeWidth="1.2" opacity=".6"/><rect x="2.2" y="2.2" width="17" height="8.6" rx="2.2" fill="currentColor"/><path d="M25.2 4.5v4c.9-.3 1.5-1.1 1.5-2s-.6-1.7-1.5-2Z" fill="currentColor" opacity=".6"/></svg></span></div>}
+      {FRAMED && <FrameBar />}
       {!EMBED && <Scenarios ai={ai} onPick={reset} onAi={() => reset('ai')} />}
       <div className="dev-wrap" data-embed={EMBED ? '1' : undefined}>
         <div className="device">
@@ -247,28 +232,13 @@ function Shell() {
             <Kept /><Note /><Credits /><Reflect /><Walkthrough />
             <RehearseView /><Article />
             {flow && !covered && <Flow key={flow} mode={flow === 'intro' || flow === 'introresults' ? 'intro' : 'results'} atResults={flow === 'introresults'} />}
-            <nav className={`tabs${app.scene || flow || app.sub ? ' hide' : ''}`} aria-label="Main" {...inert}>
-              {TABS.map(t => (
-                <TabButton key={t.id} on={tab === t.id && !results} onClick={() => setTab(t.id)}>
-                  <span className="ico"><Icon name={t.icon} />{t.id === 'pathway' && orgCount > 0 && <b className="cnt">{orgCount}</b>}</span>{t.label}
-                </TabButton>
-              ))}
-            </nav>
+            <TabBar tab={results ? null : tab} hidden={!!(app.scene || flow || app.sub)} inert={inert} orgCount={orgCount} onTab={setTab} />
             {homeFold && <div className="fs fs-home on" aria-live="polite"><Fold title={homeFold.title} rows={[['What I wrote', homeFold.text]]} n={homeFold.n} onHome={() => setHomeFold(null)} /></div>}
             <Keyboard onShow={setKb} />
             <Scrim /><PrivacySheet /><TypeSheet /><WhySheet /><AreaSheet /><SwitchSheet /><PartDoneSheet /><FilterSheet /><SetupSheet /><DebriefSheet /><Drawer title={chatTitle} onNew={newChat} onResume={resume} onSess={openSess} /><Toast />
             <AskKitt available={stripOn} open={sheet} back={app.scene === 'role' ? 'Rehearse' : BACK[tab]} thread={thread} card={cardNode} onOpen={openSheet} onClose={backOrClose} onHistory={() => dispatch({ type: 'drawer', on: true })} onNew={newChat} />
           </div>
-          {covered && (
-            <div className="cover" role="dialog" aria-modal="true" aria-labelledby="cover-t">
-              <div className="cover-in">
-                <p className="cover-mark">Fieldcraft</p>
-                <h2 id="cover-t" className="cover-t">A prototype for first-time team leads</h2>
-                <p className="cover-p">Step through one week with Sam, from the first questions to a hard conversation.</p>
-                <Button variant="focal" block ref={coverBtn} onClick={() => setCovered(false)}>Load prototype</Button>
-              </div>
-            </div>
-          )}
+          {covered && <Cover ref={coverBtn} onLoad={() => setCovered(false)} />}
         </div>
         {EMBED && gate && <button type="button" className="egate" onClick={() => setGate(false)}><span>Tap to try the prototype</span></button>}
       </div>
