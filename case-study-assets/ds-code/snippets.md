@@ -37,4 +37,5 @@ Output from adding a raw button to Pill.tsx and a variant to Button.tsx, then re
 
 ## Images
 - architecture.png / .svg: full stack diagram.
+- live-components.png: the Button page live-components section (1440 wide, focal variant selected).
 - how-its-built.png / .svg: the short check loop.
