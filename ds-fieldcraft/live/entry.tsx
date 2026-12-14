@@ -16,7 +16,7 @@ import spec from '../../design/components.json';
 
 /* Fonts and images are removed at build time (see vite.config.ts). Custom properties from :root go on the shadow host instead. */
 const css = appCss.replace(/:root/g, ':host') +
-  ':host{display:block;font-family:var(--font-sans);color:var(--text-body)} .lstage{padding:24px;border-radius:16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--surface-page)} .lstage.spruce{background:var(--spruce-900)}';
+  ':host{display:block;font-family:var(--font-sans);color:var(--text-body)} .lstage{border:1px solid rgba(14,34,41,.12);padding:24px;border-radius:16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--surface-page)} .lstage.spruce{background:var(--spruce-900)}';
 
 type Spec = { props?: Record<string, { values?: Record<string, string> }> };
 const components = spec.components as Record<string, Spec>;
@@ -43,7 +43,7 @@ function Demo({ name }: { name: string }) {
     out = <div className={`lstage${onSpruce ? ' spruce' : ''}`}><TextLink onSpruce={onSpruce}>Skip for now</TextLink></div>;
     controls = check('onSpruce', onSpruce, setOnSpruce);
   } else if (name === 'IconButton') {
-    out = <div className="lstage"><IconButton label="Close"><Icon name="x" /></IconButton></div>;
+    out = <div className="lstage"><IconButton label="Close"><Icon name="close" /></IconButton></div>;
     controls = <span className="lc">label is required and becomes the aria-label</span>;
   } else if (name === 'Chip') {
     out = <div className="lstage" style={{ flexDirection: 'row' }}><Chip on={solid}>Courses</Chip><Chip>Skills</Chip></div>;
