@@ -8,3 +8,5 @@ Open item: washes in dark mode are not specified, so wash cards keep a paper sur
 
 Page sources: build.py (components, principles, voice), paper_pages.py (paper, settings, fold, motion) and current_pages.py (screens as they are now). Screenshots in shots/ come from dist at 390 px wide, headless Chromium.
 Pushing to main redeploys the site from dist/, so rebuild before committing.
+
+Live components: `npm run ds:site` bundles `live/entry.tsx` (real components from `src/components`) and then runs `build.py`. `live/dist/` is not committed; `dist/index.html` is.

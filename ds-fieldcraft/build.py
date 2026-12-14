@@ -128,8 +128,16 @@ def phone(inner, dock='', stat=True, cls=''):
             % (cls, '<div class="stat"><span>9:41</span><span></span></div>' if stat else '', inner, ('<div class="dock">%s</div>' % dock) if dock else ''))
 
 # ---------- component pages ----------
+LIVE = {'c-button': [('Button', 'Spruce, Amber and the card variants. Try each prop.'), ('TextLink', 'The quiet text action.'), ('IconButton', 'Icon only, with a required label.'), ('Pill', 'The reply choice in a Kitt check-in.')]}
+def live_block(pid):
+    if pid not in LIVE: return ''
+    out = '<h2>Live components</h2><p class="hint-live">These are the real components from src/components, mounted with the app\'s CSS. The controls use the props listed in design/components.json.</p>'
+    for name, note in LIVE[pid]:
+        out += '<h3 style="margin:24px 0 4px;font:600 17px var(--font-sans)">%s</h3><p class="note" style="margin:0 0 8px">%s</p><div data-live-component="%s"></div>' % (name, note, name)
+    return out
+
 def comp_page(pid, title, lede, stage, dopair, specrows, note, states=None, prev=None, nxt=None, stage_cls=''):
-    body = '<div class="stage %s" data-live>%s</div>' % (stage_cls, stage)
+    body = '<div class="stage %s" data-live>%s</div>' % (stage_cls, stage) + live_block(pid)
     if states: body += '<h2>States</h2><p class="hint-live">These are fixed examples. The row above responds to hover, press and tap.</p><div class="stage %s" data-static>%s</div>' % (stage_cls, states)
     body += '<h2>Do and don\'t</h2>' + dd(*dopair)
     body += '<h2>Specification</h2>' + spec(specrows)
@@ -851,6 +859,10 @@ icons_decl = icons_js.replace('const ICONS_LUCIDE=', 'var ICONS=')
 if 'var ICONS=' not in icons_decl: raise SystemExit('icons file format changed')
 # extra icons the app does not map yet: none required; fall back silently
 css = rd(os.path.join(HERE, 'site.css')) + PAPER_CSS; js = rd(os.path.join(HERE, 'site.js'))
+# Real React components for the live demos. Build them first with: npm run ds:site
+_live = os.path.join(HERE, 'live', 'dist', 'live.js')
+live_js = rd(_live).replace('</script', '<\\/script') if os.path.exists(_live) else ''
+if not live_js: print('note: ds-fieldcraft/live/dist/live.js not found, live demos left empty (run npm run ds:site)')
 
 doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fieldcraft Design System</title>'
        '<meta name="description" content="Tokens, components and patterns behind the Fieldcraft coaching app (portfolio case study).">'
@@ -860,7 +872,7 @@ doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
        '<div class="theme" role="group" aria-label="Theme"><button data-t="light" aria-label="Light" aria-pressed="true">%s</button><button data-t="dark" aria-label="Dark" aria-pressed="false">%s</button></div></div></header><main id="content" tabindex="-1">%s</main></div></div>'
        '<div class="toast" id="toast" role="status"></div><script>%s\n%s\n%s</script></body></html>') % (
     FONTS, css, DEFS, LOGO, ic('search'), navhtml(), ic('list'), ic('mic').replace('mic', 'moon') if False else '<i data-ic="sun"></i>', ic('moon'),
-    ''.join(PAGES), icons_decl, EXTRA_ICONS + ramps_js, js)
+    ''.join(PAGES), icons_decl, EXTRA_ICONS + ramps_js, js + '\n' + live_js)
 
 os.makedirs(os.path.join(HERE, 'dist'), exist_ok=True)
 open(os.path.join(HERE, 'dist', 'index.html'), 'w', encoding='utf-8').write(doc)

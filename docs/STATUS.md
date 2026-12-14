@@ -2,6 +2,11 @@
 
 Last updated 2026-12-08 (build thread added the React sync note below).
 
+## Design-system upgrade (2026-12-14)
+- Docs site shows real components: `ds-fieldcraft/live/` bundles `Button`, `TextLink`, `IconButton` and `Pill` from `src/components` with the app CSS in a shadow root, with prop controls from `design/components.json`. Build with `npm run ds:site` (bundle, then `build.py`). Without the bundle the site still builds and the demo areas stay empty.
+- "How it is built" page now has the architecture diagram, the check loop and three code blocks from the repo. Standalone images and snippet text are in `case-study-assets/ds-code/`.
+- Checked in headless Chromium only. Not on a device.
+
 ## AI-ready design system (2026-12-13)
 - Added `llms.txt`, `docs/DESIGN-RULES.md`, `design/tokens.json` (generated, `npm run ds:tokens`), `design/components.json` (props, states, tokens, use and avoid, contrast pairs) and `npm run ds:check` (in CI). Existing hard-coded values are counted in `scripts/ds-baseline.json` and can only go down; three undefined variables are listed in `scripts/ds-known.json`.
 - Tested with a fresh agent given only the repo: it built a new screen with real components and tokens and passed the checks. Not opened in a browser by that agent.

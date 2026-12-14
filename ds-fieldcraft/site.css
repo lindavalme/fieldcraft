@@ -590,3 +590,6 @@ p{margin:0}
 @media (max-width:370px){.bsw{grid-template-columns:repeat(2,1fr)}}
 /* small phones */
 @media (max-width:370px){h1{font-size:36px;overflow-wrap:anywhere}.vv{padding:18px 14px}.vv li{padding:10px 12px;min-width:0;overflow-wrap:break-word}}
+.cb{margin:12px 0 4px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:auto;font:500 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.cap{margin:0 0 28px;font-size:14px;color:var(--ink2)}
+.loopfig{margin:8px 0 0}.loopfig img{width:100%;height:auto;border-radius:16px;display:block;border:1px solid var(--line)}
