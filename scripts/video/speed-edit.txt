@@ -1,1 +1,0 @@
-[0:v]trim=0:2.4,setpts=(PTS-STARTPTS)/1[v0];[0:v]trim=2.4:6.0,setpts=(PTS-STARTPTS)/2.5[v1];[0:v]trim=6.0:7.6,setpts=(PTS-STARTPTS)/1.5[v2];[0:v]trim=7.6:12.4,setpts=(PTS-STARTPTS)/1[v3];[0:v]trim=12.4:15.7,setpts=(PTS-STARTPTS)/2[v4];[0:v]trim=15.7:23.3,setpts=(PTS-STARTPTS)/1[v5];[v0][v1][v2][v3][v4][v5]concat=n=6:v=1[o]

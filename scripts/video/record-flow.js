@@ -14,11 +14,9 @@ const I = {
 // side: L or R, y = fraction of phone height from top
 const CALLS = {
   a: { i: 'chat', t: 'One check-in at a time', side: 'R', y: 0.2 },
-  b: { i: 'branch', t: 'Kitt offers a side step', side: 'L', y: 0.74 },
+  b: { i: 'branch', t: 'Kitt offers a side step', side: 'R', y: 0.62 },
   c: { i: 'zap', t: 'Practice opens ready to go', side: 'R', y: 0.2 },
-  d: { i: 'lock', t: 'Practice stays private', side: 'L', y: 0.86 },
-  e: { i: 'list', t: 'A short debrief, one thing to try', side: 'R', y: 0.3 },
-  f: { i: 'trend', t: 'Score moves one point, with the reason', side: 'L', y: 0.35 },
+  e: { i: 'list', t: 'Debrief with one thing to try', side: 'R', y: 0.3 },
 };
 
 const CSS = `
@@ -30,6 +28,9 @@ body::before{display:none!important}
  font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;white-space:nowrap;opacity:0;transform:translateY(8px) scale(.98);
  transition:opacity .45s ease,transform .45s ease;box-shadow:0 1px 2px rgba(14,34,41,.08),0 10px 28px -8px rgba(14,34,41,.22);z-index:999}
 .co.on{opacity:1;transform:none}
+.tap{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(245,247,246,.55);box-shadow:0 0 0 2px rgba(14,34,41,.25);pointer-events:none;z-index:998;opacity:0}
+.tap.go{animation:tapgo .6s ease-out}
+@keyframes tapgo{0%{opacity:.95;transform:scale(.5)}100%{opacity:0;transform:scale(1.5)}}
 .co i{width:34px;height:34px;border-radius:50%;background:#E3ECE8;color:#3A5F56;display:grid;place-items:center;flex:none}
 .co svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 `;
@@ -38,6 +39,7 @@ body::before{display:none!important}
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 2 });
   const p = await ctx.newPage();
+  await p.addInitScript(()=>{const st=window.setTimeout.bind(window);window.setTimeout=(f,ms,...a)=>st(f,ms>=400?ms*0.5:ms,...a);});
   await p.goto('http://localhost:4173/?cover=0&embed=1');
   await p.addStyleTag({ content: CSS });
   await p.evaluate(({ CALLS, I }) => {
@@ -68,37 +70,36 @@ body::before{display:none!important}
   const T = {};
   const mark = n => { T[n] = Date.now() - T0; };
 
-  await at(300); await show('a');
-  await at(2300); await show('a', false);
-  await p.click('button:has-text("Nervous")'); mark('nervous');
-  await p.waitForSelector('button:has-text("How Dana will react")'); mark('opts');
-  await at(Date.now() - T0 + 700);
-  await p.click('button:has-text("How Dana will react")');
+  const tap = async sel => { const l = p.locator(sel).first(); const bb = await l.boundingBox();
+    await p.evaluate(([x, y]) => { const d = document.createElement('div'); d.className = 'tap go'; d.style.left = x + 'px'; d.style.top = y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 700); }, [bb.x + bb.width / 2, bb.y + bb.height / 2]);
+    await p.waitForTimeout(180); await l.click(); };
+  const hold = ms => p.waitForTimeout(ms);
+  await at(400); await show('a');
+  await at(2600); await show('a', false); await hold(300);
+  await tap('button:has-text("Nervous")'); mark('nervous');
+  await p.waitForSelector('button:has-text("How Dana will react")'); await hold(300);
+  await tap('button:has-text("How Dana will react")');
   await p.waitForSelector('button:has-text("Start practice")'); mark('offer');
-  await show('b');
-  await at(Date.now() - T0 + 2300); await show('b', false);
-  await p.click('button:has-text("Start practice")'); mark('rehearse');
-  await at(Date.now() - T0 + 400); await show('c');
-  await at(Date.now() - T0 + 1900); await show('c', false);
-  await p.click('textarea:visible');
-  await show('d');
-  await p.keyboard.type('Thanks for making time. I want to share some feedback.', { delay: 22 }); await p.keyboard.press('Enter');
+  await hold(300); await show('b');
+  await hold(2600); await show('b', false); await hold(300);
+  await tap('button:has-text("Start practice")'); mark('rehearse');
+  await hold(500); await show('c');
+  await hold(2200); await show('c', false);
+  await tap('textarea:visible');
+  await p.keyboard.type('Thanks for making time. I want to share some feedback.', { delay: 28 }); await hold(300); await p.keyboard.press('Enter');
   await p.waitForSelector('text=Hm. Did someone say'); mark('dana');
-  await at(Date.now() - T0 + 1300); await show('d', false);
-  await p.locator('button:text-is("Finish"):visible').click(); mark('debrief');
-  await at(Date.now() - T0 + 500); await show('e');
-  await at(Date.now() - T0 + 2400); await show('e', false);
-  await p.locator('text=See it on Insights').click(); mark('insights');
-  await at(Date.now() - T0 + 700); await show('f');
-  await at(Date.now() - T0 + 2800); await show('f', false);
-  await at(Date.now() - T0 + 700); mark('end');
+  await hold(1200);
+  await tap('button:text-is("Finish"):visible'); mark('debrief');
+  await hold(600); await show('e');
+  await hold(3200); mark('end');
+  const endTs = Date.now() / 1000;
   await cdp.send('Page.stopScreencast');
   await p.screenshot({ path: '/tmp/w/last.png' });
   console.log(JSON.stringify(T), frames.length);
   // ffconcat
   let s = 'ffconcat version 1.0\n';
   for (let i = 0; i < frames.length; i++) {
-    const d = i + 1 < frames.length ? frames[i + 1].ts - frames[i].ts : 0.5;
+    const d = i + 1 < frames.length ? frames[i + 1].ts - frames[i].ts : Math.max(0.5, endTs - frames[i].ts);
     s += `file '${frames[i].file}'\nduration ${d.toFixed(4)}\n`;
   }
   s += `file '${frames[frames.length - 1].file}'\n`;
