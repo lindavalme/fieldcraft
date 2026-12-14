@@ -1,0 +1,247 @@
+diff --git a/design/components.json b/design/components.json
+index 282d7e3..8106b36 100644
+--- a/design/components.json
++++ b/design/components.json
+@@ -277,6 +277,8 @@
+   },
+   "internal": ["useCloseSheet", "Scrim", "Toast", "Cover", "FrameBar"],
+   "contrastPairs": [
++    { "fg": "--text-muted", "bg": "--surface-glass", "min": 4.5, "use": "Reminders row notes and summary" },
++    { "fg": "--selected-text", "bg": "--selected-bg", "min": 4.5, "use": "Reminders switch thumb and chosen day" },
+     { "fg": "--text-body", "bg": "--neutral-100", "min": 4.5, "use": "body text on the page" },
+     { "fg": "--text-heading", "bg": "--neutral-100", "min": 4.5, "use": "headings on the page" },
+     { "fg": "--text-muted", "bg": "--neutral-100", "min": 4.5, "use": "secondary text" },
+diff --git a/docs/PRODUCT-SPEC.md b/docs/PRODUCT-SPEC.md
+index 15a756c..aadcd23 100644
+--- a/docs/PRODUCT-SPEC.md
++++ b/docs/PRODUCT-SPEC.md
+@@ -164,6 +164,7 @@ Layers, top to bottom: flat Spruce zone (#0E2229), crumple texture (assets/paper
+ States: 1 check-in (greeting, Kitt's question, three reply chips, composer, then Next up with the Spruce Continue and the scores); 2 after reply (Kitt's answer stays at the top, Next up moves into the zone with the Amber Continue, composer under it, scores below); 3 back after weeks (two chips and the composer, Next up as "Or pick up where you left off", "Your scores are as you left them", no streak or day count); 4 AI off (greeting, Next up with the Amber Continue, scores, no Kitt, no composer, four tabs). A new learner sees a welcome and "Your scores will show up after your first check-in."
+ Scores: overall is the rounded mean of the seven factor scores (sample data), with Restraint, Perspective and Composure bars and the line "Resilience. Estimate, based on your last check and your practice."
+ Kept notes, Reflection, Credits: see CLAUDE.md. Fold-and-keep timeline: sheet folds in thirds (0 to 1.4 s), slides into the envelope (1.5 to 3 s), flap and seal (3 to 4 s), Kept text at 4.1 s. Reduced motion: no fold, 200 ms crossfade.
++Reminders (Settings > Reminders, 2026-12-14): three opt-in reminders (weekly nudge, practice, new content) as switches, one set of days and one time of day for all of them, and Turn all off. The weekly nudge starts on, Mondays at 9:00 am. No streak or "due" language. Notifications are specified, not built.
+ Measured contrast (headless Chromium pixel sampling, behind the brightest pixel under each text box): Alabaster text on the textured Spruce zone 13.9 to 14.0:1 (flat Alabaster on Spruce is 15.6:1); Spruce on Amber 7.6:1; Spruce on Alabaster 15.6:1; muted #4B5F63 on Alabaster 6.4:1; Eucalyptus on Alabaster 6.8:1; Spruce on the paper sheet 16.0:1.
+ 
+ ## Starting point check (2026-12-02)
+diff --git a/docs/STATUS.md b/docs/STATUS.md
+index 1e690ef..578e09a 100644
+--- a/docs/STATUS.md
++++ b/docs/STATUS.md
+@@ -2,6 +2,9 @@
+ 
+ Last updated 2026-12-08 (build thread added the React sync note below).
+ 
++## Reminders screen (2026-12-14)
++- New Settings > Reminders screen (`src/screens/Reminders.tsx`): three opt-in reminders (weekly nudge, practice, new content) as switches, day chips, a time field and Turn all off. Choices live in `AppState.reminders`. Notifications are specified, not built; the screen says so. Added a jsdom test and two contrast pairs. Headless checks only, not on a device or at 320 to 430 widths. Spec line added to `docs/PRODUCT-SPEC.md`. Not in the a11y run.
++
+ ## Gap fixes (2026-12-14, stacked on the upgrade below)
+ - One token source: `src/styles/base.css`. `design/tokens.css` and the three mobile token files were subsets of it and are removed; the docs site reads ramps from base.css. `npm run ds:tokens` still writes `design/tokens.json` (445 tokens).
+ - New shared components `Chip`, `TabButton` (bottom bar and segment tabs), `Row` (goal, focus, scenario, step) and `TabBar`, all in `design/components.json`. Raw buttons 83 to 73 (ratchet lowered). Class output matches before and after on the four tabs; Rehearse, Settings and sheets were not compared. Still without a shared component: keys, sheet and drawer rows, card buttons.
+diff --git a/src/App.tsx b/src/App.tsx
+index 1503971..648fd88 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -6,6 +6,7 @@ import { Home, HOME_START, type HomeModel } from './screens/Home';
+ import { Pathway, SwitchSheet, PartDoneSheet } from './screens/Pathway';
+ import { Insights, AreaSheet, WhySheet } from './screens/Insights';
+ import { Discover, FilterSheet } from './screens/Discover';
++import { Reminders } from './screens/Reminders';
+ import { Settings, PrivacySheet, TypeSheet } from './screens/Settings';
+ import { Scrim, Toast } from './components/Sheet';
+ import { AppProvider, useApp, type Tab } from './store';
+@@ -229,7 +230,7 @@ function Shell() {
+             <section id="v-insights" aria-label="Insights" className={`view tabbed pz${tab === 'insights' && !app.scene ? ' on' : ''}`} {...inert}><Insights /></section>
+             <section id="v-discover" aria-label="Discover" className={`view tabbed${tab === 'discover' && !app.scene ? ' on' : ''}`} {...inert}><Discover /></section>
+             <Settings />
+-            <Kept /><Note /><Credits /><Reflect /><Walkthrough />
++            <Kept /><Note /><Reminders /><Credits /><Reflect /><Walkthrough />
+             <RehearseView /><Article />
+             {flow && !covered && <Flow key={flow} mode={flow === 'intro' || flow === 'introresults' ? 'intro' : 'results'} atResults={flow === 'introresults'} />}
+             <TabBar tab={results ? null : tab} hidden={!!(app.scene || flow || app.sub)} inert={inert} orgCount={orgCount} onTab={setTab} />
+diff --git a/src/__tests__/screens.test.tsx b/src/__tests__/screens.test.tsx
+index c4a84bc..1df89e6 100644
+--- a/src/__tests__/screens.test.tsx
++++ b/src/__tests__/screens.test.tsx
+@@ -42,3 +42,17 @@ describe('app shell', () => {
+   });
+ 
+ });
++
++describe('reminders', () => {
++  it('opens from Settings, toggles a reminder and turns all off', () => {
++    const { container } = render(<App />);
++    fireEvent.click(container.querySelector('[aria-label="Settings"]') as HTMLElement);
++    fireEvent.click(screen.getByText('Reminders'));
++    const sw = screen.getAllByRole('switch', { name: /Practice reminder/ })[0] as HTMLInputElement;
++    expect(sw.checked).toBe(false);
++    fireEvent.click(sw);
++    expect(sw.checked).toBe(true);
++    fireEvent.click(screen.getByRole('button', { name: 'Turn all off' }));
++    expect(sw.checked).toBe(false);
++  });
++});
+diff --git a/src/screens/Reminders.tsx b/src/screens/Reminders.tsx
+new file mode 100644
+index 0000000..d44cfff
+--- /dev/null
++++ b/src/screens/Reminders.tsx
+@@ -0,0 +1,64 @@
++import { SubView } from '../components/SubView';
++import { Chip } from '../components/Chip';
++import { Button } from '../components/Button';
++import { useApp, type Reminders as Rem } from '../store';
++
++export const REMINDER_KINDS = [
++  { id: 'weekly', label: 'Weekly nudge', note: 'A short note once a week to look at your pathway.' },
++  { id: 'practice', label: 'Practice reminder', note: 'A prompt to rehearse a conversation you have coming up.' },
++  { id: 'content', label: 'New content', note: 'A note when something new is added to your pathway.' },
++];
++/* Monday first. `n` is the JavaScript day number, 0 is Sunday. */
++const DAYS = [
++  { n: 1, short: 'Mon', full: 'Monday' }, { n: 2, short: 'Tue', full: 'Tuesday' }, { n: 3, short: 'Wed', full: 'Wednesday' },
++  { n: 4, short: 'Thu', full: 'Thursday' }, { n: 5, short: 'Fri', full: 'Friday' }, { n: 6, short: 'Sat', full: 'Saturday' }, { n: 0, short: 'Sun', full: 'Sunday' },
++];
++
++export function fmtTime(t: string) {
++  const [h, m] = t.split(':').map(Number);
++  if (Number.isNaN(h) || Number.isNaN(m)) return t;
++  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
++}
++
++export function reminderSummary(r: Rem) {
++  if (!r.kinds.length) return 'Off';
++  const n = r.kinds.length;
++  return `${n} on${r.days.length ? `, ${fmtTime(r.time)}` : ''}`;
++}
++
++export function Reminders() {
++  const { s, d, toast } = useApp();
++  const r = s.reminders;
++  const set = (patch: Partial<Rem>) => d({ type: 'reminders', patch });
++  const flip = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter(x => x !== v) : [...list, v]);
++  const none = r.kinds.length === 0;
++  return (
++    <SubView name="reminders" back="Settings" onBack={() => d({ type: 'sub', sub: 'settings', from: s.subFrom })}>
++      <h1 className="sb-h">Reminders</h1>
++      <p className="sb-lead">Pick the ones you want. They stay quiet otherwise, and you can change this any time.</p>
++      <div className="rm-list">
++        {REMINDER_KINDS.map(k => (
++          <label key={k.id} className="rm-row">
++            <span><b>{k.label}</b><small>{k.note}</small></span>
++            <input type="checkbox" role="switch" checked={r.kinds.includes(k.id)} onChange={() => set({ kinds: flip(r.kinds, k.id) })} />
++          </label>
++        ))}
++      </div>
++      <div className={`rm-when${none ? ' off' : ''}`}>
++        <h2 className="rm-h" id="rm-days">Days</h2>
++        <div className="rm-days" role="group" aria-labelledby="rm-days">
++          {DAYS.map(x => (
++            <Chip key={x.n} className="rm-day" on={r.days.includes(x.n)} aria-pressed={r.days.includes(x.n)} aria-label={x.full} disabled={none} onClick={() => set({ days: flip(r.days, x.n) })}>{x.short}</Chip>
++          ))}
++        </div>
++        <label className="rm-h" htmlFor="rm-time">Time of day</label>
++        <input id="rm-time" className="rm-time" type="time" value={r.time} disabled={none} onChange={e => e.target.value && set({ time: e.target.value })} />
++        <p className="rm-sum" aria-live="polite">
++          {none ? 'No reminders are on.' : r.days.length ? `Around ${fmtTime(r.time)} on ${r.days.length === 7 ? 'every day' : DAYS.filter(x => r.days.includes(x.n)).map(x => x.full).join(', ')}.` : 'Pick at least one day to get them.'}
++        </p>
++      </div>
++      <Button block variant="secondary" disabled={none} onClick={() => { set({ kinds: [] }); toast('All reminders are off'); }}>Turn all off</Button>
++      <p className="rm-note">Specified, not built: this prototype keeps your choices but does not send notifications.</p>
++    </SubView>
++  );
++}
+diff --git a/src/screens/Settings.tsx b/src/screens/Settings.tsx
+index a96a957..fa6ed1d 100644
+--- a/src/screens/Settings.tsx
++++ b/src/screens/Settings.tsx
+@@ -5,6 +5,7 @@ import { Sheet } from '../components/Sheet';
+ import { Icon } from '../components/Icon';
+ import { Button } from '../components/Button';
+ import { useApp } from '../store';
++import { reminderSummary } from './Reminders';
+ 
+ export function Settings() {
+   const { s, d } = useApp();
+@@ -16,6 +17,7 @@ export function Settings() {
+       <h1 className="sb-h">Settings</h1>
+       <div className="set-list mt-12">
+         {row('Kept notes', () => d({ type: 'sub', sub: 'kept', from: 'Settings' }), s.kept.length ? `${s.kept.length} ${s.kept.length === 1 ? 'note' : 'notes'}` : 'None yet')}
++        {row('Reminders', () => d({ type: 'sub', sub: 'reminders', from: 'Settings' }), reminderSummary(s.reminders))}
+         {row('How your privacy works', () => d({ type: 'sheet', sheet: 'privacy' }))}
+         {row('See the intro again', () => d({ type: 'flow', flow: 'intro' }))}
+         {row('Credits', () => d({ type: 'sub', sub: 'credits', from: 'Settings' }))}
+diff --git a/src/store.tsx b/src/store.tsx
+index 3949ff3..6ee9036 100644
+--- a/src/store.tsx
++++ b/src/store.tsx
+@@ -5,7 +5,7 @@ import { NO_FILTERS, type Filters } from './discover';
+ export interface SideItem { id: string; t: string; min: number; when: string }
+ export type Tab = 'home' | 'pathway' | 'insights' | 'discover';
+ export type SheetName = 'privacy' | 'type' | 'why' | 'area' | 'switch' | 'part' | 'filter' | 'step' | 'setup' | 'debrief' | null;
+-export type SubName = 'settings' | 'kept' | 'note' | 'credits' | 'article' | 'walk' | 'reflect' | null;
++export type SubName = 'settings' | 'kept' | 'note' | 'credits' | 'article' | 'walk' | 'reflect' | 'reminders' | null;
+ export interface KeptNote { d: string; t: string; a: string[] }
+ export interface Sess { t: string; d: string; m: string; s: string; g: string; rp?: boolean }
+ export interface RCfg { scene: string; persona: string; level: 'Open' | 'Guarded' | 'Resistant'; custom: string; side: boolean; key: number }
+@@ -20,19 +20,21 @@ export const SESS_SEED: Sess[] = [
+   { t: 'Feedback for a direct report', d: 'Oct. 28', m: '31 min', s: 'Rehearsed the opening, then noted what to change.', g: 'Earlier', rp: true },
+   { t: 'Listening without fixing', d: 'Oct. 24', m: '12 min', s: 'Practiced repeating back what you heard before suggesting anything.', g: 'Earlier' },
+ ];
++export interface Reminders { kinds: string[]; days: number[]; time: string }
++export const REMINDERS0: Reminders = { kinds: ['weekly'], days: [1], time: '09:00' };
+ export const RCFG0: RCfg = { scene: 'Give tough feedback', persona: 'A former peer', level: 'Guarded', custom: '', side: false, key: 0 };
+ 
+ export interface AppState {
+-  prefs: Prefs; tab: Tab; sheet: SheetName; sub: SubName; subFrom: string; toast: string; toastKey: number;
++  prefs: Prefs; reminders: Reminders; tab: Tab; sheet: SheetName; sub: SubName; subFrom: string; toast: string; toastKey: number;
+   side: { items: SideItem[]; declined: boolean }; kind: 'checkin' | 'after' | 'moved' | 'new'; saved: string[]; filters: Filters; fview: 'radar' | 'list'; area: string; partOpen: Record<string, boolean>; noteIx: number;
+   scene: null | 'role' | 'article'; art: { id: string; step: string | null }; kept: KeptNote[]; wnotes: string[]; focus: number[]; drawer: boolean; sess: Sess[]; chatLive: boolean; rcfg: RCfg; kittReq: null | 'debrief'; org: 'none' | 'before' | 'after'; orgSeen: boolean; flow: null | 'intro' | 'introresults' | 'check' | 'results';
+ }
+ const SAVED_SEED = ['skill:Check your first read of a person', 'coc:calm', 'act:Write the opening for a difficult talk'];
+-export const INITIAL: AppState = { prefs: PREFS, tab: 'home', sheet: null, sub: null, subFrom: 'Home', toast: '', toastKey: 0, side: { items: [], declined: false }, kind: 'checkin', saved: SAVED_SEED, filters: NO_FILTERS, fview: 'radar', area: 'Giving feedback', partOpen: {}, noteIx: 0, scene: null, art: { id: 'meetings', step: null }, kept: KEPT_SEED, wnotes: [], focus: [], drawer: false, sess: SESS_SEED, chatLive: true, rcfg: RCFG0, kittReq: null, org: 'none', orgSeen: false, flow: new URLSearchParams(location.search).get('cover') === '0' ? null : 'intro' };
++export const INITIAL: AppState = { prefs: PREFS, reminders: REMINDERS0, tab: 'home', sheet: null, sub: null, subFrom: 'Home', toast: '', toastKey: 0, side: { items: [], declined: false }, kind: 'checkin', saved: SAVED_SEED, filters: NO_FILTERS, fview: 'radar', area: 'Giving feedback', partOpen: {}, noteIx: 0, scene: null, art: { id: 'meetings', step: null }, kept: KEPT_SEED, wnotes: [], focus: [], drawer: false, sess: SESS_SEED, chatLive: true, rcfg: RCFG0, kittReq: null, org: 'none', orgSeen: false, flow: new URLSearchParams(location.search).get('cover') === '0' ? null : 'intro' };
+ 
+ export type Action =
+   | { type: 'tab'; tab: Tab } | { type: 'sheet'; sheet: SheetName; area?: string } | { type: 'sub'; sub: SubName; from?: string; ix?: number }
+-  | { type: 'toast'; text: string } | { type: 'toastOff' } | { type: 'save'; key: string } | { type: 'prefs'; patch: Partial<Prefs> }
++  | { type: 'toast'; text: string } | { type: 'toastOff' } | { type: 'save'; key: string } | { type: 'prefs'; patch: Partial<Prefs> } | { type: 'reminders'; patch: Partial<Reminders> }
+   | { type: 'part'; key: string } | { type: 'fview'; v: 'radar' | 'list' } | { type: 'filters'; f: Filters } | { type: 'sideAdd'; item: SideItem } | { type: 'sideNo' } | { type: 'kind'; kind: AppState['kind'] } | { type: 'reset' }
+   | { type: 'scene'; scene: AppState['scene']; art?: AppState['art'] } | { type: 'kept'; notes: KeptNote[] } | { type: 'wnotes'; notes: string[] } | { type: 'focus'; k: number }
+   | { type: 'drawer'; on: boolean } | { type: 'sess'; sess: Sess[]; chatLive?: boolean } | { type: 'rcfg'; patch: Partial<RCfg> } | { type: 'kittReq'; req: AppState['kittReq'] } | { type: 'flow'; flow: AppState['flow'] } | { type: 'sideEnd' } | { type: 'org'; org: AppState['org'] } | { type: 'orgSeen' };
+@@ -49,6 +51,7 @@ function reduce(s: AppState, a: Action): AppState {
+       return { ...s, saved: on ? [...s.saved, a.key] : s.saved.filter(k => k !== a.key), toast: on ? 'Saved' : 'Removed from Saved', toastKey: s.toastKey + 1 };
+     }
+     case 'prefs': return { ...s, prefs: { ...s.prefs, ...a.patch } };
++    case 'reminders': return { ...s, reminders: { ...s.reminders, ...a.patch } };
+     case 'part': return { ...s, partOpen: { ...s.partOpen, [a.key]: !s.partOpen[a.key] } };
+     case 'sideAdd': return s.side.items.some(x => x.id === a.item.id) ? s : { ...s, side: { ...s.side, items: [...s.side.items, a.item] } };
+     case 'sideNo': return { ...s, side: { ...s.side, declined: true } };
+diff --git a/src/styles/home-sub-assess.css b/src/styles/home-sub-assess.css
+index 65bc7e8..2499287 100644
+--- a/src/styles/home-sub-assess.css
++++ b/src/styles/home-sub-assess.css
+@@ -215,3 +215,24 @@
+ .pz-eb{margin:14px 0 0;color:var(--on-zone-muted)}
+ .pz-sub{margin:4px 0 0;font:400 15px/1.45 var(--font-sans);color:var(--on-zone-muted)}
+ 
++
++/* Reminders */
++.rm-list{border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line)}
++.rm-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:var(--hit-target);padding:var(--space-2) 0;cursor:pointer;color:var(--text-body)}
++.rm-row + .rm-row{border-top:1px solid var(--paper-line)}
++.rm-row b{display:block;font:var(--fw-medium) 17px/1.3 var(--font-sans);color:var(--text-heading);overflow-wrap:anywhere}
++.rm-row small{display:block;margin-top:2px;font:var(--fw-regular) 14px/1.35 var(--font-sans);color:var(--text-muted)}
++.rm-row input[role=switch]{appearance:none;flex:none;position:relative;width:var(--switch-w);height:var(--switch-h);margin:0;border-radius:var(--radius-pill);border:1px solid var(--border-input);background:var(--surface-glass);cursor:pointer;transition:background var(--dur-fast,120ms) var(--ease-standard,ease)}
++.rm-row input[role=switch]::after{content:"";position:absolute;top:50%;left:3px;width:var(--switch-thumb);height:var(--switch-thumb);margin-top:calc(var(--switch-thumb) / -2);border-radius:50%;background:var(--border-input);transition:transform var(--dur-fast,120ms) var(--ease-standard,ease),background var(--dur-fast,120ms) var(--ease-standard,ease)}
++.rm-row input[role=switch]:checked{background:var(--selected-bg);border-color:var(--selected-border)}
++.rm-row input[role=switch]:checked::after{background:var(--selected-text);transform:translateX(calc(var(--switch-w) - var(--switch-thumb) - 8px))}
++.rm-row input[role=switch]:focus-visible,.rm-time:focus-visible{outline:var(--focus-width,2px) solid var(--focus-ring);outline-offset:var(--focus-offset,2px)}
++.rm-when{margin:var(--space-3) 0}
++.rm-when.off{opacity:.55}
++.rm-h{display:block;margin:var(--space-2) 0 var(--space-1);font:var(--fw-semibold) 13px/1.2 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-eucalyptus)}
++.rm-days{display:flex;flex-wrap:wrap;gap:var(--space-1)}
++.rm-day{min-width:var(--hit-target);min-height:var(--hit-target);justify-content:center}
++.rm-time{min-height:var(--control-h);padding:0 var(--space-2);border:1px solid var(--border-input);border-radius:var(--radius-md);background:var(--surface-glass);color:var(--text-body);font:var(--fw-regular) 17px/1.3 var(--font-sans)}
++.rm-sum{margin:var(--space-2) 0 0;font:var(--fw-regular) 15px/1.4 var(--font-sans);color:var(--text-muted)}
++.rm-note{margin:var(--space-2) 0 0;font:var(--fw-regular) 14px/1.4 var(--font-sans);color:var(--text-muted)}
++@media (prefers-reduced-motion:reduce){.rm-row input[role=switch],.rm-row input[role=switch]::after{transition:none}}
