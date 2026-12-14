@@ -10,6 +10,8 @@ import { CONTENT } from '../content';
 import { bld, curPath, fmtIcon, fmtLabel, itemByKey, itemsAll, SKILLS, type Item } from '../model';
 import { searchItems } from '../search';
 import { useApp } from '../store';
+import { Chip } from '../components/Chip';
+import { TabButton } from '../components/TabButton';
 
 const CHIPS = ['All', 'Skills', 'Activities', 'Short Reads', 'Calm and focus'] as const;
 type Chip = (typeof CHIPS)[number];
@@ -118,7 +120,7 @@ export function Discover() {
     );
     return (
       <>
-        <div className="fchips">{CHIPS.map(n => <button key={n} type="button" className={`chip ${n === chip ? 'on' : ''}`} onClick={() => setChip(n)}>{n}</button>)}</div>
+        <div className="fchips">{CHIPS.map(n => <Chip key={n} on={n === chip} onClick={() => setChip(n)}>{n}</Chip>)}</div>
         {shelves}
         {nFil > 0 && shelves.length === 0 && <div className="empty">No matches. Try clearing a filter.</div>}
       </>
@@ -132,7 +134,7 @@ export function Discover() {
     const shown = list.filter(i => (!tf || tf.includes(i.type)) && pass(i));
     return (
       <>
-        {list.length > 0 && <div className="fchips">{CHIPS.map(n => <button key={n} type="button" className={`chip ${n === schip ? 'on' : ''}`} onClick={() => setSchip(n)}>{n}</button>)}</div>}
+        {list.length > 0 && <div className="fchips">{CHIPS.map(n => <Chip key={n} on={n === schip} onClick={() => setSchip(n)}>{n}</Chip>)}</div>}
         <div className="saved-list">{shown.map(i => <ItemRow key={i.key} it={i} type />)}</div>
         {s.saved.length === 0 && <div className="empty">Nothing saved yet. Tap the bookmark on anything to keep it here.</div>}
         {s.saved.length > 0 && shown.length === 0 && <div className="empty">No saved items match. Try another type or clear a filter.</div>}
@@ -158,7 +160,7 @@ export function Discover() {
         </div>
         <div className="dtabs" role="tablist">
           {([['foryou', 'For you'], ['browse', 'Browse'], ['saved', 'Saved']] as const).map(([k, l]) => (
-            <button key={k} type="button" className={`dtab ${k === tab ? 'on' : ''}`} role="tab" aria-selected={k === tab} onClick={() => setTab(k)}>{l}{k === 'saved' && s.saved.length > 0 && <span className="n">{s.saved.length}</span>}</button>
+            <TabButton key={k} kind="segment" on={k === tab} onClick={() => setTab(k)}>{l}{k === 'saved' && s.saved.length > 0 && <span className="n">{s.saved.length}</span>}</TabButton>
           ))}
         </div>
         {searching ? (

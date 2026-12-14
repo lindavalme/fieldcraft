@@ -495,8 +495,8 @@
 
 
 /* ═════════════════════════════════════════════════════════════════════
-   Fieldcraft mobile token layer   v0.3.0   (extends tokens.css v0.7.0)
-   Load AFTER tokens.css. Applies only inside [data-platform="mobile"], so the
+   Fieldcraft mobile token layer   v0.3.0   (extends the desktop tokens above)
+   Applies only inside [data-platform="mobile"], so the
    desktop dashboard is untouched. Nothing here edits a desktop token's value;
    it re-declares values for the mobile scope and adds a few new tokens.
 
@@ -522,7 +522,7 @@
                   stays apart from the yellow warning feedback color. Includes the lightbulb
                   shown inside Scout's card.
 
-   Spacing        8pt grid. The scale is --space-* in tokens.css (8, 16, 24, 32, 40, 48 ...),
+   Spacing        8pt grid. The scale is --space-* (8, 16, 24, 32, 40, 48 ...),
                   plus one half-step, --space-half (4px), for tight internal gaps only, such
                   as a label above a title. Margins, padding and gaps use those tokens, never
                   raw px. Sizes of new thumbnails, tiles and icon buttons sit on 8px steps
@@ -567,9 +567,9 @@
   --fw-display:700;                 /* Display and headline weight (34px and up) */
   --fw-hero:500;                    /* Grow goal heading (34px, white on navy). Two steps under --fw-display: light type on a dark ground reads heavier than it is, so it needs less weight than the 34px headings on light */
   --fw-title:600;                   /* Title and card-heading weight */
-  /* Sans weights, tunable per face. A face whose Regular is drawn heavier or lighter than Source Sans's can be matched here (see tokens-mobile-typeface.css). The serif keeps the standard weights. */
+  /* Sans weights, tunable per face. A face whose Regular is drawn heavier or lighter than Source Sans's can be matched here. The serif keeps the standard weights. */
   --fw-sans-regular:var(--fw-regular); --fw-sans-medium:var(--fw-medium); --fw-sans-semibold:var(--fw-semibold);
-  --fw-serif-regular:var(--fw-regular);   /* The serif's reading weight, tunable per serif face (see tokens-mobile-typeface.css) */
+  --fw-serif-regular:var(--fw-regular);   /* The serif's reading weight, tunable per serif face */
   --tracking-display:-0.03em; --tracking-h1:-0.025em; --tracking-h2:-0.02em; --tracking-h3:-0.012em;
 
   /* 2 · CONTROLS ─────────────────────────────────────────────────── */
@@ -577,7 +577,7 @@
   --control-px-default:20px; --control-px-compact:16px;
   --control-fs-default:16px; --control-fs-compact:15px;
   --control-lh-default:20px; --control-lh-compact:20px;
-  /* Re-declared so they re-resolve against the values above (tokens.css resolves them at :root) */
+  /* Re-declared so they re-resolve against the values above (the desktop layer resolves them at :root) */
   --control-h:var(--control-h-default);   --control-px:var(--control-px-default);
   --control-fs:var(--control-fs-default); --control-lh:var(--control-lh-default);
   --control-icon:20px;  --control-gap:8px;
@@ -624,7 +624,7 @@
   --part-growth-surface:var(--pathway-surface); --part-growth-mid:var(--pathway-mid); --part-growth-ink:var(--pathway-ink);
 }
 /* Alternate selected-tab color. Teal already means success and the data ramp in
-   tokens.css, so Navy is the recommendation. Set data-nav="teal" to compare. */
+   this file, so Navy is the recommendation. Set data-nav="teal" to compare. */
 [data-platform="mobile"][data-nav="teal"]{--nav-selected:var(--lagoon-700)}   /* 5.9:1 on the canvas base */
 
 /* 4 · MOOD RAMP: orb stops one step deeper (applies to the scope itself and to any nested mood scope) */
@@ -653,7 +653,7 @@
     var(--background-page-base);
 }
 
-/* Reduced motion: the swirl is an ambient loop, so it stops (the durations in tokens.css already collapse) */
+/* Reduced motion: the swirl is an ambient loop, so it stops (the durations above already collapse) */
 @media (prefers-reduced-motion:reduce){
   [data-platform="mobile"]{--orb-swirl:0}
 }
@@ -661,13 +661,13 @@
 
 /* ═════════════════════════════════════════════════════════════════════
    Fieldcraft mobile background options   DRAFT v0.1.0
-   Extends tokens.css and tokens-mobile.css. Load after tokens-mobile.css.
+   Extends the layers above.
 
    Two candidate page backgrounds. Choose one with data-bg="glow" or data-bg="cream"
    on the same element as data-platform="mobile". With no data-bg, the mobile layer's
    current background applies.
 
-   This file is a draft. Once one option is chosen, its block moves into tokens-mobile.css
+   This file is a draft. Once one option is chosen, its block moves into the mobile layer above
    (as v0.2.0) and the other block is deleted.
 
    glow   Near-white page lit by the orb. One color per screen, following the mood.
@@ -733,7 +733,7 @@
 
 
 /* Fieldcraft mobile typeface   v1.0.0
-   Extends tokens.css and tokens-mobile.css. Load after tokens-mobile.css and css/fonts.css.
+   Extends the layers above.
 
    Sans: Instrument Sans. Serif text: Literata (18pt optical size). Headings 21px and up: Literata Display (36pt optical size).
    Static weights 400, 500, 600, 700 only, so every weight resolves by name to a file, as it will in React Native.

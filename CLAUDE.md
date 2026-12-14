@@ -34,7 +34,7 @@ Read `docs/STATUS.md` first and update it at the end of a round; several threads
 - Do not reintroduce: a palette switcher, a Kitt tab, arrows on primary buttons, a second privacy sheet, daily computed scores on Home, an AI on/off choice for the learner.
 
 ## Design rules
-- Palette: Spruce #0E2229, Alabaster #FAF9F6, Amber #F59E0B, Eucalyptus #3A5F56, plus terracotta, slate and blush card washes with paper grain. Colors come from variables in `design/tokens.css` and `src/styles/base.css`, not new hex values. Ramps are spruce, amber, eucalyptus, ember, lagoon.
+- Palette: Spruce #0E2229, Alabaster #FAF9F6, Amber #F59E0B, Eucalyptus #3A5F56, plus terracotta, slate and blush card washes with paper grain. Colors come from variables in `src/styles/base.css` (the one token source), not new hex values. Ramps are spruce, amber, eucalyptus, ember, lagoon.
 - Amber: one dominant Amber element per viewport, at most 5% of any artwork. Primary CTA is Spruce on light screens and Amber on Spruce zones. Amber as the default CTA was rejected.
 - Buttons: stack by default, full width, primary on top. Side by side only for two short labels on one card or row, primary left and secondary right (the Rehearse offer card, Delete for good and Cancel). Below 360 wide the offer card stacks. One primary per surface. A text link never sits beside a button, except the Save to Kept notes and Skip pair. Press scales to 0.98 with a ripple; both off under reduced motion.
 - Nav: four tabs, Home, Pathway, Insights, Discover. The top bar (mark left, avatar right) is identical on every tab. Switching tabs does not slide or cross-fade.

@@ -57,7 +57,7 @@
   }
  },
  "rawButtons": {
-  "src/App.tsx": 4,
+  "src/App.tsx": 3,
   "src/components/AskKitt.tsx": 3,
   "src/components/Composer.tsx": 1,
   "src/components/Drawer.tsx": 2,
@@ -65,19 +65,18 @@
   "src/components/Keyboard.tsx": 6,
   "src/components/Pill.tsx": 1,
   "src/components/PrivacyTag.tsx": 1,
-  "src/components/Scenarios.tsx": 7,
+  "src/components/Scenarios.tsx": 6,
   "src/components/Sheet.tsx": 1,
   "src/components/SubView.tsx": 1,
-  "src/components/Thread.tsx": 1,
   "src/components/Toggle.tsx": 1,
   "src/screens/Article.tsx": 2,
-  "src/screens/Discover.tsx": 11,
-  "src/screens/Flow.tsx": 6,
+  "src/screens/Discover.tsx": 8,
+  "src/screens/Flow.tsx": 5,
   "src/screens/Home.tsx": 9,
   "src/screens/Insights.tsx": 3,
   "src/screens/Notes.tsx": 6,
-  "src/screens/Pathway.tsx": 6,
-  "src/screens/Rehearse.tsx": 7,
+  "src/screens/Pathway.tsx": 4,
+  "src/screens/Rehearse.tsx": 6,
   "src/screens/Results.tsx": 1,
   "src/screens/Settings.tsx": 1
  }

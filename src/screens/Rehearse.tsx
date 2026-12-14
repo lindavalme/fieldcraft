@@ -12,6 +12,7 @@ import { useApp } from '../store';
 import { useAdvance } from '../advance';
 import { BRIEFS, GENERIC_OPENER, HINTS, LEVEL_D, LINES, NAMES, OPENERS, PERSONAS, SCENES, WK_SAY, roleLabel } from '../data';
 import { prefersReducedMotion } from '../lib';
+import { Chip } from '../components/Chip';
 
 type Msg = { id: number; kind: 'me' | 'char' | 'whisper'; text: string };
 let dbMeta = 'Dana · 1 min';
@@ -71,7 +72,7 @@ function Role() {
         <div ref={end} />
       </div>
       <div className="rdock">
-        <div className="rchips"><button type="button" className="chip" onClick={() => { push('whisper', HINTS[hint.current % 3]); hint.current++; }}><Icon className="icf" name="bulb" />Get a hint</button></div>
+        <div className="rchips"><Chip onClick={() => { push('whisper', HINTS[hint.current % 3]); hint.current++; }}><Icon className="icf" name="bulb" />Get a hint</Chip></div>
         <Composer placeholder={`Reply to ${name}`} label="Your reply" onSend={send} />
         <TrustLine />
       </div>

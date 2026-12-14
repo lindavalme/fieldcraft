@@ -5,6 +5,7 @@ import { TrustLine } from './PrivacyTag';
 import { KittFace } from './KittFace';
 
 import { scrollToEnd } from '../scrollToEnd';
+import { Chip } from './Chip';
 
 /* The conversation with Kitt: messages, offers, composer and the trust line. */
 export function Thread({ thread, placeholder = 'Reply to Kitt', card }: { thread: KittThread; placeholder?: string; card?: React.ReactNode }) {
@@ -26,7 +27,7 @@ export function Thread({ thread, placeholder = 'Reply to Kitt', card }: { thread
           {card}
           {thread.offers.length > 0 && (
             <div className="m-chips hk-offer">
-              {thread.offers.map(o => <button key={o.label} type="button" className="chip" onPointerDown={e => e.preventDefault()} onClick={o.onPick}>{o.label}</button>)}
+              {thread.offers.map(o => <Chip key={o.label} onPointerDown={e => e.preventDefault()} onClick={o.onPick}>{o.label}</Chip>)}
             </div>
           )}
           <div ref={end} />
