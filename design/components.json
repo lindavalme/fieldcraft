@@ -33,6 +33,105 @@
       "use": ["Put an Icon inside. Keep the hit area 40px or more, 44px in drawers."],
       "avoid": ["An icon-only button without a label.", "Text inside an IconButton."]
     },
+    "Chip": {
+      "file": "src/components/Chip.tsx",
+      "purpose": "A small pill for choosing or filtering: Kitt's reply choices, Discover filters, Get a hint.",
+      "props": {
+        "on": {
+          "type": "boolean",
+          "default": false,
+          "note": "Marks the chosen chip."
+        }
+      },
+      "states": [
+        "rest",
+        "hover",
+        "pressed",
+        "on",
+        "focus-visible"
+      ],
+      "tokens": [
+        "--focus-ring"
+      ],
+      "use": [
+        "A short label of one to three words.",
+        "Several chips in a row when the person picks one."
+      ],
+      "avoid": [
+        "Using a chip as a button for a main action. Use Button.",
+        "Long labels that wrap."
+      ]
+    },
+    "TabButton": {
+      "file": "src/components/TabButton.tsx",
+      "purpose": "A tab in the bottom navigation, or one view in a row of views on a screen.",
+      "props": {
+        "kind": {
+          "type": "'bar' | 'segment'",
+          "default": "bar",
+          "values": {
+            "bar": "Bottom navigation tab with an icon above its label.",
+            "segment": "One view in a row of views, such as the Discover tabs. Carries the tab role and aria-selected."
+          }
+        },
+        "on": {
+          "type": "boolean",
+          "default": false,
+          "note": "The current tab."
+        }
+      },
+      "states": [
+        "rest",
+        "on",
+        "focus-visible"
+      ],
+      "tokens": [
+        "--focus-ring"
+      ],
+      "use": [
+        "Four bar tabs: Home, Pathway, Insights, Discover.",
+        "Switching tabs does not slide or cross-fade."
+      ],
+      "avoid": [
+        "A fifth bottom tab.",
+        "A Kitt tab. Kitt opens in the Ask Kitt sheet."
+      ]
+    },
+    "Row": {
+      "file": "src/components/Row.tsx",
+      "purpose": "A full-width tappable row: a pathway to choose, a focus area, a scenario or an expandable step.",
+      "props": {
+        "variant": {
+          "type": "'goal' | 'focus' | 'scenario' | 'step'",
+          "required": true,
+          "values": {
+            "goal": "A pathway to choose, with a check on the right.",
+            "focus": "A focus area in the intro, up to three can be on.",
+            "scenario": "A scenario in the Try a scenario panel.",
+            "step": "An expandable pathway step."
+          }
+        },
+        "on": {
+          "type": "boolean",
+          "default": false,
+          "note": "The chosen or current row."
+        }
+      },
+      "states": [
+        "rest",
+        "on",
+        "focus-visible"
+      ],
+      "tokens": [
+        "--focus-ring"
+      ],
+      "use": [
+        "Keep the whole row tappable at 44px or more."
+      ],
+      "avoid": [
+        "Putting a second button inside a row."
+      ]
+    },
     "Pill": {
       "file": "src/components/Pill.tsx",
       "purpose": "Contrasting reply choices in a Kitt check-in.",

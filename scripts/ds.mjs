@@ -118,7 +118,7 @@ for (const tsx of walk('src', ['.tsx'])) {
   if (hx) counts[tsx] = { hex: hx, primitiveVars: 0, fontFamily: 0, fontSizePx: 0 };
 }
 /* Raw <button> elements outside the shared button components, per file. Ratchet: new ones fail, so a new action uses Button, TextLink or IconButton. */
-const SHARED_BUTTONS = ['src/components/Button.tsx', 'src/components/TextLink.tsx', 'src/components/IconButton.tsx'];
+const SHARED_BUTTONS = ['src/components/Button.tsx', 'src/components/TextLink.tsx', 'src/components/IconButton.tsx', 'src/components/Chip.tsx', 'src/components/TabButton.tsx', 'src/components/Row.tsx'];
 const rawButtons = {};
 for (const tsx of walk('src', ['.tsx'])) {
   if (SHARED_BUTTONS.includes(tsx)) continue;
@@ -145,7 +145,7 @@ for (const [f, n] of Object.entries(rawButtons)) {
   const allowed = (baseline.rawButtons || {})[f] ?? 0;
   if (n > allowed) fail('buttons', `${f}: ${n} raw <button> (baseline ${allowed}). Use Button, TextLink or IconButton from src/components/.`);
 }
-notes.push(`raw <button> elements outside Button, TextLink and IconButton: ${rawTotal} (chips, tabs, rows, keys and other selection controls)`);
+notes.push(`raw <button> elements outside the shared button components (Button, TextLink, IconButton, Chip, TabButton, Row): ${rawTotal} (chips, tabs, rows, keys and other selection controls)`);
 notes.push(`existing hard-coded values still to migrate: ${total.hex} hex, ${total.primitiveVars} primitive refs, ${total.fontFamily} font-family, ${total.fontSizePx} px font sizes`);
 
 /* 5. copy rules: no em dashes in source, no banned names */

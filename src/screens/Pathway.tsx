@@ -8,13 +8,14 @@ import { useApp } from '../store';
 import { useAdvance } from '../advance';
 import { hop, hopFly } from '../hop';
 import { READS } from '../data';
+import { Row } from '../components/Row';
 
 
 const STEP_WASH: Record<StepType, string> = { Course: 'terracotta', Skill: 'terracotta', Activity: 'blush', Practice: 'blush', 'Check-in': 'slate' };
 const NrRow = ({ cls, onClick, node, children, meta, expanded }: { cls: string; onClick: () => void; node: ReactNode; children: ReactNode; meta?: string; expanded?: boolean }) => (
-  <button type="button" className={`nr-row ${cls}`} onClick={onClick} aria-expanded={expanded}>
+  <Row variant="step" className={cls} onClick={onClick} aria-expanded={expanded}>
     <span className="nr-col">{node}</span><span className="nr-t">{children}</span>{meta && <span className="ps-m">{meta}</span>}
-  </button>
+  </Row>
 );
 const OrgChip = ({ x }: { x: ModelStep }) => x.org ? <span className="tags"><span className="tag">From your org</span>{x.req && <span className="tag tag-q">Required</span>}</span> : null;
 const PinSvg = () => (<><span className="ps-pin"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 36C14 36 2 23 2 14a12 12 0 1 1 24 0c0 9-12 22-12 22z" /><circle cx="14" cy="14" r="4.5" /></svg></span><i className="ps-rip" /></>);
@@ -198,10 +199,10 @@ export function SwitchSheet() {
       {ROLES[s.prefs.role].paths.map((q, i) => {
         const dn = i === cur ? m.done : q.at, pt = q.parts[q.steps[Math.min(dn, q.steps.length - 1)]?.part ?? 0];
         return (
-          <button key={q.name} type="button" className={`gl-row${pick === i ? ' on' : ''}`} aria-pressed={pick === i} onClick={() => setPick(i)}>
+          <Row key={q.name} variant="goal" on={pick === i} aria-pressed={pick === i} onClick={() => setPick(i)}>
             <span>{i === orgIdxOf(s.org, s.prefs) && <span className="fc-tag">From your employer</span>}<b>{q.name}</b><small>Next up: {pt.title} · {Math.round((Math.min(dn, q.steps.length) / q.steps.length) * 100)}% complete</small></span>
             <span className="gl-ck">{pick === i && <Icon name="check" />}</span>
-          </button>
+          </Row>
         );
       })}
       <p className="pc-note">{pick === cur ? 'This is your current pathway.' : ''}</p>

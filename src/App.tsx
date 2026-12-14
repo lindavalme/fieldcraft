@@ -22,6 +22,7 @@ import { useKittThread } from './kitt';
 import { Keyboard } from './components/Keyboard';
 import { Scenarios } from './components/Scenarios';
 import { NOTE_ASK, FLOW, GUESS, NOT_SURE, WRAP, type CardKey, CHECKINS, NEW_STEP, SIDE_WHEN, SKIP_LINE, type Pill } from './data';
+import { TabButton } from './components/TabButton';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'home', label: 'Home', icon: 'home' }, { id: 'pathway', label: 'Pathway', icon: 'route' },
@@ -248,9 +249,9 @@ function Shell() {
             {flow && !covered && <Flow key={flow} mode={flow === 'intro' || flow === 'introresults' ? 'intro' : 'results'} atResults={flow === 'introresults'} />}
             <nav className={`tabs${app.scene || flow || app.sub ? ' hide' : ''}`} aria-label="Main" {...inert}>
               {TABS.map(t => (
-                <button key={t.id} type="button" className={`tab${tab === t.id && !results ? ' on' : ''}`} onClick={() => setTab(t.id)}>
+                <TabButton key={t.id} on={tab === t.id && !results} onClick={() => setTab(t.id)}>
                   <span className="ico"><Icon name={t.icon} />{t.id === 'pathway' && orgCount > 0 && <b className="cnt">{orgCount}</b>}</span>{t.label}
-                </button>
+                </TabButton>
               ))}
             </nav>
             {homeFold && <div className="fs fs-home on" aria-live="polite"><Fold title={homeFold.title} rows={[['What I wrote', homeFold.text]]} n={homeFold.n} onHome={() => setHomeFold(null)} /></div>}

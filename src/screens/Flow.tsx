@@ -8,6 +8,7 @@ import { CONTENT } from '../content';
 import { ROLES } from '../model';
 import { useApp } from '../store';
 import { prefersReducedMotion } from '../lib';
+import { Row } from '../components/Row';
 
 type Phase = { k: 'intro'; i: number } | { k: 'q'; i: number } | { k: 'gather' } | { k: 'result' } | { k: 'offer' };
 const dot = (n: number, k: number) => (n < k ? 'on' : n === k ? 'on cur' : '');
@@ -121,7 +122,7 @@ export function Flow({ mode, atResults = false }: { mode: 'intro' | 'results'; a
             {up && <div className={`in-page${rev ? ' rev' : ''}`} key={page}>
               {page === 'first' && <><p className="in-pre in-first">You’re about two minutes from your starting point</p><ol className="in-steps">{['Choose what to focus on', 'Rate six statements', 'Get your starting point and plan'].map((t, k) => <li key={t}><span aria-hidden="true">{k + 1}</span>{t}</li>)}</ol></>}
               {page === 'focus' && <><h1 className="in-h" tabIndex={-1}>What would you like to focus on?</h1><p className="in-p">Pick up to three. They help suggest where to start, and you can change them later.</p>
-                <div className="fc-rows" role="group" aria-label="Focus areas">{CONTENT.focus.map((x, k) => { const on = s.focus.includes(k); return <button key={k} type="button" className={`fc-row${on ? ' on' : ''}${!on && full ? ' dim' : ''}`} aria-pressed={on} onClick={() => d({ type: 'focus', k })}><span className="fc-ic" aria-hidden="true"><Icon name={FC_ICON[k] || 'spark'} /></span><span className="fc-lb">{x.t}</span><span className="fc-ck" aria-hidden="true"><Icon name="check" /></span></button>; })}</div>
+                <div className="fc-rows" role="group" aria-label="Focus areas">{CONTENT.focus.map((x, k) => { const on = s.focus.includes(k); return <Row key={k} variant="focus" on={on} className={!on && full ? 'dim' : ''} aria-pressed={on} onClick={() => d({ type: 'focus', k })}><span className="fc-ic" aria-hidden="true"><Icon name={FC_ICON[k] || 'spark'} /></span><span className="fc-lb">{x.t}</span><span className="fc-ck" aria-hidden="true"><Icon name="check" /></span></Row>; })}</div>
                 <p className="sr-only" id="fc-note" aria-live="polite">{full ? 'Three picked. Unpick one to choose another.' : ''}</p>
                 </>}
               {page === 'offer' && (before ? <><h1 className="in-h" tabIndex={-1}>Your pathway</h1><p className="in-p">Your employer added this for you.</p><div className="fc-grp" role="group" aria-label="Your pathway">{card(main, 'From your employer', true)}</div><h2 className="fc-q">Add one that fits your picks?</h2>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Row } from './Row';
 
 export type ScenarioId = 'intro' | 'results' | 'new' | 'home' | 'rehearse' | 'after' | 'moved' | 'pathway' | 'orgafter' | 'orgbefore';
 interface Item { id: ScenarioId; title: string; line: string }
@@ -25,10 +26,10 @@ export function Scenarios({ ai, onPick, onAi }: { ai: boolean; onPick: (id: Scen
   const i = STORY.findIndex(x => x.id === cur);
   const row = (x: Item, n?: number) => (
     <li key={x.id}>
-      <button type="button" className={`sc-row${cur === x.id ? ' on' : ''}`} aria-current={cur === x.id ? 'step' : undefined} onClick={() => go(x.id)}>
+      <Row variant="scenario" on={cur === x.id} aria-current={cur === x.id ? 'step' : undefined} onClick={() => go(x.id)}>
         <span className="sc-n" aria-hidden="true">{n ?? '→'}</span>
         <span><b>{x.title}</b><small>{x.line}</small></span>
-      </button>
+      </Row>
     </li>
   );
   return (
