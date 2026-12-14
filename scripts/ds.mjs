@@ -70,7 +70,7 @@ if (cmd === 'tokens') {
 const problems = [], notes = [];
 const fail = (area, msg) => problems.push(`[${area}] ${msg}`);
 const { vals, out: tokens } = buildTokens();
-const allCss = [...walk('src', ['.css']), 'design/tokens.css'];
+const allCss = [...walk('src', ['.css'])];
 
 /* 1. tokens.json is current */
 try {

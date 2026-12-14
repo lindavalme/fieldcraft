@@ -20,7 +20,7 @@ React 18, TypeScript (strict), Vite. No router, no UI library, no network calls.
 | `styles/` | CSS by area, imported in order from `index.css`. Fonts and images are real files in `assets/` |
 
 ## Design tokens
-`design/tokens.css` and the mobile token files are the source. `styles/base.css` carries the resolved variables the app uses. Colors come from variables, not new hex values. The design-system site (`ds-fieldcraft/`) builds from `design/`.
+`src/styles/base.css` is the one token source. `design/tokens.json` is generated from it, and the design-system site reads it for the color ramps. Colors come from variables, not new hex values. The design-system site (`ds-fieldcraft/`) builds from `design/`.
 
 ## Builds
 - `npm run build`: type-check, then one self-contained `dist/index.html` for previews and embeds.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the Fieldcraft design system site into dist/index.html (single file, no network).
-Inputs: the Fieldcraft app's tokens.css, icons-lucide.js, fonts and logomark. Nothing else.
+Inputs: the Fieldcraft app's src/styles/base.css (the one token source), icons-lucide.js, fonts and logomark. Nothing else.
 Usage: python3 build.py [APP_ROOT]   (APP_ROOT defaults to the staged copy of the app)"""
 import base64, os, re, sys, html
 
@@ -10,7 +10,7 @@ def app(p): return os.path.join(APP, p)
 def rd(p): return open(p, encoding='utf-8').read()
 
 # ---------- inputs ----------
-tokens = rd(app('design/tokens.css'))
+tokens = rd(app('src/styles/base.css'))
 icons_js = rd(app('design/icons-lucide.js'))
 logo = rd(app('ds-casestudy/fieldcraft-logomark.svg')) if os.path.exists(app('ds-casestudy/fieldcraft-logomark.svg')) else rd(app('design/assets/logo/fieldcraft-logomark.svg'))
 logo_inner = re.search(r'<g id="logomark">(.*)</g>', logo, re.S).group(1)
