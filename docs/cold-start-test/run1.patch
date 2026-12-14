@@ -1,0 +1,160 @@
+diff --git a/docs/STATUS.md b/docs/STATUS.md
+index 1e690ef..af1237c 100644
+--- a/docs/STATUS.md
++++ b/docs/STATUS.md
+@@ -2,6 +2,9 @@
+ 
+ Last updated 2026-12-08 (build thread added the React sync note below).
+ 
++## Weekly reflection (2026-12-14)
++- New sub-screen `src/screens/Week.tsx` (`sub: 'week'`), opened from a "This week" row on Insights. Shows this week's sessions (from `sess`), three text prompts (`WEEK_PROMPTS` in `data.ts`), then "Save to Kept notes" (adds a note with its own question labels via `KeptNote.q`) or "Skip this week". No Kitt strip, private tag as in Reflection. Not added to the product spec's first-run or Home flows. Lint, tests, ds:check pass; not opened in a browser or on a device.
++
+ ## Gap fixes (2026-12-14, stacked on the upgrade below)
+ - One token source: `src/styles/base.css`. `design/tokens.css` and the three mobile token files were subsets of it and are removed; the docs site reads ramps from base.css. `npm run ds:tokens` still writes `design/tokens.json` (445 tokens).
+ - New shared components `Chip`, `TabButton` (bottom bar and segment tabs), `Row` (goal, focus, scenario, step) and `TabBar`, all in `design/components.json`. Raw buttons 83 to 73 (ratchet lowered). Class output matches before and after on the four tabs; Rehearse, Settings and sheets were not compared. Still without a shared component: keys, sheet and drawer rows, card buttons.
+diff --git a/src/App.tsx b/src/App.tsx
+index 1503971..22d0192 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -13,6 +13,7 @@ import { DEFS_SVG } from './defs.html';
+ import { pathModel, orgIdxOf, ROLES } from './model';
+ import { RehearseView, SetupSheet, DebriefSheet, Walkthrough } from './screens/Rehearse';
+ import { Kept, Note, Credits, Reflect, Fold } from './screens/Notes';
++import { WeekReflection } from './screens/Week';
+ import { Article } from './screens/Article';
+ import { Flow } from './screens/Flow';
+ import { Drawer } from './components/Drawer';
+@@ -229,7 +230,7 @@ function Shell() {
+             <section id="v-insights" aria-label="Insights" className={`view tabbed pz${tab === 'insights' && !app.scene ? ' on' : ''}`} {...inert}><Insights /></section>
+             <section id="v-discover" aria-label="Discover" className={`view tabbed${tab === 'discover' && !app.scene ? ' on' : ''}`} {...inert}><Discover /></section>
+             <Settings />
+-            <Kept /><Note /><Credits /><Reflect /><Walkthrough />
++            <Kept /><Note /><Credits /><Reflect /><WeekReflection /><Walkthrough />
+             <RehearseView /><Article />
+             {flow && !covered && <Flow key={flow} mode={flow === 'intro' || flow === 'introresults' ? 'intro' : 'results'} atResults={flow === 'introresults'} />}
+             <TabBar tab={results ? null : tab} hidden={!!(app.scene || flow || app.sub)} inert={inert} orgCount={orgCount} onTab={setTab} />
+diff --git a/src/data.ts b/src/data.ts
+index e7e7039..1f5812f 100644
+--- a/src/data.ts
++++ b/src/data.ts
+@@ -129,3 +129,7 @@ export const GUESS: [RegExp, string][] = [
+ ];
+ export const NOT_SURE = 'I am not sure I caught that. Which of these is closest?';
+ export const WRAP = 'Okay. It will be on Home whenever you want it.';
++
++/* Weekly reflection: three prompts, answered in text. */
++export const WEEK_PROMPTS = ['What went the way I wanted', 'What I would do differently', 'What I want to carry into next week'] as const;
++export const WEEK_HINTS = ['A moment you handled well, big or small.', 'One thing, without judging yourself for it.', 'A single thing is plenty.'] as const;
+diff --git a/src/screens/Insights.tsx b/src/screens/Insights.tsx
+index 37a0f1c..9c575c3 100644
+--- a/src/screens/Insights.tsx
++++ b/src/screens/Insights.tsx
+@@ -67,6 +67,9 @@ export function Insights() {
+           <span className="az-key st" aria-hidden="true" />Strongest <span className="az-key go" aria-hidden="true" />A good place to start
+           <br />{view === 'radar' ? 'Dashed line: your first check in September. Tap an area to see more.' : 'The mark on each line is where your last check put you.'}
+         </p>
++        <div className="group">This week</div>
++        <p className="wk-line">Look back on what you practiced and write down what you want to keep. It takes a few minutes and stays private to you.</p>
++        <Button variant="secondary" block onClick={() => d({ type: 'sub', sub: 'week', from: 'Insights' })}>Look back on your week</Button>
+         <div className="group">Progress this quarter</div>
+         {['Completed 3 courses', 'Finished Listening without fixing · helped lift Giving feedback', 'Reached stage 2 on your pathway'].map(m => (
+           <div key={m} className="ms"><Icon className="ck" name="check" /><span>{m}</span></div>
+diff --git a/src/screens/Notes.tsx b/src/screens/Notes.tsx
+index 6ce29de..7c77ce1 100644
+--- a/src/screens/Notes.tsx
++++ b/src/screens/Notes.tsx
+@@ -53,7 +53,7 @@ export function Note() {
+         <div className="rf-sheet kn-sheet">
+           <div className="rf-meta"><span>{n.d.split(',')[0]}</span><span>{n.d.split(',').slice(1).join(',').trim()}</span></div>
+           <h1>{n.t}</h1>
+-          {NOTE_Q.map((q, k) => <div key={q}><div className="rf-q">{q}</div><p className={`kn-a${n.a[k] ? '' : ' empty'}`}>{n.a[k] || 'Nothing written'}</p></div>)}
++          {(n.q ?? NOTE_Q).map((q, k) => <div key={q}><div className="rf-q">{q}</div><p className={`kn-a${n.a[k] ? '' : ' empty'}`}>{n.a[k] || 'Nothing written'}</p></div>)}
+         </div>
+         <div className="kn-foot">
+           <Priv className="sb-priv rf-priv" />
+diff --git a/src/screens/Week.tsx b/src/screens/Week.tsx
+new file mode 100644
+index 0000000..d39cca0
+--- /dev/null
++++ b/src/screens/Week.tsx
+@@ -0,0 +1,45 @@
++import { useEffect, useState } from 'react';
++import { SubView } from '../components/SubView';
++import { Button } from '../components/Button';
++import { Priv } from './Notes';
++import { WEEK_PROMPTS, WEEK_HINTS } from '../data';
++import { useApp } from '../store';
++
++const mins = (m: string) => parseInt(m, 10) || 0;
++
++/* Weekly reflection: what Sam practiced this week (from the session list), three prompts, then save to Kept notes or skip. */
++export function WeekReflection() {
++  const { s, d, toast } = useApp();
++  const on = s.sub === 'week';
++  const [v, setV] = useState(['', '', '']);
++  useEffect(() => { if (on) setV(['', '', '']); }, [on]);
++  const week = s.sess.filter(x => x.g === 'This week');
++  const total = week.reduce((t, x) => t + mins(x.m), 0);
++  const close = () => d({ type: 'sub', sub: null });
++  const save = () => {
++    d({ type: 'kept', notes: [{ d: 'Sun, Dec 14', t: 'Looking back on the week', a: v, q: [...WEEK_PROMPTS] }, ...s.kept] });
++    close(); toast('Saved to Kept notes');
++  };
++  return (
++    <SubView name="week" back="Insights" onBack={close}>
++      <h1 className="sb-h">Your week</h1>
++      <p className="sb-lead tight">{week.length === 0 ? 'Nothing practiced this week, and that is fine.' : `${week.length} ${week.length === 1 ? 'session' : 'sessions'}, ${total} minutes of practice.`}</p>
++      {week.length > 0 && <ul className="wk-list">{week.map(x => <li key={x.t + x.d}><b>{x.t}</b><span>{x.d} · {x.m}</span><p>{x.s}</p></li>)}</ul>}
++      <div className="rf-sheet wk-sheet">
++        <div className="rf-meta"><span>Sunday</span><span>Dec 14</span></div>
++        {WEEK_PROMPTS.map((q, i) => (
++          <div key={q}>
++            <label className="rf-q" htmlFor={`wk-${i}`}>{q}</label>
++            <p className="wk-hint" id={`wk-h${i}`}>{WEEK_HINTS[i]}</p>
++            <textarea id={`wk-${i}`} rows={2} aria-describedby={`wk-h${i}`} value={v[i]} onChange={e => setV(x => x.map((y, j) => (j === i ? e.target.value : y)))} />
++          </div>
++        ))}
++      </div>
++      <div className="wk-actions">
++        <Button block onClick={save}>Save to Kept notes</Button>
++        <Button block variant="secondary" onClick={close}>Skip this week</Button>
++      </div>
++      <Priv className="sb-priv rf-priv" />
++    </SubView>
++  );
++}
+diff --git a/src/store.tsx b/src/store.tsx
+index 3949ff3..5111156 100644
+--- a/src/store.tsx
++++ b/src/store.tsx
+@@ -5,8 +5,8 @@ import { NO_FILTERS, type Filters } from './discover';
+ export interface SideItem { id: string; t: string; min: number; when: string }
+ export type Tab = 'home' | 'pathway' | 'insights' | 'discover';
+ export type SheetName = 'privacy' | 'type' | 'why' | 'area' | 'switch' | 'part' | 'filter' | 'step' | 'setup' | 'debrief' | null;
+-export type SubName = 'settings' | 'kept' | 'note' | 'credits' | 'article' | 'walk' | 'reflect' | null;
+-export interface KeptNote { d: string; t: string; a: string[] }
++export type SubName = 'settings' | 'kept' | 'note' | 'credits' | 'article' | 'walk' | 'reflect' | 'week' | null;
++export interface KeptNote { d: string; t: string; a: string[]; q?: string[] }
+ export interface Sess { t: string; d: string; m: string; s: string; g: string; rp?: boolean }
+ export interface RCfg { scene: string; persona: string; level: 'Open' | 'Guarded' | 'Resistant'; custom: string; side: boolean; key: number }
+ export const KEPT_SEED: KeptNote[] = [
+diff --git a/src/styles/kitt.css b/src/styles/kitt.css
+index bd3d05b..84ab373 100644
+--- a/src/styles/kitt.css
++++ b/src/styles/kitt.css
+@@ -836,3 +836,15 @@ div p.priv-line{font-size:14px;line-height:1.4;color:var(--ink-soft)}
+   .rx.framed .sc-open:focus-visible{outline-color:#FAF9F6}
+ }
+ 
++
++/* Weekly reflection */
++.wk-line{margin:0 0 var(--space-1);font:var(--fw-regular) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-body)}
++.wk-list{list-style:none;margin:0 0 var(--space-2);padding:0}
++.wk-list li{padding:var(--space-1) 0;border-bottom:1px solid var(--border-subtle);overflow-wrap:anywhere}
++.wk-list b{display:block;font:var(--fw-semibold) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-heading)}
++.wk-list span{display:block;font:var(--fw-regular) var(--fs-sm)/1.4 var(--font-sans);color:var(--text-muted)}
++.wk-list p{margin:var(--space-half) 0 0;font:var(--fw-regular) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-body)}
++.wk-sheet{margin:var(--space-2) 0 0}
++.wk-hint{margin:0;font:var(--fw-regular) var(--fs-sm)/1.4 var(--font-sans);color:var(--text-muted)}
++.wk-actions{display:flex;flex-direction:column;gap:var(--space-1);margin:var(--space-2) 0 0}
++.wk-actions~.rf-priv{margin:var(--space-1) 0 0}
