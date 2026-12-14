@@ -1,13 +1,25 @@
 # Where things stand (read first, update when you finish a round)
 
-Last updated 2026-12-08 (build thread added the React sync note below).
+Last updated 2026-12-14 (cold-start test added below).
+
+## Gap fixes (2026-12-14, stacked on the upgrade below)
+- One token source: `src/styles/base.css`. `design/tokens.css` and the three mobile token files were subsets of it and are removed; the docs site reads ramps from base.css. `npm run ds:tokens` still writes `design/tokens.json` (445 tokens).
+- New shared components `Chip`, `TabButton` (bottom bar and segment tabs), `Row` (goal, focus, scenario, step) and `TabBar`, all in `design/components.json`. Raw buttons 83 to 73 (ratchet lowered). Class output matches before and after on the four tabs; Rehearse, Settings and sheets were not compared. Still without a shared component: keys, sheet and drawer rows, card buttons.
+- `App.tsx` split: `mode.ts` (URL modes, tab list), `TabBar`, `Cover`, `FrameBar`, `useFitToWindow`. The Shell function still holds the Kitt and Home state.
+- Tests: jsdom render tests for the shell (four tabs, each tab shows one screen, Discover segment tabs) and the shared components. 28 tests.
+- Headless Chromium only.
+
+## Design-system upgrade (2026-12-14)
+- Docs site shows real components: `ds-fieldcraft/live/` bundles `Button`, `TextLink`, `IconButton` and `Pill` from `src/components` with the app CSS in a shadow root, with prop controls from `design/components.json`. Build with `npm run ds:site` (bundle, then `build.py`). Without the bundle the site still builds and the demo areas stay empty.
+- "How it is built" page now has the architecture diagram, the check loop and three code blocks from the repo. Standalone images and snippet text are in `case-study-assets/ds-code/`.
+- Checked in headless Chromium only. Not on a device.
 
 ## AI-ready design system (2026-12-13)
 - Added `llms.txt`, `docs/DESIGN-RULES.md`, `design/tokens.json` (generated, `npm run ds:tokens`), `design/components.json` (props, states, tokens, use and avoid, contrast pairs) and `npm run ds:check` (in CI). Existing hard-coded values are counted in `scripts/ds-baseline.json` and can only go down; three undefined variables are listed in `scripts/ds-known.json`.
-- Tested with a fresh agent given only the repo: it built a new screen with real components and tokens and passed the checks. Not opened in a browser by that agent.
+- Cold-start test run 2026-12-14 (see `docs/cold-start-test/`): two fresh agents, each given a clean clone, built a Weekly reflection screen and a Reminders screen. Both passed ds:check, lint, tests, build:web and a11y untouched, with no new hex or raw buttons, and both looked at home in the app. Partial misses: neither ran a11y or opened a browser, one skipped spec and contrast-pair updates, one listed an untested contrast pair. The earlier 2026-12-13 note that a fresh agent had done this was not independently verified.
 - Independent check 2026-12-13: ds:check, lint, tests, build:web and a11y pass; a new hex, undefined variable and em dash each fail ds:check. Case study sections added in `docs/case-study/`.
 - Gaps closed 2026-12-13: `ds:check` now compares each spec'd prop's values (for example `Button` variants) with the code's type union, and counts raw `<button>` per file (83 left, baselined, ratchet). Added `TextLink` and `IconButton`; real actions use `Button` (new `card` and `cardTonal` variants for offer cards). The decorative `.fbar` status strip is excluded from axe, so `a11y-known.json` is empty. Class names, labels and sizes of every button on the four tabs matched before and after; Rehearse, Settings and sheets were not compared. Still open: chips, tabs, rows and keys have no shared component.
-- Open: `design/tokens.css` and `src/styles/base.css` carry duplicate token declarations; `Priv` in `Notes.tsx` is a second privacy line.
+- Open: `Priv` in `Notes.tsx` is a second privacy line.
 
 ## Design-system site, publish pass (2026-12-12)
 - Screens retaken from the live app. "How it is built" now describes the one React build. Rehearse shows the direct start from Kitt's offer. Slogan-style headings rewritten in plain words. Small-phone overflow and two unlabeled demo buttons fixed.

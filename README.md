@@ -7,7 +7,7 @@ Live prototype: https://fieldcraft-app-henna.vercel.app/ (add `?embed=1` for the
 ## Which build to open
 
 - The app is at the repo root: React 18, TypeScript (strict), Vite, one typed reducer store. Source is in `src/`.
-- `design/` holds the design sources the app and the design-system site share: `tokens.css`, the mobile token files, the Lucide icon subset, fonts, Kitt art, paper textures and sprigs.
+- `design/` holds the design sources the app and the design-system site share: the Lucide icon subset, fonts, Kitt art, paper textures and sprigs.
 - `ds-fieldcraft/` is the design-system site, built from the app.
 
 ## Run it
@@ -30,7 +30,7 @@ npm run build    # type-check, then one file in dist/
 
 ## How it is built
 
-- Design tokens live in `design/tokens.css`; colors come from variables, not new hex values.
+- Design tokens live in `src/styles/base.css` (the one source; `npm run ds:tokens` generates `design/tokens.json` from it); colors come from variables, not new hex values.
 - Content is data (`content.ts`), screens only read from it.
 - Motion has reduced-motion fallbacks. Kitt's replies are scripted; there is no network call.
 - Checked in headless Chromium only, not yet on a real device.

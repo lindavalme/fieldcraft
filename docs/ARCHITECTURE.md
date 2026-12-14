@@ -3,12 +3,13 @@
 How the Fieldcraft app (root `src/`) is put together. Product decisions are in `PRODUCT-SPEC.md`; working rules are in `../CLAUDE.md`.
 
 ## Stack
-React 18, TypeScript (strict), Vite. No router, no UI library, no network calls. Kitt's replies are scripted. Tests use Vitest; lint is ESLint with the react-hooks rules.
+React 18, TypeScript (strict), Vite. No router, no UI library, no network calls. Kitt's replies are scripted. Tests use Vitest (pure logic, plus jsdom render tests for the shell and shared components); lint is ESLint with the react-hooks rules.
 
 ## Layout (`src`)
 | Path | Role |
 | --- | --- |
-| `main.tsx`, `App.tsx` | Entry and the shell: tab bar, sheets, sub-screens, the first-run flow |
+| `main.tsx`, `App.tsx` | Entry and the shell: sheets, sub-screens, the first-run flow, Kitt and Home state |
+| `mode.ts`, `useFitToWindow.ts` | URL modes (`?embed`, `?gate`, `?cover`), the tab list, and scaling the phone to the window |
 | `store.tsx` | One reducer for app state (tab, open sheet, preferences, saved items, side steps, notes). Actions are a typed union, so a screen can only dispatch what exists |
 | `model.ts` | Pure functions: roles, pathways, "what's next", catalog items. No React, so it is easy to test |
 | `score.ts` | Score rules (awards, weekly caps, reassessment blend), also pure and tested. Not wired to screens yet |
@@ -20,7 +21,7 @@ React 18, TypeScript (strict), Vite. No router, no UI library, no network calls.
 | `styles/` | CSS by area, imported in order from `index.css`. Fonts and images are real files in `assets/` |
 
 ## Design tokens
-`design/tokens.css` and the mobile token files are the source. `styles/base.css` carries the resolved variables the app uses. Colors come from variables, not new hex values. The design-system site (`ds-fieldcraft/`) builds from `design/`.
+`src/styles/base.css` is the one token source. `design/tokens.json` is generated from it, and the design-system site reads it for the color ramps. Colors come from variables, not new hex values. The design-system site (`ds-fieldcraft/`) builds from `design/`.
 
 ## Builds
 - `npm run build`: type-check, then one self-contained `dist/index.html` for previews and embeds.

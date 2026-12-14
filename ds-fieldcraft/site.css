@@ -1,4 +1,4 @@
-/* Fieldcraft design system site. Values come from the app's tokens (src/tokens.css v0.7.3 and tokens-mobile.css). */
+/* Fieldcraft design system site. Values come from the app's tokens (src/styles/base.css). */
 :root{
   --spruce:#0E2229; --alabaster:#FAF9F6; --amber:#F59E0B; --euc:#3A5F56; --sage-mist:#E6EFEA; --stone:#F5F3EC;
   --bg:#FAF9F6; --card:#FFFFFF; --raised:#FFFFFF; --ink:#0E2229; --ink2:#4A4F52; --subtle:#676C70;
@@ -590,3 +590,6 @@ p{margin:0}
 @media (max-width:370px){.bsw{grid-template-columns:repeat(2,1fr)}}
 /* small phones */
 @media (max-width:370px){h1{font-size:36px;overflow-wrap:anywhere}.vv{padding:18px 14px}.vv li{padding:10px 12px;min-width:0;overflow-wrap:break-word}}
+.cb{margin:12px 0 4px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:auto;font:500 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.cap{margin:0 0 28px;font-size:14px;color:var(--ink2)}
+.loopfig{margin:8px 0 0}.loopfig img{width:100%;height:auto;border-radius:16px;display:block;border:1px solid var(--line)}

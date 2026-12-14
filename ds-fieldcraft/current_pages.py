@@ -9,6 +9,25 @@ PAPER_CSS += """
 .faces figure{margin:0;text-align:center;color:#FAF9F6;font:400 13px/20px var(--font-sans)}.faces img{display:block;margin:0 auto 8px;height:96px;width:auto}.faces .full img{height:180px}
 """ % _b64(app('design/assets/kitt/kitt-avatar-96.webp'), 'image/webp')
 
+import html as _h
+CODE_TOKEN = _h.escape("""/* src/styles/base.css */
+--action-primary-bg:   var(--spruce-900);
+--action-primary-text: var(--neutral-100);
+--action-focal-bg:     var(--amber-500);
+--action-focal-text:   var(--spruce-900);""")
+CODE_COMP = _h.escape("""// src/components/Button.tsx
+type Variant = 'primary' | 'focal' | 'tonal' | 'secondary' | 'card' | 'cardTonal';
+interface Props extends ButtonHTMLAttributes<HTMLButtonElement> { variant?: Variant; block?: boolean; density?: 'compact' }
+
+// design/components.json (shortened)
+"variant": { "default": "primary", "values": {
+  "primary": "Spruce fill, Alabaster text. The one primary action on a light screen.",
+  "focal": "Amber fill, Spruce text. The one primary action on a Spruce zone.",
+  ... } }""")
+CODE_FAIL = _h.escape("""$ npm run ds:check
+[components] Button: src/components/Button.tsx accepts variant value "ghost" that design/components.json does not describe
+[buttons] src/components/Pill.tsx: 2 raw <button> (baseline 1). Use Button, TextLink or IconButton from src/components/.""")
+
 SPB = ' <span class="spb">Specified, not built</span>'
 def ktable(head, rows):
     return ('<div style="overflow-x:auto;margin-bottom:24px"><table class="ctab"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
@@ -25,6 +44,12 @@ now('builds', 'How it is built', 'The app is React 18 and TypeScript, built with
         ('Design sources', 'Color and type tokens, the icon set, fonts, Kitt art, paper textures and leaf drawings. The app and this site share them.', 'design/'),
         ('This site', 'Built by a small Python script into one HTML file.', 'ds-fieldcraft/')]) +
     grid3('How it is checked', [('On every change', 'Lint, tests for the score and pathway rules, a type check and an accessibility scan of the four tabs.'), ('Screens', 'Checked in headless Chromium.'), ('On a phone', 'The Ask Kitt sheet drag, keyboard and safe areas were tried on a real phone. Later changes have not been.')]) +
+    '<h2 style="margin-top:40px">Architecture</h2><figure class="loopfig"><img alt="Fieldcraft architecture: design sources, generated tokens and component specs, the React app, checks on every pull request, and what Vercel deploys." src="%s"></figure>' % _b64(os.path.join(HERE, 'architecture.svg'), 'image/svg+xml') +
+    '<h2 style="margin-top:40px">The loop</h2><figure class="loopfig"><img alt="Tokens feed generated specs, specs describe components, checks compare components with specs on every change, and this site mounts the same components." src="%s"></figure>' % _b64(os.path.join(HERE, 'how-built.svg'), 'image/svg+xml') +
+    '<h2 style="margin-top:40px">Three pieces of it</h2>' +
+    '<h3 style="margin:16px 0 0;font:600 17px var(--font-sans)">A semantic token points at a primitive</h3><pre class="cb">%s</pre><p class="cap">Amber is its own focal action, so it is never the default by accident.</p>' % CODE_TOKEN +
+    '<h3 style="margin:16px 0 0;font:600 17px var(--font-sans)">A typed component and its spec</h3><pre class="cb">%s</pre><p class="cap">The check compares the two lists. A variant added in code but not in the spec fails.</p>' % CODE_COMP +
+    '<h3 style="margin:16px 0 0;font:600 17px var(--font-sans)">A failing check</h3><pre class="cb">%s</pre><p class="cap">Output from running npm run ds:check after adding a raw button to Pill.tsx and a variant to Button.tsx.</p>' % CODE_FAIL +
     '<p class="note" style="margin-top:28px">An earlier plain HTML, CSS and JavaScript version came first. The React app was ported from it and it has since been removed.</p>',
     ('use', 'Using the system'), ('colour', 'Color'), eyebrow='Start')
 
