@@ -836,3 +836,25 @@ div p.priv-line{font-size:14px;line-height:1.4;color:var(--ink-soft)}
   .rx.framed .sc-open:focus-visible{outline-color:#FAF9F6}
 }
 
+
+/* Demo guide clarity (2026-12-15): current-state line, Spruce primary on the light panel, plain restart button. */
+.sc-now{display:flex;flex-direction:column;gap:2px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:var(--surface-sage-tint);border:1px solid var(--text-eucalyptus);font-size:inherit}
+.sc-now span{font-size:.85em;letter-spacing:.04em;text-transform:uppercase;color:var(--text-body)}
+.sc-now b{font-weight:600}
+.sc-sub.first{margin-top:0}
+.sc-btn.primary{background:var(--action-primary-bg);border-color:var(--action-primary-bg);color:var(--action-primary-text)}
+.sc-btn{min-height:44px;height:44px}
+.sc-restart{display:block;width:100%;min-height:44px;margin-top:12px;border:1px solid var(--action-primary-bg);border-radius:999px;background:transparent;text-decoration:none;font-weight:600;padding:0 14px}
+.sc-restart:hover{background:var(--surface-stone)}
+.sc-restart:focus-visible,.sc-btn:focus-visible,.sc-x:focus-visible{outline:3px solid var(--action-primary-bg);outline-offset:2px}
+.sc-x{min-height:44px;padding:0 8px}
+.sc-ai{min-height:44px}
+@media (max-width:1000px){.sc-panel{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}.sc-open{min-height:44px;height:44px}}
+@media (max-width:520px){.sc-open{height:44px}.rx.framed .sc-open{top:calc(env(safe-area-inset-top,0px) + 7px);height:44px;max-width:62vw;white-space:nowrap}}
+
+/* Demo tab (2026-12-15): the Explore the demo control hangs from the top edge of the screen like a tab, not a floating pill. */
+@media (max-width:1000px){
+  .rx .sc-open,.rx.framed .sc-open{top:env(safe-area-inset-top,0px);left:50%;right:auto;transform:translateX(-50%);height:44px;max-width:62vw;padding:0 18px 0 16px;gap:8px;white-space:nowrap;border-radius:0 0 16px 16px;border:1px solid rgba(250,249,246,.45);border-top:0;background:var(--action-primary-bg);color:var(--action-primary-text);box-shadow:0 4px 10px rgba(14,34,41,.3)}
+  .rx .sc-open::before,.rx.framed .sc-open::before{order:2;width:7px;height:7px;border:0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+  .rx .sc-open:focus-visible,.rx.framed .sc-open:focus-visible{outline:3px solid var(--action-primary-text);outline-offset:-5px}
+}
