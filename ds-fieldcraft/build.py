@@ -819,7 +819,7 @@ tiles = [
 ]
 tilehtml = '<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Explore the system</h2>' + ''.join('<a class="tile" href="#%s">%s<h3>%s</h3><p>%s</p></a>' % (a, d, b, c) for a, b, c, d in tiles)
 PAGES.insert(0, '<section class="page" id="p-home"><div class="hero-home"><div><p class="eyebrow">Design system · v0.1</p><h1>Fieldcraft</h1><p class="lede">The foundations, components, patterns and voice of Fieldcraft, a mobile coaching app with an adaptive pathway and an AI companion called Kitt. Everything works with AI off. The app is built in React and TypeScript.</p>'
-             '<div class="stats" style="margin-top:32px"><div><b>23</b>Components</div><div><b>19</b>Patterns</div><div><b>5</b>Principles</div><div><b>0</b>Remote fonts</div></div></div>%s</div><div class="tiles">%s</div></section>' % (home_board, tilehtml))
+             '<div class="stats" style="margin-top:32px"><div><b>23</b>Components</div><div><b>19</b>Patterns</div><div><b>5</b>Principles</div></div></div>%s</div><div class="tiles">%s</div></section>' % (home_board, tilehtml))
 
 # ---------- shell ----------
 NAV = [
