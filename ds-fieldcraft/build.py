@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Fieldcraft design system site into dist/index.html (single file, no network).
+"""Build the FieldcraftDS site into dist/index.html (single file, no network).
 Inputs: the Fieldcraft app's src/styles/base.css (the one token source), icons-lucide.js, fonts and logomark. Nothing else.
 Usage: python3 build.py [APP_ROOT]   (APP_ROOT defaults to the staged copy of the app)"""
 import base64, os, re, sys, html
@@ -799,7 +799,7 @@ exec(open(os.path.join(HERE, 'current_pages.py'), encoding='utf-8').read())
 _sw = ['#0E2229', '#3A5F56', '#F59E0B', '#E6EFEA', '#FAF9F6', HUE['terracotta'], HUE['slate'], HUE['blush']]
 _sw = [('#0E2229', 'Spruce', 'Ink, hero'), ('#FAF9F6', 'Alabaster', 'Page'), ('#F59E0B', 'Amber', 'Focal, 5% max'), ('#3A5F56', 'Eucalyptus', 'Links, tags'), ('#E6EFEA', 'Sage Mist', 'Tag ground'),
        (HUE['terracotta'], 'Terracotta', 'Wash'), (HUE['slate'], 'Slate', 'Wash'), (HUE['blush'], 'Blush', 'Wash')]
-home_board = ('<div class="board" role="img" aria-label="Fieldcraft specimen board: colors, type, Kitt and components" inert>'
+home_board = ('<div class="board" role="img" aria-label="FieldcraftDS specimen board: colors, type, Kitt and components" inert>'
     '<p class="bh">Color</p><div class="bsw">%s</div>'
     '<div class="brow"><div class="bt"><p class="bh">Type</p><div class="btype">'
     '<div><b class="serif">Aa</b><span>Literata<br>Display 500, 36/40</span></div>'
@@ -818,7 +818,7 @@ tiles = [
     ('principles', 'Principles', 'Five short rules for design decisions.', tile_art('linear-gradient(160deg,#EAD3C7,#FAF9F6 75%)', '<span style="font:500 40px var(--font-display);color:#0E2229;line-height:1">5</span>')),
 ]
 tilehtml = '<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Explore the system</h2>' + ''.join('<a class="tile" href="#%s">%s<h3>%s</h3><p>%s</p></a>' % (a, d, b, c) for a, b, c, d in tiles)
-PAGES.insert(0, '<section class="page" id="p-home"><div class="hero-home"><div><p class="eyebrow">Design system · v0.1</p><h1>Fieldcraft</h1><p class="lede">The foundations, components, patterns and voice of Fieldcraft, a mobile coaching app with an adaptive pathway and an AI companion called Kitt. Everything works with AI off. The app is built in React and TypeScript.</p>'
+PAGES.insert(0, '<section class="page" id="p-home"><div class="hero-home"><div><p class="eyebrow">Design system · v0.1</p><h1>FieldcraftDS</h1><p class="lede">The foundations, components, patterns and voice of Fieldcraft, a mobile coaching app with an adaptive pathway and an AI companion called Kitt. Everything works with AI off. The app is built in React and TypeScript.</p>'
              '<div class="stats" style="margin-top:32px"><div><b>23</b>Components</div><div><b>19</b>Patterns</div><div><b>5</b>Principles</div></div></div>%s</div><div class="tiles">%s</div></section>' % (home_board, tilehtml))
 
 # ---------- shell ----------
@@ -864,9 +864,9 @@ _live = os.path.join(HERE, 'live', 'dist', 'live.js')
 live_js = rd(_live).replace('</script', '<\\/script') if os.path.exists(_live) else ''
 if not live_js: print('note: ds-fieldcraft/live/dist/live.js not found, live demos left empty (run npm run ds:site)')
 
-doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fieldcraft Design System</title>'
-       '<meta name="description" content="Tokens, components and patterns behind the Fieldcraft coaching app (portfolio case study).">'
-       '<style>%s\n%s</style></head><body>%s<a class="skip" href="#home" id="skip">Skip to content</a><div class="shell"><aside class="side"><a class="brand" href="#home"><span class="tile">%s</span><span><b>Fieldcraft</b><small>Design system</small></span></a>'
+doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FieldcraftDS</title>'
+       '<meta name="description" content="Tokens, components and patterns behind the Fieldcraft coaching app. FieldcraftDS is the design system (portfolio case study).">'
+       '<style>%s\n%s</style></head><body>%s<a class="skip" href="#home" id="skip">Skip to content</a><div class="shell"><aside class="side"><a class="brand" href="#home"><span class="tile">%s</span><span><b>FieldcraftDS</b><small>Design system</small></span></a>'
        '<div class="sfind">%s<input id="find" type="search" placeholder="Search the system" aria-label="Search the system"></div><nav class="nav" aria-label="Design system">%s</nav></aside>'
        '<div class="main"><header class="top"><div class="r"><button class="menu" aria-label="Menu">%s</button><span class="crumb" id="crumb"></span></div><div class="r"><span class="vbadge">v0.1 · Case study</span>'
        '<div class="theme" role="group" aria-label="Theme"><button data-t="light" aria-label="Light" aria-pressed="true">%s</button><button data-t="dark" aria-label="Dark" aria-pressed="false">%s</button></div></div></header><main id="content" tabindex="-1">%s</main></div></div>'

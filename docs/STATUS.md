@@ -86,3 +86,4 @@ Last updated 2026-12-14 (cold-start test added below).
 ## 2026-12-13, design-system case study images
 - New set in `case-study-assets/ds/` (13 images in section order: 10 retaken screenshots of the design-system site at 1440 and 390, 3 diagrams). Headless Chromium only. Width checks at 320, 360, 390 and 430 passed first.
 - The design-system site's Rehearse button and the Voice and tone nav item used an icon name that does not exist ("chats"), so they showed no icon. Both now use "message"; `ds-fieldcraft/dist` rebuilt.
+- 2026-12-15: The design system is now named FieldcraftDS (site title, header, Overview heading, case study 02 title, DS images). The app is still Fieldcraft. Image patches are listed in case-study-assets/README.md.
