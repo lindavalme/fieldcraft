@@ -224,3 +224,8 @@
 @keyframes btn-rip{to{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rip-host{display:none}}
 
+
+/* The composer row is glass here too: the thread fades under it instead of stopping at a hard edge */
+.rdock{position:relative;z-index:1;margin-top:-24px;padding-top:24px;
+  background:color-mix(in srgb,var(--background-page-base) 60%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,black 24px);mask-image:linear-gradient(to bottom,transparent,black 24px)}

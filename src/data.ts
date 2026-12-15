@@ -107,8 +107,8 @@ export type CardKey = 'side' | 'talk' | 'feedback' | 'stretched';
 export interface FlowStep { say: string[]; ask?: { q: string; opts: { label: string; say: string }[] }; card: CardKey }
 export const FLOW: Record<string, FlowStep> = {
   ready: { say: ['Good. Even when you feel ready, saying your first sentence out loud once makes it easier tomorrow.', 'Want to run it with me for 15 minutes?'], card: 'side' },
-  nervous: { say: ['That makes sense. A first feedback talk with a former peer is a lot, and nerves usually mean you care how it lands.'], ask: { q: 'What worries you most?', opts: [
-    { label: 'How Dana will react', say: 'That is the part you cannot control. You can prepare for it, though. Practicing with someone who pushes back a little helps.' },
+  nervous: { say: ['That makes sense. Nerves usually mean you care how it lands.'], ask: { q: 'What worries you most?', opts: [
+    { label: 'How Dana will react', say: 'You cannot control that. Practicing with someone who pushes back a little helps.' },
     { label: 'How to start', say: 'Then the opening is the place to practice. Say it out loud once and it gets easier.' }] }, card: 'side' },
   talk: { say: ['A hard conversation is a good place to start, and a very common one for new leaders.'], ask: { q: 'Is it one coming up, or one you keep putting off?', opts: [
     { label: 'Coming up', say: 'Then there is a date to work toward. Practicing it out loud first usually makes the real one easier.' },

@@ -836,3 +836,8 @@ div p.priv-line{font-size:14px;line-height:1.4;color:var(--ink-soft)}
   .rx.framed .sc-open:focus-visible{outline-color:#FAF9F6}
 }
 
+
+/* The composer row is glass: the thread scrolls under it and fades out instead of stopping at a hard edge */
+.kdock{position:relative;z-index:1;margin-top:-28px;padding-top:28px;
+  background:color-mix(in srgb,var(--surface-inverse) 55%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,black 28px);mask-image:linear-gradient(to bottom,transparent,black 28px)}
