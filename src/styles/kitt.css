@@ -836,3 +836,18 @@ div p.priv-line{font-size:14px;line-height:1.4;color:var(--ink-soft)}
   .rx.framed .sc-open:focus-visible{outline-color:#FAF9F6}
 }
 
+
+/* Demo guide clarity (2026-12-15): current-state line, Spruce primary on the light panel, plain restart button. */
+.sc-now{display:flex;flex-direction:column;gap:2px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:var(--surface-sage-tint);border:1px solid var(--text-eucalyptus);font-size:inherit}
+.sc-now span{font-size:.85em;letter-spacing:.04em;text-transform:uppercase;color:var(--text-body)}
+.sc-now b{font-weight:600}
+.sc-sub.first{margin-top:0}
+.sc-btn.primary{background:var(--action-primary-bg);border-color:var(--action-primary-bg);color:var(--action-primary-text)}
+.sc-btn{min-height:44px;height:44px}
+.sc-restart{display:block;width:100%;min-height:44px;margin-top:12px;border:1px solid var(--action-primary-bg);border-radius:999px;background:transparent;text-decoration:none;font-weight:600;padding:0 14px}
+.sc-restart:hover{background:var(--surface-stone)}
+.sc-restart:focus-visible,.sc-btn:focus-visible,.sc-x:focus-visible{outline:3px solid var(--action-primary-bg);outline-offset:2px}
+.sc-x{min-height:44px;padding:0 8px}
+.sc-ai{min-height:44px}
+@media (max-width:1000px){.sc-panel{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}.sc-open{min-height:44px;height:44px}}
+@media (max-width:520px){.sc-open{height:44px}.rx.framed .sc-open{top:calc(env(safe-area-inset-top,0px) + 7px);height:44px;max-width:62vw;white-space:nowrap}}
