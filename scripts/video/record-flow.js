@@ -13,10 +13,10 @@ const I = {
 };
 // side: L or R, y = fraction of phone height from top
 const CALLS = {
-  a: { i: 'chat', t: 'One check-in at a time', side: 'R', y: 0.2 },
-  b: { i: 'branch', t: 'Kitt offers a side step', side: 'R', y: 0.62 },
-  c: { i: 'zap', t: 'Practice opens ready to go', side: 'R', y: 0.2 },
-  e: { i: 'list', t: 'Debrief with one thing to try', side: 'R', y: 0.3 },
+  a: { i: 'chat', t: 'Kitt checks in', side: 'R', y: 0.2 },
+  b: { i: 'branch', t: 'Kitt offers a practice session', side: 'R', y: 0.62 },
+  c: { i: 'zap', t: 'Opens ready to go', side: 'R', y: 0.2 },
+  e: { i: 'list', t: 'A quick debrief', side: 'R', y: 0.3 },
 };
 
 const CSS = `
@@ -86,7 +86,7 @@ body::before{display:none!important}
   await hold(500); await show('c');
   await hold(2200); await show('c', false);
   await tap('textarea:visible');
-  await p.keyboard.type('Thanks for making time. I want to share some feedback.', { delay: 28 }); await hold(300); await p.keyboard.press('Enter');
+  await p.keyboard.type('Thanks for making time.', { delay: 28 }); await hold(300); await p.keyboard.press('Enter');
   await p.waitForSelector('text=Hm. Did someone say'); mark('dana');
   await hold(1200);
   await tap('button:text-is("Finish"):visible'); mark('debrief');
