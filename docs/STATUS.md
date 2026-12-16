@@ -86,3 +86,6 @@ Last updated 2026-12-14 (cold-start test added below).
 ## 2026-12-13, design-system case study images
 - New set in `case-study-assets/ds/` (13 images in section order: 10 retaken screenshots of the design-system site at 1440 and 390, 3 diagrams). Headless Chromium only. Width checks at 320, 360, 390 and 430 passed first.
 - The design-system site's Rehearse button and the Voice and tone nav item used an icon name that does not exist ("chats"), so they showed no icon. Both now use "message"; `ds-fieldcraft/dist` rebuilt.
+
+## 2026-12-16, case study image
+- Added `case-study-assets/ds/09b-rules-an-agent-can-read-and-check.png` (real components.json crop and real ds:check failure). No app or design-system changes.
