@@ -837,6 +837,11 @@ div p.priv-line{font-size:14px;line-height:1.4;color:var(--ink-soft)}
 }
 
 
+/* The composer row is glass: the thread scrolls under it and fades out instead of stopping at a hard edge */
+.kdock{position:relative;z-index:1;margin-top:-28px;padding-top:28px;
+  background:color-mix(in srgb,var(--surface-inverse) 55%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,black 28px);mask-image:linear-gradient(to bottom,transparent,black 28px)}
+
 /* Demo guide clarity (2026-12-15): current-state line, Spruce primary on the light panel, plain restart button. */
 .sc-now{display:flex;flex-direction:column;gap:2px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:var(--surface-sage-tint);border:1px solid var(--text-eucalyptus);font-size:inherit}
 .sc-now span{font-size:.85em;letter-spacing:.04em;text-transform:uppercase;color:var(--text-body)}

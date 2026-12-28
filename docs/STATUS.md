@@ -2,6 +2,10 @@
 
 Last updated 2026-12-14 (cold-start test added below).
 
+## Flow video and composer glass (2026-12-15)
+- `case-study-assets/video/`: 19 s hero video (MP4, looping WebM, poster) recorded by `scripts/video/record-flow.js` from the local build. Four short callouts, no speed ramps.
+- The composer row in the Kitt thread and in Rehearse is now glass (blur plus a fade), so cards scroll under it instead of stopping at a hard edge. Kitt's reply to "Nervous" and the "How Dana will react" answer are shorter. Headless Chromium only.
+
 ## Gap fixes (2026-12-14, stacked on the upgrade below)
 - One token source: `src/styles/base.css`. `design/tokens.css` and the three mobile token files were subsets of it and are removed; the docs site reads ramps from base.css. `npm run ds:tokens` still writes `design/tokens.json` (445 tokens).
 - New shared components `Chip`, `TabButton` (bottom bar and segment tabs), `Row` (goal, focus, scenario, step) and `TabBar`, all in `design/components.json`. Raw buttons 83 to 73 (ratchet lowered). Class output matches before and after on the four tabs; Rehearse, Settings and sheets were not compared. Still without a shared component: keys, sheet and drawer rows, card buttons.
