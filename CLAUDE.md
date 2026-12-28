@@ -8,7 +8,7 @@ Read `docs/STATUS.md` first and update it at the end of a round; several threads
 - `npm ci`, then `npm run dev` to run.
 - `npm run ds:check` (design-system guardrails), `npm run ds:tokens` (regenerate `design/tokens.json`).
 - `npm run lint`, `npm test`, `npm run build` (type-check plus one self-contained `dist/index.html`), `npm run build:web` (hosted build, what Vercel runs), `npm run a11y` (axe on four tabs; run `build:web` first, set `CHROMIUM_PATH` if needed).
-- Design-system site: `python3 ds-fieldcraft/build.py .` from the repo root. It reads `design/`. `ds-fieldcraft/dist/` is the published output.
+- Design-system site (the design system is named FieldcraftDS; the app stays Fieldcraft): `python3 ds-fieldcraft/build.py .` from the repo root. It reads `design/`. `ds-fieldcraft/dist/` is the published output.
 - CI runs lint, tests, build and a11y on every PR. New a11y problems fail it; known ones need a reason in `scripts/a11y-known.json`.
 
 ## Building with AI (agent entry point)

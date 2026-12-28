@@ -1,9 +1,9 @@
-# The Fieldcraft design system
+# FieldcraftDS, the design system
 
 *Case study 2 of 2. Fieldcraft is a portfolio prototype. People, scores and content are invented.*
 
 **Role:** Designer, working solo with Claude
-**Scope:** A code-first design system and documentation site for the Fieldcraft app (case study 1)
+**Scope:** FieldcraftDS, a code-first design system and documentation site for the Fieldcraft app (case study 1)
 
 ---
 
@@ -11,7 +11,7 @@
 
 Fieldcraft is a coaching app for the hard parts of work: giving feedback, setting a boundary, getting through a tense conversation. It has a learning pathway, short reads, a place to rehearse difficult talks, and an optional AI companion called Kitt.
 
-An app like this changes every week. Left alone, buttons end up in slightly different shapes, colors get picked by eye, and the same component gets styled twice. I built the design system alongside the app, in code first, so there is one set of rules and one place to change them. It has foundations, 23 components, a set of patterns and a short section on voice and tone.
+An app like this changes every week. Left alone, buttons end up in slightly different shapes, colors get picked by eye, and the same component gets styled twice. I built FieldcraftDS alongside the app, in code first, so there is one set of rules and one place to change them. It has foundations, 23 components, a set of patterns and a short section on voice and tone.
 
 ![The design system home page](../images/ds/home-light-1440.png)
 

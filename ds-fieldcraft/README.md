@@ -1,4 +1,4 @@
-# Fieldcraft design system site
+# FieldcraftDS site
 
 Source values: src/styles/base.css, design/icons-lucide.js, design/assets/fonts and the logomark.
 Build: `python3 build.py [APP_ROOT]` writes dist/index.html (single file, no network, fonts inlined).
