@@ -1,4 +1,4 @@
-# Fieldcraft: designing a coaching app that always knows what's next
+# Fieldcraft: designing a coaching app that meets you where you are
 
 *Case study 1 of 2: the mobile app. A portfolio prototype. Details are changed and proprietary elements are removed.*
 

@@ -9,6 +9,7 @@ Last updated 2026-12-14 (cold-start test added below).
 ## Gap fixes (2026-12-14, stacked on the upgrade below)
 - One token source: `src/styles/base.css`. `design/tokens.css` and the three mobile token files were subsets of it and are removed; the docs site reads ramps from base.css. `npm run ds:tokens` still writes `design/tokens.json` (445 tokens).
 - New shared components `Chip`, `TabButton` (bottom bar and segment tabs), `Row` (goal, focus, scenario, step) and `TabBar`, all in `design/components.json`. Raw buttons 83 to 73 (ratchet lowered). Class output matches before and after on the four tabs; Rehearse, Settings and sheets were not compared. Still without a shared component: keys, sheet and drawer rows, card buttons.
+- Demo guide (the old Try a scenario panel) reworded: button reads Explore the demo, the panel opens with what the prototype is and what a tap does, shows a Started from line (step n of 7), Next moment is Spruce, restart is a full button, AI switch says it restarts at Home. Buttons are 44px; the button is now a tab hanging from the top edge (44px tall, truncates at 62vw), including in the iframe strip. Checked in headless Chromium at 390 only, not on a device.
 - `App.tsx` split: `mode.ts` (URL modes, tab list), `TabBar`, `Cover`, `FrameBar`, `useFitToWindow`. The Shell function still holds the Kitt and Home state.
 - Tests: jsdom render tests for the shell (four tabs, each tab shows one screen, Discover segment tabs) and the shared components. 28 tests.
 - Headless Chromium only.
@@ -89,3 +90,6 @@ Last updated 2026-12-14 (cold-start test added below).
 ## 2026-12-13, design-system case study images
 - New set in `case-study-assets/ds/` (13 images in section order: 10 retaken screenshots of the design-system site at 1440 and 390, 3 diagrams). Headless Chromium only. Width checks at 320, 360, 390 and 430 passed first.
 - The design-system site's Rehearse button and the Voice and tone nav item used an icon name that does not exist ("chats"), so they showed no icon. Both now use "message"; `ds-fieldcraft/dist` rebuilt.
+
+## 2026-12-16, case study image
+- Added `case-study-assets/ds/09b-rules-an-agent-can-read-and-check.png` (real components.json crop and real ds:check failure). No app or design-system changes.
