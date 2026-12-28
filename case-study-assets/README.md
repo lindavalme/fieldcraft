@@ -36,3 +36,5 @@ Images for the design-system case study, numbered in section order. Retaken from
 
 ## 2026-12-15: FieldcraftDS rename
 ds/ screenshots (01, 02, 04, 05, 06, 07, 08, 11, 13) and ds/ds-overview-browser-spruce.png were retaken from the rebuilt site so the sidebar brand and Overview heading read FieldcraftDS. Headless Chromium, 1440x900 and 390x844 at 2x. The 07 and 13 Button pages also show the current live demos. Composite covers and mockups (DS cover, browser and laptop mockups, contact sheet) were patched at the heading and brand only and live in the shared case-study folder. Diagrams 03, 09, 10 and 12 show no name and are unchanged.
+
+2026-12-16: ds/09b-rules-an-agent-can-read-and-check.png is a combined image for the "Rules an agent can read" section: lines 5 to 17 of design/components.json (the Button entry) beside the real `npm run ds:check` output after a deliberate break (an undocumented `'ghost'` variant added to Button.tsx in a scratch copy, not committed). rules-comp-gen.py draws it from saved text.
